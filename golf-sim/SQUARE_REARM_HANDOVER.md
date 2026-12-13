@@ -6,6 +6,30 @@ each finding is in `SSOT.md` entries D12 to D29.
 
 ---
 
+## Update 13/12/2026: try ClubSight before anything below
+
+**ClubSight** (getclubsight.com, US$69, 14-day refund) is a third-party add-on for the
+**Square Golf Home Edition**. It reads the Square's own cameras, adds club head speed and
+smash factor, and **replaces SQG-GSPRO-Connect**: it connects to the Square over Bluetooth
+itself and holds it exclusively. It advertises *"Square freeze auto-reset … restarts its
+ball finder automatically"*, which is this file's problem seen from the side that can fix
+it. Full notes, and which parts are only claims, are in `SSOT.md` D30.
+
+Try it first, in this order:
+
+1. **Dashboard mode on its own** (no GSPro, no backend). Hit ten shots. If the Square re-arms
+   every time, the device-side problem is solved.
+2. **GSPro mode pointed at this backend** on port 921, with
+   `GOLFSIM_GSPRO_ARM_VARIANT=none` and `GOLFSIM_GSPRO_LOG_FRAMES=true`, and the club set in
+   the app. Check two things: does it re-arm, and does `ClubData.Speed` arrive non-zero?
+3. If ClubSight insists on real GSPro: **pass-through** (§9, step 1, option A), with
+   ClubSight pointed at 922.
+
+Turn its "fill in missed shots" option off: a filled-in shot is an estimate. The steps
+below still apply if ClubSight doesn't pan out.
+
+---
+
 ## 1. The problem
 
 **The Square launch monitor reports one shot per session, and then never re-arms.**

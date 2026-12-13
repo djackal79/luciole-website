@@ -124,6 +124,7 @@ are now answered; their decisions are recorded below and are binding.
 | D27 | Shots acked with a string the connector calls unknown | **High** | **Fixed** -- ack now uses the connector's own vocabulary; effect untested |
 | D28 | Real GSPro sends {200}{201} at once; 'ready' is 202; Square's connector is closed | **High** | **Built** as `gspro` mode; untested in the bay |
 | D29 | Pass-through logs GSPro's replies verbatim | **High** | **Built** — the capture that ends the guessing |
+| D30 | ClubSight could replace SQG-GSPRO-Connect and re-arm the Square itself | **High** | **Found 13/12/2026** — vendor claims, untested in this bay |
 | D20 | The bay logs never contain the failure being debugged | High | **Closed** — the physical symptom was the missing data; see D21 |
 | D13 | Kinovea capture trigger not located | Medium | Research |
 | D14 | flighthook could replace the LM bridge | — | **Ruled out** — Omni only, bay has the original Square |
@@ -633,6 +634,59 @@ that matter; repeats are now counted, not printed. And its resting frame sets
 `ContainsBallData` with `Speed: 0.0`, which the rejection message described as
 "ContainsBallData not set" — sending a reader hunting a flag that was there all
 along. It now reads `ball on the mat, not yet struck`.
+
+### D30 — ClubSight: a third-party connector for the Square Home Edition — FOUND
+
+Read 13/12/2026 from the vendor's own site (getclubsight.com, homepage and changelog,
+version 1.0.4). It launched in December 2026. It is made by Stitch426 LLC, which says it
+is not affiliated with Square Golf or GSPro. No independent review was found. Everything
+below is the vendor's claim unless marked otherwise.
+
+- Supports the **Square Golf Home Edition** only ("any hardware iteration"), not the Omni.
+- Installs over USB, adding two small files and a settings file to the Square. It reads the
+  Square's own cameras and tracks the club sticker to work out **club head speed**, from
+  which it derives **smash factor**. With the USB cable plugged in it also gives a
+  **slow-motion replay** from the Square's cameras.
+- Connects to a Windows PC over Bluetooth and holds the Square exclusively: neither the
+  Square app nor any other program can use it at the same time. **It replaces
+  SQG-GSPRO-Connect.**
+- GSPro mode (beta) sends shots over GSPro Open Connect ("GSPro Connect set to Open API").
+  Muni Golf mode does the same, and Dashboard mode needs no simulator at all.
+- *"Square freeze auto-reset — if the Square freezes in standby, ClubSight restarts its ball
+  finder automatically."* It can also fill in shots the Square misses (a switchable option).
+  Every shot is saved to a spreadsheet, one per day. Price: US$69 (then $99), one payment,
+  14-day refund.
+
+**Corroborated here.** Every Square frame in this bay's logs has `ClubData.Speed: 0.0`, while
+path, face, attack and loft are populated (`SQUARE_BALL`, `SQUARE_CLUB` in
+`tests/test_gspro.py`). The Home Edition really does send no club speed, which is the gap
+ClubSight says it fills.
+
+**Bearing on the re-arm problem: inference, not diagnosis.** The vendor describes a
+standby freeze in the Square itself, cured by restarting the ball finder from the side that
+holds the Bluetooth link. This backend never held that link. It could only send GSPro
+messages to the official connector and hope the connector turned them into a ball-finder
+restart, which fits D22 and every failed attempt in D18 to D29. ClubSight moves the re-arm
+into a program that controls the Square directly. In Dashboard mode it has to re-arm with
+no simulator at all, or it could not work as a dashboard.
+
+**Not established.**
+- Whether GSPro mode works when this backend, not real GSPro, is on 921.
+- Whether it waits for a 201 before re-arming.
+- Whether our default club (`DR`) in every 201 skews its per-club speed tuning. It follows
+  GSPro's handedness setting, so it reads 201s.
+
+The backend needs no change to accept it: nothing keys on `DeviceID`, and smash factor is
+computed whenever a club speed arrives.
+
+**Next.**
+1. Confirm the unit is the Home Edition.
+2. Test Dashboard mode alone: does the Square re-arm, shot after shot?
+3. Test GSPro mode against this backend, with `GOLFSIM_GSPRO_ARM_VARIANT=none` and the club
+   set in the app.
+4. If that fails, use pass-through to real GSPro.
+
+Keep "fill in missed shots" off for data recorded here: a filled-in shot is an estimate.
 
 ### D28 — What a real GSPro actually sends, from the survey that should have been read first
 
