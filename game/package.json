@@ -1,9 +1,11 @@
 {
-  "name": "pull-another-one",
+  "name": "wisecrackers-and-galahs",
   "private": true,
   "version": "1.0.0",
-  "description": "Pull Another One — static site, no build step",
+  "description": "Wisecrackers and Galahs! \u2014 static site, no build step",
   "scripts": {
-    "build": "rm -rf dist && mkdir dist && cp -r *.html *.css *.js assets data dist/"
-  }
+    "build": "rm -rf dist && mkdir dist && cp -r *.html *.css *.js assets data dist/",
+    "test": "node tests/random-games.mjs"
+  },
+  "type": "module"
 }

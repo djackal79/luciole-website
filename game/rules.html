@@ -1,128 +1,147 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-AU">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>How to Play — Pull Another One</title>
-  <meta name="description" content="Full rules for Pull Another One: setup, turns, verdicts, powers, and winning.">
-  <link rel="stylesheet" href="site.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to play Wisecrackers and Galahs!</title>
+<meta name="description" content="The playtest rules for Wisecrackers and Galahs!: setting up, your turn, pairs and tokens, the four venues, bonus cards, every power, and winning.">
+<link rel="stylesheet" href="site.css">
+<style>
+main{padding:40px 0 64px}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px;align-items:start}
+.toc{position:sticky;top:80px;padding:16px 18px;font-size:15px}
+.toc a{display:block;text-decoration:none;padding:3px 0;font-weight:700}
+.prose h2{scroll-margin-top:80px}
+.venue{display:grid;grid-template-columns:110px minmax(0,1fr);gap:4px 14px;padding:0;overflow:hidden;margin:18px 0}
+.venue .bar{grid-column:1/-1;padding:8px 16px 6px;font-family:"Patrick Hand",cursive;font-size:28px}
+.venue dt{font-weight:800;padding-left:16px}.venue dd{margin:0;padding-right:16px}
+.venue dd:last-of-type{padding-bottom:14px}
+.power{display:grid;grid-template-columns:80px minmax(0,1fr);gap:14px;align-items:center;margin:12px 0}
+.power img{height:86px;width:auto;margin:0 auto}
+.power h3{font-size:24px}.power p{margin:.15em 0 0}
+@media(max-width:860px){.layout{grid-template-columns:minmax(0,1fr)}.toc{position:static}}
+</style>
 </head>
 <body>
-
-<nav class="site-nav">
-  <div class="wrap">
-    <a class="brand" href="index.html"><span class="brand-mark">🎄</span> Pull Another One</a>
-    <div class="nav-links">
-      <a href="rules.html" class="active">How to Play</a>
-      <a href="index.html#characters">Characters</a>
-      <a href="support.html">Support</a>
-      <a class="nav-cta" href="play.html">Try the App</a>
-    </div>
-  </div>
+<nav class="site-nav"><div class="w">
+  <a class="brand" href="index.html">Wisecrackers and Galahs!</a>
+  <span class="links"><a href="index.html#venues">The venues</a><a href="rules.html" aria-current="page">How to play</a><a href="index.html#cast">The cast</a><a href="support.html">Help</a></span>
+  <a class="btn go" href="play.html">Play online</a>
+</div></nav>
+<main><div class="w layout">
+<nav class="panel toc" aria-label="On this page">
+  <a href="#win">How to win</a><a href="#setup">Setting up</a><a href="#turn">Your turn</a><a href="#pairs">Pairs make tokens</a>
+  <a href="#venues">The four venues</a><a href="#bonus">Bonus cards</a><a href="#fair">Playing fair</a>
+  <a href="#mine">Powers on your turn</a><a href="#theirs">Powers on their turn</a><a href="#winning">Winning</a>
 </nav>
+<article class="prose">
+  <h1 class="washed" style="font-size:clamp(44px,7vw,72px)">How to play</h1>
+  <p style="font-size:20px">It's Christmas at the old theatre, and the animals are putting on a show. On your turn you draw a Power Card and step onto one of four stages: tell a joke, host a quiz, act out a charade or sing a carol. Collect pairs of cards to win Prop Tokens. First to the target takes the final bow.</p>
+  <p style="color:var(--soft)">Playtest rules, 13 December 2026. 3 to 8 players, ages 8 and up, 30 to 60 minutes.</p>
 
-<header class="hero" style="padding: 3.5rem 0 3rem;">
-  <div class="wrap">
-    <span class="badge">📖 Official Rules</span>
-    <h1 style="font-size: clamp(2rem, 5vw, 3rem);">How to Play</h1>
-    <p class="tagline">Everything you need to run a full game at the table — or let the Companion App run it for you.</p>
-    <div class="btn-row" style="justify-content:center;">
-      <a class="btn btn-gold" href="play.html">🎲 Let the App Guide You</a>
-    </div>
+  <div class="panel box" id="win">
+    <h2 style="margin-top:0">How to win</h2>
+    <p>Be first to hold <b>3 Prop Tokens</b> (3 to 5 players) or <b>2 Prop Tokens</b> (6 to 8 players).</p>
+    <p>Tokens only come from the Pool in the middle of the table. Nobody can take a token from another player.</p>
+    <p><b>Two ways to win a token:</b> cash a pair of cards, or play Prop Master when you're behind.</p>
   </div>
-</header>
 
-<section class="block">
-  <div class="wrap rules-body">
+  <h2>In the box</h2>
+  <ul>
+    <li><b>52 Power Cards:</b> 13 powers, each in all four venues</li>
+    <li><b>13 Prop Tokens</b>, one for each animal</li>
+    <li><b>8 Christmas crackers.</b> Each holds a paper crown, a Prop Token and your Prompt Cards</li>
+    <li><b>Spare Prompt Cards</b>, for when a venue's prompts run out</li>
+    <li><b>The rules booklet</b></li>
+  </ul>
 
-    <h2>🏆 The Goal</h2>
-    <p>Be the first player to collect your table's target number of <strong>Prop Tokens</strong>. Bigger tables play to a lower target, so the game still finishes in a sensible time.</p>
-    <table class="rules-table">
-      <tr><th>Players</th><th>Tokens to win</th></tr>
-      <tr><td>3–5</td><td><strong>3</strong> Prop Tokens</td></tr>
-      <tr><td>6–8</td><td><strong>2</strong> Prop Tokens</td></tr>
-    </table>
-    <div class="callout">💡 The Companion App sets the target automatically from your player count — the number to beat is shown at the top of every screen.</div>
+  <h2 id="setup">Setting up</h2>
+  <ol>
+    <li><b>Pull the crackers.</b> Everyone pulls a cracker and puts on the paper crown.</li>
+    <li><b>Fill the Pool.</b> Put all 13 Prop Tokens in the middle of the table, including the ones from the crackers. That's the Pool. It's all 13 whatever the number of players. A token's animal is just for fun and changes no rule.</li>
+    <li><b>Lay out your prompts.</b> Put your Prompt Cards in front of you. Keep the trivia side face-down, because it shows the answers.</li>
+    <li><b>Shuffle the deck.</b> Shuffle all 52 Power Cards face-down to make the deck. Nobody starts with any cards.</li>
+    <li><b>Pick who starts.</b> The funniest face goes first. Then play goes clockwise, to the left.</li>
+  </ol>
+  <p><b>Cards stay on show.</b> Every Power Card you hold sits face-up in front of you, so the whole table can see what you've got, and what they might pinch.</p>
 
-    <h2>🎭 The Four Venues</h2>
-    <p>Every Power Card and every Character belongs to one venue. The venue tells you what kind of performance is required.</p>
-    <table class="rules-table">
-      <tr><th>Venue</th><th>What you do</th></tr>
-      <tr><td>🎤 Comedy Lounge</td><td>Tell jokes — setup, punchline, deadpan delivery</td></tr>
-      <tr><td>🎵 The Club</td><td>Sing or rhyme — lyrics, rhythm, improvised verse</td></tr>
-      <tr><td>🎪 The Royal Show</td><td>Clown around — mime, physical stunts, slapstick</td></tr>
-      <tr><td>🎭 The School Play</td><td>Act — accents, emotions, roleplay, impressions</td></tr>
-    </table>
+  <h2 id="turn">Your turn</h2>
+  <p>Your turn has five steps, always in this order. <b>Before you draw,</b> anyone may play <b>Intermission</b> to skip your turn.</p>
+  <ol>
+    <li><b>Power</b> (if you like). Play one Power Card you hold. Do what it says, then discard it. One power per turn. Prop Master ends your turn straight away.</li>
+    <li><b>Cash.</b> Swap each pair you hold for a token from the Pool.</li>
+    <li><b>Draw.</b> Take the top card of the deck and put it face-up in front of you. Warm-Up Act and Second Crack are played now, and count as your one power.</li>
+    <li><b>Perform.</b> The card's colour says which venue you're in. Do your <b>next unused prompt</b> for that venue on your Prompt Cards and cross it off. No picking and choosing.</li>
+    <li><b>Keep.</b> Gave it a real go? Keep the card. Refused? Discard it.</li>
+  </ol>
+  <p>Then play passes to your left.</p>
 
-    <h2>🧩 Setup</h2>
-    <p>Pick the number of players (3–8). Each player chooses a <strong>Character</strong> (which fixes their animal and their home venue — the performance style they get) and a <strong>Prompt Card</strong> (1–16, their personal script). Player 1 starts.</p>
+  <h2 id="pairs">Pairs make tokens</h2>
+  <p>A <b>pair</b> is two Power Cards with the same name, from any venue. In step 2 of your turn, swap each pair you hold for 1 token from the Pool, and put both cards on the discard pile. Take that power's animal token if it's still in the Pool, otherwise any token. Cash as many pairs as you like.</p>
+  <p><b>Wild Act pairs with anything.</b> The galah's card is wild. Cash it with any other card you hold, and take any token.</p>
+  <div class="panel box"><b>New cards wait a round.</b> You can't cash a card on the turn you get it. That means the card you drew this turn, and any card you took with Swoop or Pie in the Face this turn. It sits on show for a full round first, so everyone gets a chance to pinch it. A bonus card won on someone else's turn can be cashed on your next turn.</div>
 
-    <h2>🔁 Your Turn</h2>
-    <p>Power first, then cash, then draw. The draw is <em>last</em> — that ordering is deliberate.</p>
-    <p><span class="step-num">1</span><strong>Play a power</strong> (optional, one card). Some cards have their own printed timing that overrides this step.</p>
-    <p><span class="step-num">2</span><strong>Cash any pairs.</strong> Two Power Cards of the same name — discard both, take a Prop Token.</p>
-    <p><span class="step-num">3</span><strong>Draw</strong> one Power Card, face-up for everyone to see. It shows a <strong>venue</strong>, an <strong>animal</strong> and a printed <strong>power</strong>.</p>
-    <div class="callout">🔒 <strong>A card can never be cashed on the turn it is drawn.</strong> Because the draw comes last, every card you take sits face-up in front of you through a full round of everyone else's turns before you can spend it. That is exactly what gives Stage Hook, Pie in the Face and Swoop their teeth.<br><br>Two exceptions: Animal Affinity pays out immediately on the draw, and a card you <em>acquire</em> rather than draw — pinched with Pie in the Face, or Swooped off the discard — can be cashed the same turn.</div>
-    <p><span class="step-num">4</span><strong>Perform.</strong> The card's venue tells you which kind of performance to give. Use the next unused prompt for that venue from your Prompt Card. Prompts are used in order — no going back, no cherry-picking.</p>
-    <div class="callout">🎭 <strong>If you have a go, you succeed.</strong> Quality is irrelevant — nobody scores your joke. The only way to fail is to refuse, or to make no real attempt. The performer decides when they are done, ties go to the performer, and it takes a unanimous "you didn't even try" to fail someone.</div>
-    <p><strong>Can't do this one?</strong> If you genuinely can't — you can't sing, you don't know the song — you may <strong>pass and draw again</strong> instead of taking a failure. That's a rule, not a favour.</p>
-    <p><span class="step-num">5</span><strong>Resolve.</strong></p>
-    <p><strong>Refused</strong> → the card goes to the discard pile. Turn ends.</p>
-    <p><strong>Attempt made</strong> → your reward:</p>
-    <ol>
-      <li><strong>🐾 Animal Affinity</strong> — Does the animal on the card match your Character's animal? If yes, take a Prop Token. Turn ends.</li>
-      <li><strong>🃏 No animal match</strong> — Keep the card face-up in front of you. It counts toward a pair and its printed power is now available. Turn ends.</li>
-    </ol>
-    <div class="callout">💡 Playing digitally? The Companion App auto-detects the outcome from the card data — no manual scoring needed.</div>
+  <h2 id="venues">The four venues</h2>
+  <div id="venue-list"></div>
+  <p><b>Match by colour.</b> Each venue has its own colour on your Prompt Cards. Used both prompts for a venue? Take a spare Prompt Card from the box.</p>
 
-    <h2>🔁 Cashing a Pair</h2>
-    <p>If you hold two Power Cards with the <strong>same name</strong> — two Swoops, two Wild Acts — cash them in on your turn: discard both and take a Prop Token. Venue is irrelevant; each card type appears four times in the deck, once per venue, so a pair is a name match.</p>
-    <div class="callout">👀 Every held card sits face-up, so the card you need is visible in front of whoever holds it. That is what makes Pie in the Face, Stage Hook and Stage Left Stage Right worth aiming rather than firing at random.</div>
+  <h2 id="bonus">Bonus cards</h2>
+  <p>Get a prompt right and you win a <b>bonus card</b>: draw 1 Power Card from the deck, face-up, and keep it like any other card.</p>
+  <ul>
+    <li>A bonus card is never a token. It's a card that might make a pair.</li>
+    <li>A bonus card won on someone else's turn can be cashed on your next turn.</li>
+    <li>The performer always keeps the card they drew, as long as they gave it a real go.</li>
+  </ul>
 
-    <h2>⚡ Using Powers</h2>
-    <p>Every Power Card in your hand has a printed power. Play it to trigger its effect, then discard the card — powers are single-use. The sentence printed on the card is the whole power; there is no separate bonus for playing your own animal's card.</p>
+  <h2 id="fair">Playing fair</h2>
+  <ul>
+    <li><b>Wrong guesses are free.</b> A wrong guess costs nothing. The performer reveals the answer and play moves on.</li>
+    <li><b>Trying is succeeding.</b> If you try in good faith, you succeed. You decide when you're done.</li>
+    <li><b>You can always pass.</b> Can't face a prompt? Pass and draw again. That's a rule, not a favour.</li>
+    <li><b>The teller is the judge.</b> They decide whether a punchline is close enough (getting the pun counts) and who answered first.</li>
+  </ul>
 
-    <h2>🃏 When the Deck Runs Out</h2>
-    <p>Reshuffle the discard pile into a new deck and keep going.</p>
+  <h2 id="mine">Powers on your turn</h2>
+  <p>Every Power Card has a power. Use it once, then discard it. On your own turn you can use <b>one</b>.</p>
+  <div id="powers-mine"></div>
 
-    <h2>🎉 Winning</h2>
-    <p>The moment a player reaches their table's token target — 3 at 3–5 players, 2 at 6–8 — the game ends immediately and that player takes a bow.</p>
+  <h2 id="theirs">Powers on their turn</h2>
+  <p>These five are played on someone else's turn. Use each one once, then discard it.</p>
+  <div id="powers-theirs"></div>
+  <div class="panel box"><b>Powers pile up?</b> If several are played at once, the last one played happens first.</div>
 
-  </div>
-</section>
-
-<section class="block alt">
-  <div class="wrap" style="text-align:center;">
-    <h2 style="margin-bottom:1rem;">Still have a rules question?</h2>
-    <div class="btn-row" style="justify-content:center;">
-      <a class="btn btn-gold" href="support.html">Visit Support &amp; FAQ</a>
-      <a class="btn btn-outline" href="play.html">Play the Companion App</a>
-    </div>
-  </div>
-</section>
-
-<footer class="site-footer">
-  <div class="wrap footer-inner">
-    <div>
-      <div class="footer-brand">🎄 Pull Another One</div>
-      <p class="footer-tag">A party game by Luciole Designs. Blending playful design with technology.</p>
-    </div>
-    <div class="footer-links">
-      <div class="footer-col">
-        <h4>Game</h4>
-        <a href="rules.html">How to Play</a>
-        <a href="index.html#characters">Characters</a>
-        <a href="play.html">Digital Companion</a>
-      </div>
-      <div class="footer-col">
-        <h4>Help</h4>
-        <a href="support.html">Support &amp; FAQ</a>
-        <a href="mailto:carl.heinrich@gmail.com">Contact Us</a>
-      </div>
-    </div>
-  </div>
-  <p class="footer-bottom">© 2026 Luciole Designs. Pull Another One is currently in development.</p>
-</footer>
-
+  <h2 id="winning">Winning</h2>
+  <p>The first player to hold <b>3 tokens</b> (or <b>2</b> with 6 to 8 players) wins. Take a bow.</p>
+  <h3>Running out</h3>
+  <ul>
+    <li><b>Deck empty?</b> Shuffle the discard pile and carry on.</li>
+    <li><b>Pool empty?</b> It can't happen. With 13 tokens, someone always wins first.</li>
+  </ul>
+  <h3>Tricky moments</h3>
+  <ul>
+    <li><b>Prop Master:</b> your turn ends there. No cashing, drawing or performing after it.</li>
+    <li><b>A tie for last</b> counts as behind, for Prop Master.</li>
+    <li><b>Giggle Box took my card.</b> Your turn ends, and you don't perform.</li>
+    <li><b>Bury</b> means put the card on the bottom of the deck.</li>
+  </ul>
+  <div class="panel box"><b>Playtest notes.</b> This is a first playtest. Jot down anything that felt unfair, slow or confusing. Did anyone feel left out or picked on? How long did the game run?</div>
+  <p style="margin-top:28px"><a class="btn go" href="play.html">Play online</a></p>
+</article>
+</div></main>
+<footer class="site-footer"><div class="w">
+  <span>Wisecrackers and Galahs! by Luciole Designs, Canberra. Playtest edition.</span>
+  <nav><a href="index.html">Home</a><a href="play.html">Play online</a><a href="support.html">Help</a></nav>
+</div></footer>
+<script type="module">
+import { VENUES, VENUE_ORDER, POWERS, animalArt } from "./data/game-data.js";
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+document.getElementById("venue-list").innerHTML = VENUE_ORDER.map((k) => { const v = VENUES[k]; return `<dl class="panel venue"><div class="bar" style="background:${v.colour};color:${v.ink}">${v.name}</div><dt>You</dt><dd>${esc(v.you)}</dd><dt>Who answers</dt><dd>${esc(v.who)}</dd><dt>Bonus card</dt><dd>${esc(v.bonus)}</dd></dl>`; }).join("");
+const row = (p) => `<div class="power"><img src="${animalArt(p.animal)}" alt="" loading="lazy"><div><h3>${p.name}</h3><p>${esc(p.text)}</p></div></div>`;
+const MINE = ["second_crack", "warm_up", "prop_master", "wild", "swoop", "pie", "hook", "stage_left"];
+const THEIRS = ["intermission", "mime", "giggle", "ovation", "clap_back"];
+const by = (ids) => ids.map((id) => POWERS.find((p) => p.id === id));
+document.getElementById("powers-mine").innerHTML = by(MINE).map(row).join("");
+document.getElementById("powers-theirs").innerHTML = by(THEIRS).map(row).join("");
+</script>
 </body>
 </html>

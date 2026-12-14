@@ -1,270 +1,173 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-AU">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pull Another One — The Christmas Cracker Comedy Party Game</title>
-  <meta name="description" content="Pull Another One is a party game for 3–8 players. Draw a Power Card, perform the prompt, collect Prop Tokens. From Luciole Designs.">
-  <link rel="stylesheet" href="site.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wisecrackers and Galahs! The Christmas cracker party game</title>
+<meta name="description" content="Wisecrackers and Galahs! is a Christmas party game for 3 to 8 players. Pull a cracker, draw a Power Card and step onto one of four stages: tell a joke, host a quiz, act out a charade or sing a carol. From Luciole Designs.">
+<link rel="stylesheet" href="site.css">
+<style>
+.hero{padding:40px 0 56px;background:radial-gradient(ellipse 70% 60% at 75% 30%,color-mix(in srgb,var(--cl) 30%,transparent),transparent 70%)}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.title{font-size:clamp(52px,8.5vw,96px);padding:10px 8px}
+.lede{font-size:21px;max-width:34em}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin:18px 0 22px;font-weight:700;color:var(--soft)}
+.status{margin-top:18px;font-family:"Patrick Hand",cursive;font-size:22px;color:var(--soft)}
+.art{position:relative;max-width:520px;justify-self:center;width:100%}
+.art .pic{aspect-ratio:1817/2272;background:url(assets/art/cover.jpg) center/cover;border-radius:4px}
+.art .fr{position:absolute;inset:-3.5%;background:url(assets/art/frame.webp) center/100% 100% no-repeat;pointer-events:none}
+.art .f1,.art .f2{position:absolute;bottom:-6%;width:26%;filter:drop-shadow(0 4px 6px rgb(0 0 0/.18))}
+.art .f1{left:-14%}.art .f2{right:-12%}
+.venues{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.v{overflow:hidden;display:flex;flex-direction:column}
+.v .img{aspect-ratio:1817/712;background-size:cover;background-position:center}
+.v .bar{padding:8px 14px 6px;font-family:"Patrick Hand",cursive;font-size:28px}
+.v .txt{padding:10px 16px 16px;font-size:16px}
+.v b{display:block}
+.turn{background:var(--tr);color:#FBF3E6}
+.turn .head p{color:#F3DCCF}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;counter-reset:s}
+.step{background:#FBF3E6;color:#2A231D;padding:16px 16px 18px;border-radius:10px 4px 12px 6px/6px 12px 4px 10px;border:2px solid #2A231D}
+.step:before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:2px solid #2A231D;font-family:"Patrick Hand",cursive;font-size:26px;margin-bottom:8px;background:var(--c)}
+.step h3{font-size:28px}.step p{font-size:15px;margin:.3em 0 0}
+.win{margin-top:24px;font-family:"Patrick Hand",cursive;font-size:26px}
+.inbox .w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
+.inbox ul{padding:0;margin:14px 0 0;list-style:none}.inbox li{padding:8px 0 8px 30px;position:relative;border-bottom:1px dashed color-mix(in srgb,var(--line) 40%,transparent)}
+.inbox li:before{content:"";position:absolute;left:4px;top:15px;width:12px;height:12px;border-radius:50%;background:var(--tr);border:1.5px solid var(--line)}
+.label{padding:14px;transform:rotate(-1.2deg)}
+.label img{border-radius:3px}
+.cap{font-size:14px;color:var(--soft);margin-top:8px;text-align:center}
+.cast{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:18px}
+.who{text-align:center;padding:14px 10px 16px}
+.who img{height:150px;width:auto;margin:0 auto 6px;object-fit:contain}
+.who h3{font-size:24px}.who .an{font-size:14px;color:var(--soft);font-weight:700}
+.who p{font-size:14px;margin:.4em 0 0}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 16px}
+.strip img{flex:none;width:190px;aspect-ratio:440/671;scroll-snap-align:start;border-radius:8px;box-shadow:0 3px 10px rgb(0 0 0/.18)}
+.nav2{display:flex;gap:10px;justify-content:flex-end}
+.online{background:var(--ch);color:#F3EAD8}
+.online .head p{color:#CFE0D3}
+.online .w{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center}
+.online ul{padding-left:1.2em}.online li{margin:.4em 0}
+.fan{position:relative;height:330px}
+.fan img{position:absolute;width:190px;border-radius:10px;box-shadow:0 8px 20px rgb(0 0 0/.35);left:50%;top:10px}
+@media(max-width:980px){.venues{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.hero .w,.inbox .w,.online .w{grid-template-columns:minmax(0,1fr)}.art{max-width:380px;margin-top:20px}.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.venues{grid-template-columns:minmax(0,1fr)}.fan{height:260px}.fan img{width:140px}}
+</style>
 </head>
 <body>
+<nav class="site-nav"><div class="w">
+  <a class="brand" href="index.html">Wisecrackers and Galahs!</a>
+  <span class="links"><a href="#venues">The venues</a><a href="rules.html">How to play</a><a href="#cast">The cast</a><a href="support.html">Help</a></span>
+  <a class="btn go" href="play.html">Play online</a>
+</div></nav>
 
-<nav class="site-nav">
-  <div class="wrap">
-    <a class="brand" href="index.html"><span class="brand-mark">🎄</span> Pull Another One</a>
-    <div class="nav-links">
-      <a href="rules.html">How to Play</a>
-      <a href="index.html#cards">The Cards</a>
-      <a href="support.html">Support</a>
-      <a class="nav-cta" href="play.html">Play the Game</a>
-    </div>
+<header class="hero" id="top"><div class="w">
+  <div>
+    <h1 class="title washed">Wisecrackers<br>and Galahs!</h1>
+    <p class="lede">It's Christmas at the old theatre, and the animals are putting on a show. Pull a cracker, draw a Power Card and step onto one of four stages: tell a joke, host a quiz, act out a charade or sing a carol.</p>
+    <div class="facts"><span>3 to 8 players</span><span>Ages 8 and up</span><span>30 to 60 minutes</span></div>
+    <div class="row"><a class="btn go" href="play.html">Play online</a><a class="btn" href="rules.html">How to play</a></div>
+    <p class="status">Playtest edition, Christmas 2026. Full release Christmas 2027.</p>
   </div>
-</nav>
-
-<!-- HERO -->
-<header class="hero hero-montage">
-  <!-- Montage backdrop: Character Cards and Power Cards, drifting -->
-  <div class="montage" aria-hidden="true">
-    <div class="montage-row montage-left">
-      <img src="assets/thumbs/venues/2.jpg" alt="">
-      <img src="assets/thumbs/characters/1.jpg" alt="">
-      <img src="assets/thumbs/venues/16.jpg" alt="">
-      <img src="assets/thumbs/venues/29.jpg" alt="">
-      <img src="assets/thumbs/characters/5.jpg" alt="">
-      <img src="assets/thumbs/venues/43.jpg" alt="">
-      <img src="assets/thumbs/venues/7.jpg" alt="">
-      <img src="assets/thumbs/characters/3.jpg" alt="">
-      <img src="assets/thumbs/venues/22.jpg" alt="">
-      <img src="assets/thumbs/venues/35.jpg" alt="">
-      <img src="assets/thumbs/characters/7.jpg" alt="">
-      <img src="assets/thumbs/venues/48.jpg" alt="">
-      <!-- duplicated for a seamless loop -->
-      <img src="assets/thumbs/venues/2.jpg" alt="">
-      <img src="assets/thumbs/characters/1.jpg" alt="">
-      <img src="assets/thumbs/venues/16.jpg" alt="">
-      <img src="assets/thumbs/venues/29.jpg" alt="">
-      <img src="assets/thumbs/characters/5.jpg" alt="">
-      <img src="assets/thumbs/venues/43.jpg" alt="">
-      <img src="assets/thumbs/venues/7.jpg" alt="">
-      <img src="assets/thumbs/characters/3.jpg" alt="">
-      <img src="assets/thumbs/venues/22.jpg" alt="">
-      <img src="assets/thumbs/venues/35.jpg" alt="">
-      <img src="assets/thumbs/characters/7.jpg" alt="">
-      <img src="assets/thumbs/venues/48.jpg" alt="">
-    </div>
-    <div class="montage-row montage-right">
-      <img src="assets/thumbs/venues/41.jpg" alt="">
-      <img src="assets/thumbs/characters/2.jpg" alt="">
-      <img src="assets/thumbs/venues/11.jpg" alt="">
-      <img src="assets/thumbs/venues/24.jpg" alt="">
-      <img src="assets/thumbs/characters/6.jpg" alt="">
-      <img src="assets/thumbs/venues/37.jpg" alt="">
-      <img src="assets/thumbs/venues/50.jpg" alt="">
-      <img src="assets/thumbs/characters/4.jpg" alt="">
-      <img src="assets/thumbs/venues/8.jpg" alt="">
-      <img src="assets/thumbs/venues/20.jpg" alt="">
-      <img src="assets/thumbs/characters/8.jpg" alt="">
-      <img src="assets/thumbs/venues/33.jpg" alt="">
-      <!-- duplicated for a seamless loop -->
-      <img src="assets/thumbs/venues/41.jpg" alt="">
-      <img src="assets/thumbs/characters/2.jpg" alt="">
-      <img src="assets/thumbs/venues/11.jpg" alt="">
-      <img src="assets/thumbs/venues/24.jpg" alt="">
-      <img src="assets/thumbs/characters/6.jpg" alt="">
-      <img src="assets/thumbs/venues/37.jpg" alt="">
-      <img src="assets/thumbs/venues/50.jpg" alt="">
-      <img src="assets/thumbs/characters/4.jpg" alt="">
-      <img src="assets/thumbs/venues/8.jpg" alt="">
-      <img src="assets/thumbs/venues/20.jpg" alt="">
-      <img src="assets/thumbs/characters/8.jpg" alt="">
-      <img src="assets/thumbs/venues/33.jpg" alt="">
-    </div>
+  <div class="art">
+    <div class="pic" role="img" aria-label="The kookaburra telling a joke at the microphone on the Comedy Lounge stage"></div>
+    <div class="fr"></div>
+    <img class="f1" src="assets/art/cast/galah.webp" alt="Galah in a gold paper crown">
+    <img class="f2" src="assets/art/cast/cockatoo.webp" alt="Cockatoo in a paper crown">
   </div>
+</div></header>
 
-  <div class="wrap hero-content">
-    <span class="badge">🎄 Coming Soon</span>
-    <h1>Pull another one.<br>See what happens.</h1>
-    <p class="tagline">The Christmas cracker comedy party game for 3–8 players. Draw a Power Card, perform the prompt on your Prompt Card, and race your table to the Prop Tokens.</p>
-    <div class="btn-row hero-cta">
-      <a class="btn btn-gold btn-lg" href="play.html">🎲 Play the Game</a>
-      <a class="btn btn-outline btn-lg" href="rules.html">📖 Read the Rules</a>
-    </div>
-    <div class="hero-stats">
-      <div class="hero-stat"><b>3–8</b><span>Players</span></div>
-      <div class="hero-stat"><b>52</b><span>Power Cards</span></div>
-      <div class="hero-stat"><b>8</b><span>Character Cards</span></div>
-      <div class="hero-stat"><b>8</b><span>Prop Tokens</span></div>
-    </div>
+<section id="venues"><div class="w">
+  <div class="head"><h2>Four stages in one old theatre</h2><p>The colour of the card you draw says which room you're in. Get it right as the audience and you win a bonus card.</p></div>
+  <div class="venues" id="vgrid"></div>
+</div></section>
+
+<section class="turn" id="turn"><div class="w">
+  <div class="head"><h2>Your turn, in five steps</h2><p>Always in this order. Before you draw, anyone may play Intermission to skip you.</p></div>
+  <div class="steps">
+    <div class="step" style="--c:var(--cl)"><h3>Power</h3><p>Play one Power Card you hold, if you like.</p></div>
+    <div class="step" style="--c:var(--tr)"><h3>Cash</h3><p>Swap each pair for that animal's token from the Pool.</p></div>
+    <div class="step" style="--c:var(--ss)"><h3>Draw</h3><p>Take the top card and put it face-up in front of you.</p></div>
+    <div class="step" style="--c:#6FA07F"><h3>Perform</h3><p>Do your next prompt for that card's venue.</p></div>
+    <div class="step" style="--c:var(--tr)"><h3>Keep</h3><p>Gave it a real go? Keep the card.</p></div>
   </div>
-</header>
+  <p class="win">Collect pairs to win Prop Tokens. First to 3 tokens takes the final bow (2 tokens with 6 to 8 players).</p>
+  <p><a class="btn" href="rules.html">Read the full rules</a></p>
+</div></section>
 
-<!-- HOW IT WORKS -->
-<section class="block">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="eyebrow">The Game</div>
-      <h2>Everyone at the table is the entertainment</h2>
-      <p>No screens to hide behind, no downtime between turns. Every Power Card sends someone into the spotlight — and having a go is all it takes to succeed.</p>
-    </div>
-    <div class="info-grid">
-      <div class="info-card">
-        <div class="icon">🎴</div>
-        <h3>Draw &amp; Perform</h3>
-        <p>Flip a Power Card. Its venue decides what kind of performance you give, and your Prompt Card supplies the exact material.</p>
-      </div>
-      <div class="info-card">
-        <div class="icon">🎭</div>
-        <h3>Have a Go, You Succeed</h3>
-        <p>Nobody scores your performance. Attempt it in good faith and it counts — the only way to fail is refusing. Can't sing? Pass and draw again, no penalty.</p>
-      </div>
-      <div class="info-card">
-        <div class="icon">🏆</div>
-        <h3>Collect Prop Tokens</h3>
-        <p>Draw your own animal for an instant Prop Token, or hold two Power Cards with the same name and cash the pair. First to the target takes a bow.</p>
-      </div>
-    </div>
-    <div class="btn-row" style="justify-content:center; margin-top:2.5rem;">
-      <a class="btn btn-gold" href="rules.html">📖 Full Rules</a>
-      <a class="btn btn-outline" href="play.html">🎲 Play Now</a>
-    </div>
+<section class="inbox"><div class="w">
+  <div>
+    <h2>In the box</h2>
+    <ul>
+      <li><b>52 Power Cards:</b> 13 powers, each in all four venues</li>
+      <li><b>13 Prop Tokens</b>, one for each animal</li>
+      <li><b>8 Christmas crackers</b>, each with a paper crown, a Prop Token and your Prompt Cards</li>
+      <li><b>Spare Prompt Cards</b>, for when a venue's prompts run out</li>
+      <li><b>A 12-page rules booklet</b></li>
+    </ul>
   </div>
-</section>
+  <div><div class="panel label"><img src="assets/art/outer-label.jpg" alt="The game box lid: the kookaburra at the microphone, the title, a galah and a cockatoo"></div><p class="cap">The playtest box</p></div>
+</div></section>
 
-<!-- POWER CARDS -->
-<section class="block alt" id="cards">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="eyebrow">The Deck</div>
-      <h2>52 Power Cards, 13 of them different</h2>
-      <p>Each of the thirteen Power Cards appears once in every venue. Hold two with the same name and you can cash the pair for a Prop Token — so the card you need is always sitting face-up in front of somebody.</p>
-      <p class="art-note">🎨 A sample of the deck. Card artwork is being refreshed against the latest rules, so a few cards are not shown yet.</p>
-    </div>
-    <div class="card-gallery">
-      <img loading="lazy" src="assets/thumbs/venues/2.jpg" alt="Warm-Up Act Power Card, Comedy Lounge">
-      <img loading="lazy" src="assets/thumbs/venues/3.jpg" alt="Standing Ovation Power Card, Comedy Lounge">
-      <img loading="lazy" src="assets/thumbs/venues/4.jpg" alt="Prop Master Power Card, Comedy Lounge">
-      <img loading="lazy" src="assets/thumbs/venues/15.jpg" alt="Warm-Up Act Power Card, The Club">
-      <img loading="lazy" src="assets/thumbs/venues/16.jpg" alt="Standing Ovation Power Card, The Club">
-      <img loading="lazy" src="assets/thumbs/venues/33.jpg" alt="Pie In The Face Power Card, The Royal Show">
-      <img loading="lazy" src="assets/thumbs/venues/34.jpg" alt="Stage Hook Power Card, The Royal Show">
-      <img loading="lazy" src="assets/thumbs/venues/35.jpg" alt="Intermission Power Card, The Royal Show">
-      <img loading="lazy" src="assets/thumbs/venues/49.jpg" alt="Clap Back Power Card, The School Play">
-      <img loading="lazy" src="assets/thumbs/venues/50.jpg" alt="Mime Time Power Card, The School Play">
-      <img loading="lazy" src="assets/thumbs/venues/51.jpg" alt="Stage Left Stage Right Power Card, The School Play">
-      <img loading="lazy" src="assets/thumbs/venues/52.jpg" alt="Giggle Box Power Card, The School Play">
-    </div>
+<section id="cast"><div class="w">
+  <div class="head"><h2>Meet the cast</h2><p>Thirteen animals, thirteen powers. Each one turns up in every venue, wearing that room's colours.</p></div>
+  <div class="cast" id="cast-grid"></div>
+</div></section>
+
+<section id="cards" style="padding-top:20px"><div class="w">
+  <div class="head"><h2>All 52 Power Cards</h2></div>
+  <div class="tabs" id="tabs" role="group" aria-label="Show cards from"></div>
+  <div class="strip" id="strip" tabindex="0" aria-label="Power Cards"></div>
+  <div class="nav2"><button class="btn" id="prev" type="button">Previous</button><button class="btn" id="next" type="button">Next</button></div>
+</div></section>
+
+<section class="online" id="online"><div class="w">
+  <div>
+    <h2>Play it online</h2>
+    <p>No box yet? The online table runs the whole game on one phone, tablet or laptop that you pass around.</p>
+    <ul>
+      <li>It deals the Prompt Cards, shuffles the deck and keeps the Pool.</li>
+      <li>It spots your pairs and tells you when a power can be played.</li>
+      <li>Punchlines and quiz answers stay hidden until the performer reveals them.</li>
+    </ul>
+    <p><a class="btn go" href="play.html">Start a game</a></p>
   </div>
-</section>
-
-<!-- CHARACTER CARDS -->
-<section class="block" id="characters">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="eyebrow">Pick Your Animal</div>
-      <h2>8 Character Cards</h2>
-      <p>Your Character Card fixes your animal — draw a Power Card carrying it and that's an instant Prop Token — and your home venue, which sets the kind of performance you give.</p>
-      <p class="art-note">🎨 Artwork shown is from an earlier print run; the rules text on these cards is being updated.</p>
-    </div>
-    <div class="card-gallery characters">
-      <img loading="lazy" src="assets/thumbs/characters/1.jpg" alt="Kookaburra Character Card">
-      <img loading="lazy" src="assets/thumbs/characters/2.jpg" alt="Cockatoo Character Card">
-      <img loading="lazy" src="assets/thumbs/characters/3.jpg" alt="Quokka Character Card">
-      <img loading="lazy" src="assets/thumbs/characters/4.jpg" alt="Magpie Character Card">
-      <img loading="lazy" src="assets/thumbs/characters/5.jpg" alt="Emu Character Card">
-      <img loading="lazy" src="assets/thumbs/characters/6.jpg" alt="Galah Character Card">
-      <img loading="lazy" src="assets/thumbs/characters/7.jpg" alt="Echidna Character Card">
-      <img loading="lazy" src="assets/thumbs/characters/8.jpg" alt="Platypus Character Card">
-    </div>
+  <div class="fan" aria-hidden="true">
+    <img src="assets/art/cards/05.webp" alt="" style="transform:translateX(-95%) rotate(-12deg)">
+    <img src="assets/art/cards/37.webp" alt="" style="transform:translateX(-5%) rotate(10deg)">
+    <img src="assets/art/cards/14.webp" alt="" style="transform:translateX(-50%) rotate(-1deg);top:0">
   </div>
-</section>
+</div></section>
 
-<!-- PROP TOKENS -->
-<section class="block alt">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="eyebrow">The Goal</div>
-      <h2>First to the Prop Token target wins</h2>
-      <p>Eight Prop Tokens sit in the Pool at the centre of the table. Collect three at 3–5 players, or two at 6–8, and the game ends on the spot.</p>
-    </div>
-    <div class="token-strip">
-      <div class="token-item"><div class="token-img" style="background-image:url('assets/token/1. The golden mike.png')"></div><span>The Golden Mic</span></div>
-      <div class="token-item"><div class="token-img" style="background-image:url('assets/token/2. The script scroll.png')"></div><span>The Script Scroll</span></div>
-      <div class="token-item"><div class="token-img" style="background-image:url('assets/token/3. The gilden gavel.png')"></div><span>The Giggle Gavel</span></div>
-      <div class="token-item"><div class="token-img" style="background-image:url('assets/token/4. the tiny trombone.png')"></div><span>The Tiny Trombone</span></div>
-      <div class="token-item"><div class="token-img" style="background-image:url('assets/token/5. The rubber chicken.png')"></div><span>The Rubber Chicken</span></div>
-      <div class="token-item"><div class="token-img" style="background-image:url('assets/token/6 The banana skin.png')"></div><span>The Banana Skin</span></div>
-      <div class="token-item"><div class="token-img" style="background-image:url('assets/token/7. The mask of comedy.png')"></div><span>The Mask of Comedy</span></div>
-      <div class="token-item"><div class="token-img" style="background-image:url('assets/token/8. The prop box.png')"></div><span>The Prop Box</span></div>
-    </div>
-  </div>
-</section>
+<footer class="site-footer"><div class="w">
+  <span>Wisecrackers and Galahs! by Luciole Designs, Canberra. Playtest edition.</span>
+  <nav><a href="rules.html">How to play</a><a href="play.html">Play online</a><a href="support.html">Help</a></nav>
+</div></footer>
 
-<!-- PLAY / RULES CTA -->
-<section class="block">
-  <div class="wrap">
-    <div class="feature-split">
-      <div>
-        <div class="eyebrow">Free Digital Companion</div>
-        <h2>Play it right now, in your browser</h2>
-        <p style="color:var(--text-muted); margin-top:0.75rem;">The Companion App is the digital table. It deals the Power Cards, tracks every hand and Prop Token, and calls Animal Affinity for you — no rulebook flipping mid-performance.</p>
-        <ul class="feature-list">
-          <li>Deals and shuffles the 52 Power Cards for you</li>
-          <li>Spots your pairs and cashes them for Prop Tokens</li>
-          <li>Shows every player's Power Cards face-up, so you know what to target</li>
-          <li>Built-in tutorial for a table that has never played</li>
-          <li>Pass one phone around, or everyone joins from their own</li>
-        </ul>
-        <div class="btn-row" style="margin-top:1.75rem;">
-          <a class="btn btn-gold btn-lg" href="play.html">🎲 Play the Game</a>
-          <a class="btn btn-outline btn-lg" href="rules.html">📖 Read the Rules</a>
-        </div>
-      </div>
-      <div class="phone-mock">
-        <div class="emoji">🎄</div>
-        <h4>Pull Another One</h4>
-        <p>First to the Prop Token target wins</p>
-        <a class="btn btn-outline" href="play.html" style="width:100%;">Start a Game →</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- NOTIFY -->
-<section class="block alt" id="notify">
-  <div class="wrap notify-card">
-    <div class="eyebrow">Coming Soon</div>
-    <h2>Be the first to know when it hits shelves</h2>
-    <p style="color:var(--text-muted); margin-top:0.75rem;">Pull Another One is in final testing. Drop your email and we'll let you know the moment it's available.</p>
-    <form class="notify-row" action="mailto:carl.heinrich@gmail.com" method="post" enctype="text/plain">
-      <input type="email" name="email" placeholder="you@example.com" required>
-      <button type="submit" class="btn btn-gold">Notify Me</button>
-    </form>
-    <p class="notify-note">Or just email us directly at <a href="mailto:carl.heinrich@gmail.com" style="color:var(--gold);">carl.heinrich@gmail.com</a> — no spam, just a launch heads-up.</p>
-  </div>
-</section>
-
-<footer class="site-footer">
-  <div class="wrap footer-inner">
-    <div>
-      <div class="footer-brand">🎄 Pull Another One</div>
-      <p class="footer-tag">A party game by Luciole Designs. Blending playful design with technology.</p>
-    </div>
-    <div class="footer-links">
-      <div class="footer-col">
-        <h4>Game</h4>
-        <a href="rules.html">How to Play</a>
-        <a href="index.html#cards">The Cards</a>
-        <a href="play.html">Play the Game</a>
-      </div>
-      <div class="footer-col">
-        <h4>Help</h4>
-        <a href="support.html">Support &amp; FAQ</a>
-        <a href="mailto:carl.heinrich@gmail.com">Contact Us</a>
-      </div>
-    </div>
-  </div>
-  <p class="footer-bottom">© 2026 Luciole Designs. Pull Another One is currently in development.</p>
-</footer>
-
+<script type="module">
+import { VENUES, VENUE_ORDER, POWERS, cardArt, animalArt } from "./data/game-data.js";
+const $ = (id) => document.getElementById(id);
+const cap = (s) => s[0].toUpperCase() + s.slice(1);
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+$("vgrid").innerHTML = VENUE_ORDER.map((k) => { const v = VENUES[k]; return `<div class="panel v"><div class="img" style="background-image:url(assets/art/venues/venue-${k}.jpg)"></div><div class="bar" style="background:${v.colour};color:${v.ink}">${v.name}</div><div class="txt"><b>${esc(v.you)}</b><span>Bonus card: ${esc(v.bonus.split(". ")[0].replace(/\.$/, ""))}.</span></div></div>`; }).join("");
+$("cast-grid").innerHTML = POWERS.map((p) => `<div class="panel who"><img src="${animalArt(p.animal)}" alt="${cap(p.animal)}" loading="lazy"><h3>${p.name}</h3><div class="an">${cap(p.animal)}</div><p>${esc(p.text)}</p></div>`).join("");
+const tabs = $("tabs"), strip = $("strip");
+function show(k) {
+  const s = VENUE_ORDER.indexOf(k) * 13;
+  strip.innerHTML = POWERS.map((p, i) => `<img src="${cardArt(s + i + 1)}" alt="${p.name}, ${VENUES[k].name}" loading="lazy">`).join("");
+  strip.scrollLeft = 0;
+  tabs.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.k === k));
+}
+tabs.innerHTML = VENUE_ORDER.map((k) => `<button class="btn" type="button" data-k="${k}">${VENUES[k].name}</button>`).join("");
+tabs.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) show(b.dataset.k); });
+show("CL");
+const step = (d) => strip.scrollBy({ left: d * strip.clientWidth * 0.8, behavior: "smooth" });
+$("prev").onclick = () => step(-1); $("next").onclick = () => step(1);
+strip.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1); });
+</script>
 </body>
 </html>
