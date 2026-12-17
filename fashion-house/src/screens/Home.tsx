@@ -2,6 +2,9 @@ import { motion } from 'framer-motion';
 import { useGame, hasSoloSave } from '../store/game';
 import Fireflies from '../ui/Fireflies';
 import Look from '../ui/Look';
+import { art } from '../ui/art';
+
+const EMBLEM = art('key/fh-monogram');
 
 const PARADE = [
   { silhouette: 'gown', fabric: 'silk', style: 'paris' },
@@ -27,6 +30,12 @@ export default function Home() {
       </header>
 
       <section className="mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center px-5 py-10 text-center">
+        {EMBLEM && (
+          <motion.img src={EMBLEM} alt="" aria-hidden="true" draggable={false}
+            className="mb-6 w-24 rounded-lg sm:w-28"
+            style={{ boxShadow: '0 0 60px -10px rgba(200,151,63,.5)' }}
+            initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.9 }} />
+        )}
         <motion.p className="eyebrow" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }}>
           A season from morning to midnight
         </motion.p>

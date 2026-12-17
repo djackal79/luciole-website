@@ -7,6 +7,7 @@ import { buildCost, collectionScore, fabricPrice, showScore, trendMatches } from
 import type { Action, Collection, GameState, Player } from '../engine/types';
 import Look, { Swatch } from '../ui/Look';
 import { sfx } from '../ui/sfx';
+import { art, spaceArt } from '../ui/art';
 import { saveLook } from '../screens/Lookbook';
 import { CountUp, Die, Flashes, Points, Shell, WalkGame, WORLD_LOOK } from './parts';
 
@@ -53,7 +54,7 @@ function Maison(props: P) {
   const pend = game.pending as Extract<GameState['pending'], { kind: 'maison' }>;
   useEffect(() => { sfx.cash(); }, []);
   return (
-    <Shell world="maison" eyebrow={`${who(game, p, mine)} is home`} title="La Maison" line="The lights come on in the atelier. Pay day."
+    <Shell art={spaceArt(game)} big world="maison" eyebrow={`${who(game, p, mine)} is home`} title="La Maison" line="The lights come on in the atelier. Pay day."
       footer={<Foot {...props} />}>
       <div className="flex flex-1 flex-col items-center justify-center gap-4">
         <p className="font-display text-7xl text-brass"><CountUp to={pend.pay} prefix="$" /></p>
@@ -69,7 +70,7 @@ function Inspiration(props: P) {
   const pend = game.pending as Extract<GameState['pending'], { kind: 'inspiration' }>;
   const full = p.muses.length >= RULES.maxMuses;
   return (
-    <Shell world="maison" eyebrow={`${who(game, p, mine)} · ${space(game).name}`} title="A muse walks in"
+    <Shell art={spaceArt(game)} world="maison" eyebrow={`${who(game, p, mine)} · ${space(game).name}`} title="A muse walks in"
       line="Keep one. At Fashion Week, every muse that shares your look's style adds +2." footer={<Foot {...props} />}>
       <div className="grid grid-cols-2 items-start gap-3 sm:gap-6">
         {pend.options.map((id, i) => {
@@ -107,7 +108,7 @@ function Fabric(props: P) {
   const { game, p, mine, act, busy } = props;
   const pend = game.pending as Extract<GameState['pending'], { kind: 'fabric' }>;
   return (
-    <Shell world="maison" eyebrow={`${who(game, p, mine)} · ${space(game).name}`} title="The bolts are out"
+    <Shell art={spaceArt(game)} world="maison" eyebrow={`${who(game, p, mine)} · ${space(game).name}`} title="The bolts are out"
       line="A swatch in hand means no rush fee when you cut it later." footer={
         <Foot {...props}><button className="btn-cur" disabled={busy} onClick={() => void act({ type: 'pass' })}>Walk on by</button></Foot>
       }>
@@ -160,7 +161,7 @@ function Studio(props: P) {
 
   if (game.resolved || !mine) {
     return (
-      <Shell world={world} eyebrow={`${who(game, p, mine)} · Design Studio`} title={built ? built.name : game.resolved ? 'The studio stays quiet' : 'Sketching…'}
+      <Shell art={spaceArt(game)} world={world} eyebrow={`${who(game, p, mine)} · Design Studio`} title={built ? built.name : game.resolved ? 'The studio stays quiet' : 'Sketching…'}
         footer={<Foot {...props} />}>
         <div className="flex flex-1 flex-col items-center justify-center gap-4">
           {built ? (
@@ -188,7 +189,7 @@ function Studio(props: P) {
   );
   const chip = (on: boolean) => `shrink-0 border px-3 py-2 text-left text-sm transition-colors ${on ? 'border-ember bg-ember/15' : 'border-ember/25 opacity-80 hover:opacity-100'}`;
   return (
-    <Shell world={world} eyebrow="Your house · Design Studio" title="Cut a collection" footer={
+    <Shell art={spaceArt(game)} world={world} eyebrow="Your house · Design Studio" title="Cut a collection" footer={
       <>
         <div className="flex w-full max-w-md gap-2">
           <button className="btn-cur flex-1" disabled={busy} onClick={() => void act({ type: 'pass' })}>Not today</button>
@@ -258,7 +259,7 @@ function Sampling(props: P) {
   const done = pend.sampled ? p.collections.find((c) => c.id === pend.sampled) : null;
   useEffect(() => { if (done) sfx.stitch(); }, [done]);
   return (
-    <Shell world="maison" eyebrow={`${who(game, p, mine)} · Sampling Room`} title={done ? 'The toile is perfect' : 'Perfect a sample'}
+    <Shell art={spaceArt(game)} world="maison" eyebrow={`${who(game, p, mine)} · Sampling Room`} title={done ? 'The toile is perfect' : 'Perfect a sample'}
       line={`$${RULES.sampleCost} to add +${RULES.sampleBonus} to one unshown collection.`}
       footer={<Foot {...props}><button className="btn-cur" disabled={busy} onClick={() => void act({ type: 'pass' })}>Leave it as is</button></Foot>}>
       <div className="flex flex-1 flex-wrap items-center justify-center gap-6">
@@ -304,7 +305,7 @@ function Buyer(props: P) {
     p.role === 'Buyer' ? 'Buyer role: +$6' : null,
   ].filter(Boolean);
   return (
-    <Shell world="atelier" eyebrow={`${who(game, p, mine)} · Buyer Meeting`} title={b.name} line="A contract slides across the table."
+    <Shell art={spaceArt(game)} world="atelier" eyebrow={`${who(game, p, mine)} · Buyer Meeting`} title={b.name} line="A contract slides across the table."
       footer={
         <Foot {...props}>
           <div className="flex w-full max-w-md gap-2">
@@ -351,7 +352,7 @@ function Celebrity(props: P) {
   const o = pend.outcome;
   const worn = o?.collection ? p.collections.find((x) => x.id === o.collection) : null;
   return (
-    <Shell world="atelier" eyebrow={`${who(game, p, mine)} · Celebrity Client`} title={c.name}
+    <Shell art={spaceArt(game)} world="atelier" eyebrow={`${who(game, p, mine)} · Celebrity Client`} title={c.name}
       line={`Loves ${taste.name}. A perfect match earns ${c.prestige} prestige and ${k(c.followers)} followers; anything else, half.`}
       footer={<Foot {...props}><button className="btn-cur" disabled={busy} onClick={() => void act({ type: 'dress', collection: null })}>Send a sample (+500 followers)</button></Foot>}>
       {o && worn && <Flashes count={o.matched ? 7 : 3} />}
@@ -397,7 +398,7 @@ function Retail(props: P) {
   const extra = RULES.payPerBoutique + (p.role === 'Buyer' ? RULES.buyerBoutiqueBonus : 0);
   useEffect(() => { if (pend.opened) sfx.fanfare(); }, [pend.opened]);
   return (
-    <Shell world="atelier" eyebrow={`${who(game, p, mine)} · Retail Launch`} title={pend.opened ? `Boutique ${p.boutiques} is open` : 'An empty shopfront'}
+    <Shell art={spaceArt(game)} world="atelier" eyebrow={`${who(game, p, mine)} · Retail Launch`} title={pend.opened ? `Boutique ${p.boutiques} is open` : 'An empty shopfront'}
       line={`Each boutique pays $${extra} more every pay day. Opening one is +1 prestige.`}
       footer={
         <Foot {...props}>
@@ -433,7 +434,7 @@ function Event(props: P) {
   const e = byId(EVENTS, pend.card);
   const world = space(game).world;
   return (
-    <Shell world={world} eyebrow={`${who(game, p, mine)} · ${space(game).name}`} title="The press has a story" footer={<Foot {...props} />}>
+    <Shell art={spaceArt(game)} world={world} eyebrow={`${who(game, p, mine)} · ${space(game).name}`} title="The press has a story" footer={<Foot {...props} />}>
       <div className="flex flex-1 flex-col items-center justify-center gap-6" style={{ perspective: 900 }}>
         <motion.div initial={{ rotateY: 180, opacity: 0 }} animate={{ rotateY: 0, opacity: 1 }} transition={{ duration: 0.9 }}
           className="w-full max-w-sm border border-ember/50 p-6 text-center" style={{ background: WORLD_LOOK[world].bg }}>
@@ -466,7 +467,7 @@ function Shoot(props: P) {
   const featured = pend.featured ? p.collections.find((c) => c.id === pend.featured) : null;
   if (pend.step === 'feature') {
     return (
-      <Shell world="nocturne" eyebrow={`${who(game, p, mine)} · Fashion Shoot`} title="Who's on the cover?"
+      <Shell art={spaceArt(game)} world="nocturne" eyebrow={`${who(game, p, mine)} · Fashion Shoot`} title="Who's on the cover?"
         line={`Every shoot brings ${k(RULES.shootFollowers)} followers, plus more for a strong look${p.role === 'Stylist' ? ', plus 1,000 for a Stylist' : ''}. Then you choose the next trend.`}
         footer={<Foot {...props}><button className="btn-line" disabled={busy} onClick={() => void act({ type: 'feature', collection: null })}>Shoot the house, no look</button></Foot>}>
         <div className="flex flex-1 flex-wrap items-center justify-center gap-4">
@@ -484,7 +485,7 @@ function Shoot(props: P) {
     );
   }
   return (
-    <Shell world="nocturne" eyebrow={`${who(game, p, mine)} · Fashion Shoot`} title={pend.step === 'done' ? 'The trend is set' : 'Set the next trend'}
+    <Shell art={spaceArt(game)} world="nocturne" eyebrow={`${who(game, p, mine)} · Fashion Shoot`} title={pend.step === 'done' ? 'The trend is set' : 'Set the next trend'}
       footer={<Foot {...props} />}>
       {pend.step === 'trend' && <Flashes count={6} />}
       <div className="grid flex-1 items-center gap-8 sm:grid-cols-2">
@@ -542,7 +543,7 @@ function FashionWeek(props: P) {
 
   if (result && shown) {
     return (
-      <Shell world="nocturne" eyebrow={`${who(game, p, mine)} · Fashion Week`} title={shown.name} footer={<Foot {...props} />}>
+      <Shell art={spaceArt(game)} world="nocturne" eyebrow={`${who(game, p, mine)} · Fashion Week`} title={shown.name} footer={<Foot {...props} />}>
         <Flashes count={8} start={900} />
         <Judging parts={result.parts} total={result.total} look={shown} />
       </Shell>
@@ -550,14 +551,14 @@ function FashionWeek(props: P) {
   }
   if (game.resolved) {
     return (
-      <Shell world="nocturne" eyebrow={`${who(game, p, mine)} · Fashion Week`} title="Front row tonight" line="+500 followers for being seen." footer={<Foot {...props} />}>
+      <Shell art={spaceArt(game)} world="nocturne" eyebrow={`${who(game, p, mine)} · Fashion Week`} title="Front row tonight" line="+500 followers for being seen." footer={<Foot {...props} />}>
         <div className="flex-1" />
       </Shell>
     );
   }
   if (!mine) {
     return (
-      <Shell world="nocturne" eyebrow={`${p.name} · Fashion Week`} title="Backstage" footer={<Foot {...props} />}>
+      <Shell art={spaceArt(game)} world="nocturne" eyebrow={`${p.name} · Fashion Week`} title="Backstage" footer={<Foot {...props} />}>
         <div className="flex flex-1 items-center justify-center">
           <motion.p className="font-serif text-2xl italic" animate={{ opacity: [0.4, 1, 0.4] }} transition={{ repeat: Infinity, duration: 2 }}>
             Steaming, pinning, one last look in the mirror…
@@ -568,7 +569,7 @@ function FashionWeek(props: P) {
   }
   if (pick) {
     return (
-      <Shell world="nocturne" eyebrow="Your house · Fashion Week" title="Walk it" line="The model, the lights, three steps to the end of the runway."
+      <Shell art={spaceArt(game)} world="nocturne" eyebrow="Your house · Fashion Week" title="Walk it" line="The model, the lights, three steps to the end of the runway."
         footer={<button className="btn-quiet" onClick={() => setPick(null)}>Choose a different look</button>}>
         <div className="flex flex-1 flex-col items-center justify-center gap-6">
           <Look silhouette={pick.silhouette} fabric={pick.fabric} style={pick.style} size={200} />
@@ -578,7 +579,7 @@ function FashionWeek(props: P) {
     );
   }
   return (
-    <Shell world="nocturne" eyebrow="Your house · Fashion Week" title="Which look closes the show?"
+    <Shell art={spaceArt(game)} world="nocturne" eyebrow="Your house · Fashion Week" title="Which look closes the show?"
       line="Shown collections score once. Muses, the trend, your role and your followers all add to it."
       footer={<button className="btn-line" disabled={busy} onClick={() => void act({ type: 'pass' })}>Watch from the front row (+500 followers)</button>}>
       <div className="flex flex-1 flex-wrap items-center justify-center gap-4">
@@ -646,7 +647,7 @@ function Awards(props: P) {
     return () => clearTimeout(t);
   }, [n, pend.winners.length]);
   return (
-    <Shell world="nocturne" eyebrow={`Hosted by ${mine ? 'your house' : p.name}`} title="Les Lucioles" line="The firefly awards. One warm light, four envelopes."
+    <Shell art={art('key/trophy')} big world="nocturne" eyebrow={`Hosted by ${mine ? 'your house' : p.name}`} title="Les Lucioles" line="The firefly awards. One warm light, four envelopes."
       footer={<Foot {...props} />}>
       <div className="flex flex-1 flex-col items-center justify-center gap-3">
         {pend.winners.map((w, i) => (

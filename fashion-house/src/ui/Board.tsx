@@ -2,6 +2,9 @@ import { motion } from 'framer-motion';
 import { SPACES, TRENDS, byId, type World } from '../engine/data';
 import type { GameState } from '../engine/types';
 import { SpaceIcon } from './icons';
+import { art } from './art';
+
+const SKY = art('key/board-sky');
 
 // The runway loop. One lap is one season: daylight at La Maison, afternoon in
 // the atelier, after dark on the runway. The sky inside the loop moves with it.
@@ -53,12 +56,25 @@ export default function Board({
           <stop offset=".3" stopColor="#C8973F" stopOpacity=".5" />
           <stop offset="1" stopColor="#C8973F" stopOpacity="0" />
         </radialGradient>
+        <radialGradient id="hush" cx=".5" cy=".5" r=".5">
+          <stop offset="0" stopColor="#14161A" stopOpacity=".55" />
+          <stop offset=".7" stopColor="#14161A" stopOpacity=".15" />
+          <stop offset="1" stopColor="#14161A" stopOpacity="0" />
+        </radialGradient>
         <clipPath id="inner"><ellipse cx={CX} cy={CY} rx={RX - 26} ry={RY - 26} /></clipPath>
       </defs>
 
       <g clipPath="url(#inner)">
         <rect width={W} height={H} fill="url(#sky)" />
-        <circle cx={70} cy={360} r={70} fill="url(#sun)" />
+        {SKY ? (
+          <>
+            {/* painted sky: rotated so morning sits by La Maison and night by the runway */}
+            <image href={SKY} x={CX - 205} y={CY - 205} width={410} height={410} transform={`rotate(-80 ${CX} ${CY})`} preserveAspectRatio="xMidYMid slice" />
+            <ellipse cx={CX} cy={CY} rx={RX - 26} ry={RY - 26} fill="url(#hush)" />
+          </>
+        ) : (
+          <circle cx={70} cy={360} r={70} fill="url(#sun)" />
+        )}
         {[[250, 120], [285, 170], [230, 90], [270, 230]].map(([x, y], i) => (
           <motion.circle key={i} cx={x} cy={y} r={9} fill="url(#fly)"
             animate={{ opacity: [0.2, 1, 0.2] }} transition={{ duration: 2.6 + i * 0.7, repeat: Infinity, delay: i * 0.5 }} />

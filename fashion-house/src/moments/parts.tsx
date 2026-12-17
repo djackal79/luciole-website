@@ -27,8 +27,9 @@ export const WORLD_LOOK: Record<World, { bg: string; fg: string; sub: string; li
   nocturne: { base: '#16171c', bg: 'radial-gradient(ellipse at 50% 20%, rgba(200,151,63,.22) 0%, #23202B 40%, #14161A 100%)', fg: '#EFE9DD', sub: '#8B8B85', line: 'rgba(239,233,221,.14)' },
 };
 
-export function Shell({ world, eyebrow, title, line, children, footer }: {
+export function Shell({ world, eyebrow, title, line, children, footer, art, big = false }: {
   world: World; eyebrow: string; title: string; line?: string; children: ReactNode; footer: ReactNode;
+  art?: string; big?: boolean;
 }) {
   const w = WORLD_LOOK[world];
   return (
@@ -44,6 +45,12 @@ export function Shell({ world, eyebrow, title, line, children, footer }: {
         <motion.h2 className="mt-2 text-center text-4xl sm:text-5xl"
           initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.6 }}>{title}</motion.h2>
         {line && <p className="mt-2 text-center font-serif text-lg italic" style={{ color: w.sub }}>{line}</p>}
+        {art && (
+          <motion.img src={art} alt="" aria-hidden="true" draggable={false}
+            className={`mx-auto mt-5 aspect-square rounded-xl object-cover ${big ? 'w-[min(68vw,300px)]' : 'w-24 sm:w-28'}`}
+            style={{ boxShadow: world === 'maison' ? '0 12px 30px -12px rgba(58,51,44,.45)' : '0 0 50px -8px rgba(200,151,63,.45)', border: `1px solid ${w.line}` }}
+            initial={{ opacity: 0, scale: 0.92, y: 8 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ delay: 0.25, duration: 0.7 }} />
+        )}
         <div className="mt-8 flex flex-1 flex-col">{children}</div>
         <div className="sticky bottom-0 -mx-5 mt-6 flex flex-col items-center gap-2 px-5 pb-[max(12px,env(safe-area-inset-bottom))] pt-6" style={{ background: `linear-gradient(to top, ${w.base} 72%, transparent)` }}>{footer}</div>
       </div>
