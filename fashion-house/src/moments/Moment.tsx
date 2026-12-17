@@ -552,7 +552,7 @@ function FashionWeek(props: P) {
 
   if (result && shown) {
     return (
-      <Shell backdrop={art('key/fashion-week-runway')} world="nocturne" eyebrow={`${who(game, p, mine)} · Fashion Week`} title={shown.name} footer={<Foot {...props} />}>
+      <Shell art={spaceArt(game)} backdrop={art('key/fashion-week-runway')} world="nocturne" eyebrow={`${who(game, p, mine)} · Fashion Week`} title={shown.name} footer={<Foot {...props} />}>
         <Flashes count={8} start={900} />
         <Judging parts={result.parts} total={result.total} look={shown} />
       </Shell>
@@ -560,14 +560,14 @@ function FashionWeek(props: P) {
   }
   if (game.resolved) {
     return (
-      <Shell backdrop={art('key/fashion-week-runway')} world="nocturne" eyebrow={`${who(game, p, mine)} · Fashion Week`} title="Front row tonight" line="+500 followers for being seen." footer={<Foot {...props} />}>
+      <Shell art={spaceArt(game)} backdrop={art('key/fashion-week-runway')} world="nocturne" eyebrow={`${who(game, p, mine)} · Fashion Week`} title="Front row tonight" line="+500 followers for being seen." footer={<Foot {...props} />}>
         <div className="flex-1" />
       </Shell>
     );
   }
   if (!mine) {
     return (
-      <Shell backdrop={art('key/fashion-week-runway')} world="nocturne" eyebrow={`${p.name} · Fashion Week`} title="Backstage" footer={<Foot {...props} />}>
+      <Shell art={spaceArt(game)} backdrop={art('key/fashion-week-runway')} world="nocturne" eyebrow={`${p.name} · Fashion Week`} title="Backstage" footer={<Foot {...props} />}>
         <div className="flex flex-1 items-center justify-center">
           <motion.p className="font-serif text-2xl italic" animate={{ opacity: [0.4, 1, 0.4] }} transition={{ repeat: Infinity, duration: 2 }}>
             Steaming, pinning, one last look in the mirror…
@@ -588,7 +588,7 @@ function FashionWeek(props: P) {
     );
   }
   return (
-    <Shell backdrop={art('key/fashion-week-runway')} world="nocturne" eyebrow="Your house · Fashion Week" title="Which look closes the show?"
+    <Shell art={spaceArt(game)} backdrop={art('key/fashion-week-runway')} world="nocturne" eyebrow="Your house · Fashion Week" title="Which look closes the show?"
       line="Shown collections score once. Muses, the trend, your role and your followers all add to it."
       footer={<button className="btn-line" disabled={busy} onClick={() => void act({ type: 'pass' })}>Watch from the front row (+500 followers)</button>}>
       <div className="flex flex-1 flex-wrap items-center justify-center gap-4">
@@ -656,7 +656,7 @@ function Awards(props: P) {
     return () => clearTimeout(t);
   }, [n, pend.winners.length]);
   return (
-    <Shell art={art('key/trophy')} big backdrop={art('key/les-lucioles-awards')} world="nocturne" eyebrow={`Hosted by ${mine ? 'your house' : p.name}`} title="Les Lucioles" line="The firefly awards. One warm light, four envelopes."
+    <Shell art={art('spaces/awards') ?? art('key/trophy')} big backdrop={art('key/les-lucioles-awards')} world="nocturne" eyebrow={`Hosted by ${mine ? 'your house' : p.name}`} title="Les Lucioles" line="The firefly awards. One warm light, four envelopes."
       footer={<Foot {...props} />}>
       <div className="flex flex-1 flex-col items-center justify-center gap-3">
         {pend.winners.map((w, i) => (

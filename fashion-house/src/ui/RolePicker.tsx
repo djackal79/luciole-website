@@ -1,4 +1,5 @@
 import { ROLES, type RoleId } from '../engine/data';
+import { art } from './art';
 
 export default function RolePicker({ value, onChange, taken = [] }: { value: RoleId; onChange: (r: RoleId) => void; taken?: RoleId[] }) {
   return (
@@ -13,9 +14,14 @@ export default function RolePicker({ value, onChange, taken = [] }: { value: Rol
             onClick={() => onChange(r.id)}
             className={`flex gap-4 border p-4 text-left transition-colors ${on ? 'border-ember bg-ember/10' : 'border-bone/15 hover:border-bone/40'}`}
           >
-            <span className={`grid h-12 w-12 shrink-0 place-items-center border font-display text-2xl ${on ? 'border-ember text-ember' : 'border-bone/30 text-bone/70'}`}>
-              {r.monogram}
-            </span>
+            {art(`roles/${r.id.toLowerCase()}`) ? (
+              <img src={art(`roles/${r.id.toLowerCase()}`)} alt="" draggable={false}
+                className={`h-24 w-20 shrink-0 border object-cover object-top transition ${on ? 'border-ember' : 'border-bone/20 opacity-80 grayscale-[35%]'}`} />
+            ) : (
+              <span className={`grid h-12 w-12 shrink-0 place-items-center border font-display text-2xl ${on ? 'border-ember text-ember' : 'border-bone/30 text-bone/70'}`}>
+                {r.monogram}
+              </span>
+            )}
             <span className="min-w-0">
               <span className="flex items-baseline gap-2">
                 <span className="font-display text-lg">{r.title}</span>
