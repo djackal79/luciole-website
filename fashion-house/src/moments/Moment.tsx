@@ -9,7 +9,7 @@ import Look, { Swatch } from '../ui/Look';
 import { sfx } from '../ui/sfx';
 import { art, spaceArt } from '../ui/art';
 import { saveLook } from '../screens/Lookbook';
-import { CountUp, Die, Flashes, Points, Shell, WalkGame, WORLD_LOOK } from './parts';
+import { CountUp, Die, FlipCard, Flashes, Points, Shell, WalkGame, WORLD_LOOK } from './parts';
 
 interface P { game: GameState; p: Player; mine: boolean; act: (a: Action) => Promise<void>; busy: boolean }
 
@@ -81,11 +81,14 @@ function Inspiration(props: P) {
           return (
             <motion.button key={id} disabled={!mine || busy || game.resolved}
               onClick={() => { sfx.chime(); void act({ type: 'pick', index: i }); }}
-              initial={{ rotateY: 90, opacity: 0 }} animate={{ rotateY: 0, opacity: other ? 0.3 : 1, scale: chosen ? 1.04 : 1 }}
-              transition={{ delay: 0.3 + i * 0.2, duration: 0.6 }}
-              className="flex flex-col overflow-hidden border border-sable/20 bg-white/50 text-left shadow-[0_20px_40px_-20px_rgba(58,51,44,.5)] enabled:hover:border-brass">
-              <div className="relative h-28 overflow-hidden sm:h-40" style={{ background: `linear-gradient(160deg, ${st.tone}, ${st.tone}cc 50%, #E7DFD1)` }}>
-                <span className="absolute -bottom-6 right-2 font-serif text-[7rem] italic leading-none text-white/35 sm:text-[9rem]">{m.name.charAt(0)}</span>
+              initial={false} animate={{ opacity: other ? 0.3 : 1, scale: chosen ? 1.04 : 1 }}
+              className="group h-full text-left">
+             <FlipCard delay={i * 0.25} className="h-full">
+             <div className="flex h-full flex-col overflow-hidden border border-sable/20 bg-white/60 shadow-[0_20px_40px_-20px_rgba(58,51,44,.5)] group-enabled:group-hover:border-brass">
+              <div className="relative aspect-[4/5] max-h-56 w-full overflow-hidden" style={{ background: `linear-gradient(160deg, ${st.tone}, ${st.tone}cc 50%, #E7DFD1)` }}>
+                {art(`muses/${id}`)
+                  ? <img src={art(`muses/${id}`)} alt="" className="h-full w-full object-cover" draggable={false} />
+                  : <span className="absolute -bottom-6 right-2 font-serif text-[7rem] italic leading-none text-white/35 sm:text-[9rem]">{m.name.charAt(0)}</span>}
               </div>
               <div className="flex flex-1 flex-col p-3 sm:p-5">
                 <p className="text-[10px] uppercase tracking-[0.25em] text-verdigris">{st.name}</p>
@@ -93,6 +96,8 @@ function Inspiration(props: P) {
                 <p className="mt-2 font-serif text-base italic opacity-75">{m.line}</p>
                 {chosen && <p className="mt-auto pt-3 text-xs font-bold uppercase tracking-widest text-brass">Kept · +1 prestige</p>}
               </div>
+             </div>
+             </FlipCard>
             </motion.button>
           );
         })}
@@ -436,12 +441,16 @@ function Event(props: P) {
   return (
     <Shell art={spaceArt(game)} world={world} eyebrow={`${who(game, p, mine)} · ${space(game).name}`} title="The press has a story" footer={<Foot {...props} />}>
       <div className="flex flex-1 flex-col items-center justify-center gap-6" style={{ perspective: 900 }}>
-        <motion.div initial={{ rotateY: 180, opacity: 0 }} animate={{ rotateY: 0, opacity: 1 }} transition={{ duration: 0.9 }}
-          className="w-full max-w-sm border border-ember/50 p-6 text-center" style={{ background: WORLD_LOOK[world].bg }}>
-          <p className="eyebrow">Headline</p>
-          <p className="mt-2 font-display text-3xl">{e.name}</p>
-          <p className="mt-2 font-serif text-lg italic opacity-80">{e.line}</p>
-        </motion.div>
+        <FlipCard className="w-full max-w-sm">
+          <div className="border border-ember/50 text-center" style={{ background: WORLD_LOOK[world].bg }}>
+            {art(`events/${e.id}`) && <img src={art(`events/${e.id}`)} alt="" className="aspect-[3/2] w-full object-cover" draggable={false} />}
+            <div className="p-6">
+              <p className="eyebrow">Headline</p>
+              <p className="mt-2 font-display text-3xl">{e.name}</p>
+              <p className="mt-2 font-serif text-lg italic opacity-80">{e.line}</p>
+            </div>
+          </div>
+        </FlipCard>
         <ul className="space-y-1 text-center">
           {pend.deltas.map((d) => {
             const who = game.players.find((x) => x.id === d.playerId)!;
@@ -543,7 +552,7 @@ function FashionWeek(props: P) {
 
   if (result && shown) {
     return (
-      <Shell art={spaceArt(game)} world="nocturne" eyebrow={`${who(game, p, mine)} · Fashion Week`} title={shown.name} footer={<Foot {...props} />}>
+      <Shell backdrop={art('key/fashion-week-runway')} world="nocturne" eyebrow={`${who(game, p, mine)} · Fashion Week`} title={shown.name} footer={<Foot {...props} />}>
         <Flashes count={8} start={900} />
         <Judging parts={result.parts} total={result.total} look={shown} />
       </Shell>
@@ -551,14 +560,14 @@ function FashionWeek(props: P) {
   }
   if (game.resolved) {
     return (
-      <Shell art={spaceArt(game)} world="nocturne" eyebrow={`${who(game, p, mine)} · Fashion Week`} title="Front row tonight" line="+500 followers for being seen." footer={<Foot {...props} />}>
+      <Shell backdrop={art('key/fashion-week-runway')} world="nocturne" eyebrow={`${who(game, p, mine)} · Fashion Week`} title="Front row tonight" line="+500 followers for being seen." footer={<Foot {...props} />}>
         <div className="flex-1" />
       </Shell>
     );
   }
   if (!mine) {
     return (
-      <Shell art={spaceArt(game)} world="nocturne" eyebrow={`${p.name} · Fashion Week`} title="Backstage" footer={<Foot {...props} />}>
+      <Shell backdrop={art('key/fashion-week-runway')} world="nocturne" eyebrow={`${p.name} · Fashion Week`} title="Backstage" footer={<Foot {...props} />}>
         <div className="flex flex-1 items-center justify-center">
           <motion.p className="font-serif text-2xl italic" animate={{ opacity: [0.4, 1, 0.4] }} transition={{ repeat: Infinity, duration: 2 }}>
             Steaming, pinning, one last look in the mirror…
@@ -569,7 +578,7 @@ function FashionWeek(props: P) {
   }
   if (pick) {
     return (
-      <Shell art={spaceArt(game)} world="nocturne" eyebrow="Your house · Fashion Week" title="Walk it" line="The model, the lights, three steps to the end of the runway."
+      <Shell backdrop={art('key/fashion-week-runway')} world="nocturne" eyebrow="Your house · Fashion Week" title="Walk it" line="The model, the lights, three steps to the end of the runway."
         footer={<button className="btn-quiet" onClick={() => setPick(null)}>Choose a different look</button>}>
         <div className="flex flex-1 flex-col items-center justify-center gap-6">
           <Look silhouette={pick.silhouette} fabric={pick.fabric} style={pick.style} size={200} />
@@ -579,7 +588,7 @@ function FashionWeek(props: P) {
     );
   }
   return (
-    <Shell art={spaceArt(game)} world="nocturne" eyebrow="Your house · Fashion Week" title="Which look closes the show?"
+    <Shell backdrop={art('key/fashion-week-runway')} world="nocturne" eyebrow="Your house · Fashion Week" title="Which look closes the show?"
       line="Shown collections score once. Muses, the trend, your role and your followers all add to it."
       footer={<button className="btn-line" disabled={busy} onClick={() => void act({ type: 'pass' })}>Watch from the front row (+500 followers)</button>}>
       <div className="flex flex-1 flex-wrap items-center justify-center gap-4">
@@ -647,7 +656,7 @@ function Awards(props: P) {
     return () => clearTimeout(t);
   }, [n, pend.winners.length]);
   return (
-    <Shell art={art('key/trophy')} big world="nocturne" eyebrow={`Hosted by ${mine ? 'your house' : p.name}`} title="Les Lucioles" line="The firefly awards. One warm light, four envelopes."
+    <Shell art={art('key/trophy')} big backdrop={art('key/les-lucioles-awards')} world="nocturne" eyebrow={`Hosted by ${mine ? 'your house' : p.name}`} title="Les Lucioles" line="The firefly awards. One warm light, four envelopes."
       footer={<Foot {...props} />}>
       <div className="flex flex-1 flex-col items-center justify-center gap-3">
         {pend.winners.map((w, i) => (

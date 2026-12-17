@@ -5,6 +5,7 @@ import Look from '../ui/Look';
 import { art } from '../ui/art';
 
 const EMBLEM = art('key/fh-monogram');
+const NIGHT = art('key/world-nocturne');
 
 const PARADE = [
   { silhouette: 'gown', fabric: 'silk', style: 'paris' },
@@ -22,6 +23,10 @@ export default function Home() {
   return (
     <div className="relative isolate flex min-h-[100dvh] flex-col overflow-hidden">
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_110%,#2A2620_0%,#14161A_60%)]" />
+      {NIGHT && (
+        <div aria-hidden="true" className="absolute inset-x-0 top-0 -z-10 h-[85vh] opacity-30"
+          style={{ backgroundImage: `url(${NIGHT})`, backgroundSize: 'cover', backgroundPosition: 'center', WebkitMaskImage: 'linear-gradient(to bottom,#000 30%,transparent)', maskImage: 'linear-gradient(to bottom,#000 30%,transparent)' }} />
+      )}
       <Fireflies />
 
       <header className="flex items-center justify-between px-5 pt-5 sm:px-10">

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { art as artOf } from '../ui/art';
 import { motion } from 'framer-motion';
 import type { World } from '../engine/data';
 import { sfx } from '../ui/sfx';
@@ -27,11 +28,12 @@ export const WORLD_LOOK: Record<World, { bg: string; fg: string; sub: string; li
   nocturne: { base: '#16171c', bg: 'radial-gradient(ellipse at 50% 20%, rgba(200,151,63,.22) 0%, #23202B 40%, #14161A 100%)', fg: '#EFE9DD', sub: '#8B8B85', line: 'rgba(239,233,221,.14)' },
 };
 
-export function Shell({ world, eyebrow, title, line, children, footer, art, big = false }: {
+export function Shell({ world, eyebrow, title, line, children, footer, art, big = false, backdrop }: {
   world: World; eyebrow: string; title: string; line?: string; children: ReactNode; footer: ReactNode;
-  art?: string; big?: boolean;
+  art?: string; big?: boolean; backdrop?: string;
 }) {
   const w = WORLD_LOOK[world];
+  const bd = backdrop ?? artOf(`key/world-${world}`);
   return (
     <motion.div
       role="dialog" aria-modal="true" aria-label={title}
@@ -39,7 +41,16 @@ export function Shell({ world, eyebrow, title, line, children, footer, art, big 
       style={{ backgroundColor: w.base, backgroundImage: w.bg, color: w.fg }}
       initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.35 }}
     >
-      <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col px-5 pb-6 pt-8 sm:pt-12">
+      {bd && (
+        <motion.div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[78vh]"
+          style={{
+            backgroundImage: `url(${bd})`, backgroundSize: 'cover', backgroundPosition: 'center top',
+            opacity: world === 'maison' ? 0.42 : 0.5,
+            WebkitMaskImage: 'linear-gradient(to bottom, #000 25%, transparent 100%)', maskImage: 'linear-gradient(to bottom, #000 25%, transparent 100%)',
+          }}
+          initial={{ scale: 1.06 }} animate={{ scale: 1 }} transition={{ duration: 6, ease: 'easeOut' }} />
+      )}
+      <div className="relative mx-auto flex w-full max-w-3xl flex-1 flex-col px-5 pb-6 pt-8 sm:pt-12">
         <motion.p className="eyebrow text-center" style={{ color: world === 'maison' ? '#B08D57' : '#C8973F' }}
           initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>{eyebrow}</motion.p>
         <motion.h2 className="mt-2 text-center text-4xl sm:text-5xl"
@@ -153,6 +164,22 @@ export function WalkGame({ onDone }: { onDone: (hits: number) => void }) {
           <span key={i} className={`h-3 w-10 border border-ember ${hits[i] === true ? 'bg-ember' : hits[i] === false ? 'bg-oxblood' : ''}`} />
         ))}
       </div>
+    </div>
+  );
+}
+
+/** A card that is dealt face down (the Luciole card back) and turns over. */
+export function FlipCard({ children, delay = 0, className = '' }: { children: ReactNode; delay?: number; className?: string }) {
+  const back = artOf('key/card-back');
+  return (
+    <div className={className} style={{ perspective: 1000 }}>
+      <motion.div className="relative h-full" style={{ transformStyle: 'preserve-3d' }}
+        initial={{ rotateY: 180 }} animate={{ rotateY: 0 }} transition={{ delay: delay + 0.35, duration: 0.85, ease: [0.3, 0.7, 0.2, 1] }}>
+        <div className="h-full" style={{ backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' }}>{children}</div>
+        <div className="absolute inset-0 overflow-hidden border border-ember/40"
+          style={{ transform: 'rotateY(180deg)', backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden',
+            background: back ? `#14161A url(${back}) center/cover` : 'linear-gradient(160deg,#23202B,#14161A)' }} />
+      </motion.div>
     </div>
   );
 }
