@@ -7,7 +7,7 @@ import { accessoryValue, bestAccessory, buildCost, collectionScore, fabricPrice,
 import type { Action, Collection, GameState, Player } from '../engine/types';
 import Look, { Swatch, fabricFill } from '../ui/Look';
 import { sfx } from '../ui/sfx';
-import { art, spaceArt, spaceSeq } from '../ui/art';
+import { art, seq, spaceArt, spaceSeq } from '../ui/art';
 import { saveLook } from '../screens/Lookbook';
 import { CountUp, Die, FlipCard, Flashes, Points, Shell, WalkGame, WORLD_LOOK } from './parts';
 
@@ -383,7 +383,7 @@ function Celebrity(props: P) {
   const worn = o?.collection ? p.collections.find((x) => x.id === o.collection) : null;
   const face = art(`celebrities/${c.id}`);
   return (
-    <Shell art={o ? spaceArt(game) : (face ?? spaceArt(game))} portrait={!o && !!face} world="atelier" eyebrow={`${who(game, p, mine)} · Celebrity Client`} title={c.name}
+    <Shell art={o ? spaceArt(game) : (face ?? spaceArt(game))} seq={o ? spaceSeq(game) : undefined} portrait={!o && !!face} world="atelier" eyebrow={`${who(game, p, mine)} · Celebrity Client`} title={c.name}
       line={`Loves ${taste.name}. A perfect match earns ${c.prestige} prestige and ${k(c.followers)} followers; anything else, half.`}
       footer={<Foot {...props}><button className="btn-cur" disabled={busy} onClick={() => void act({ type: 'dress', collection: null })}>Send a sample (+500 followers)</button></Foot>}>
       {o && worn && <Flashes count={o.matched ? 7 : 3} />}
@@ -700,7 +700,7 @@ function Awards(props: P) {
     return () => clearTimeout(t);
   }, [n, pend.winners.length]);
   return (
-    <Shell art={art('spaces/awards') ?? art('key/trophy')} big backdrop={art('key/les-lucioles-awards')} world="nocturne" eyebrow={`Hosted by ${mine ? 'your house' : p.name}`} title="Les Lucioles" line="The firefly awards. One warm light, four envelopes."
+    <Shell art={art('spaces/awards') ?? art('key/trophy')} seq={seq('awards')} big backdrop={art('key/les-lucioles-awards')} world="nocturne" eyebrow={`Hosted by ${mine ? 'your house' : p.name}`} title="Les Lucioles" line="The firefly awards. One warm light, four envelopes."
       footer={<Foot {...props} />}>
       <div className="flex flex-1 flex-col items-center justify-center gap-3">
         {pend.winners.map((w, i) => (
@@ -875,6 +875,7 @@ function Collab(props: P) {
 
 // ── École de Couture: techniques that lift every show ─────────────────────
 const TECHNIQUES = ['Hand-rolled hems', 'Bias draping'];
+const TECH_ART = ['techniques/hems', 'techniques/bias'];
 function School(props: P) {
   const { game, p, mine, act, busy } = props;
   const pend = game.pending as Extract<GameState['pending'], { kind: 'school' }>;
@@ -900,6 +901,7 @@ function School(props: P) {
           return (
             <motion.div key={t} initial={{ opacity: 0, y: 10 }} animate={{ opacity: have ? 1 : 0.45, y: 0, scale: pend.learned && i === p.skill - 1 ? 1.08 : 1 }}
               className={`w-36 border p-4 text-center ${have ? 'border-brass bg-white/50' : 'border-sable/20'}`}>
+              {art(TECH_ART[i]) && <img src={art(TECH_ART[i])} alt="" className="-mx-4 -mt-4 mb-3 aspect-square w-[calc(100%+2rem)] max-w-none object-cover" draggable={false} />}
               <p className="text-[10px] uppercase tracking-[0.25em] text-brass">Technique {i + 1}</p>
               <p className="mt-1 font-display text-lg leading-tight">{t}</p>
               <p className="mt-2 text-xs">{have ? 'Learned · +2 a show' : 'Not yet'}</p>

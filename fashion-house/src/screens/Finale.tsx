@@ -19,7 +19,7 @@ export default function SeasonFinale({ finale, game, onClose }: { finale: Finale
   }, [n, done]);
   const name = (id: string | null) => game.players.find((p) => p.id === id)?.name ?? '';
   const winner = finale.winner ? game.players.find((p) => p.id === finale.winner) : null;
-  const bg = art('key/season-finale') ?? art('key/fashion-week-runway');
+  const bg = art(`key/season-${['ss', 'aw', 'couture'][finale.season]}`) ?? art('key/season-finale') ?? art('key/fashion-week-runway');
   return (
     <motion.div role="dialog" aria-modal="true" aria-label={`${SEASONS[finale.season]} finale`}
       className="fixed inset-0 z-[65] flex flex-col overflow-y-auto bg-ink text-bone"
