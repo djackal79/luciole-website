@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>The Fashion House · un jeu Luciole</title>
+  <meta name="description" content="Bâtissez une maison de couture, du croquis au défilé. Gratuit, en ligne, entre amis ou face à des maisons rivales." />
+  <meta name="theme-color" content="#14161A" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314161A'/%3E%3Ccircle cx='16' cy='17' r='9' fill='%23C8973F' opacity='.18'/%3E%3Ccircle cx='16' cy='17' r='4.5' fill='%23C8973F'/%3E%3Ccircle cx='16' cy='17' r='2' fill='%23EFE9DD'/%3E%3C/svg%3E" />
+  <link rel="alternate" hreflang="en" href="../" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400;1,500&family=Lato:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    /* Luciole brand worlds. The page lives after dark (Nocturne) and steps into
+       daylight for the Maison, the way the game board moves through a day. */
+    :root {
+      --ink: #14161A; --dusk: #23202B; --char: #2A2620; --bone: #EFE9DD; --ember: #C8973F; --ember-soft: #E3C07E;
+      --moth: #8B8B85; --sand: #E7DFD1; --sable: #3A332C; --brass: #B08D57; --clay: #B97A56; --verdigris: #6F8A7C;
+      --warmgrey: #B9B2A6; --oxblood: #5E2A2A;
+      --display: "Playfair Display", Georgia, serif; --serif: "Cormorant Garamond", Georgia, serif; --sans: Lato, system-ui, sans-serif;
+      --gutter: clamp(16px, 5vw, 64px);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
+    body { background: var(--ink); color: var(--bone); font: 400 17px/1.6 var(--sans); overflow-x: hidden; }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--ember); outline-offset: 3px; }
+    h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.05; text-wrap: balance; }
+    .eyebrow { font: 700 11px/1 var(--sans); letter-spacing: .28em; text-transform: uppercase; color: var(--ember); }
+    .lede { font: italic 400 clamp(1.2rem, 2.4vw, 1.5rem)/1.45 var(--serif); color: rgba(239,233,221,.78); max-width: 34ch; }
+    .wrap { width: min(1160px, 100%); margin: 0 auto; padding: 0 var(--gutter); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5em; padding: 1rem 1.8rem; font: 700 12px/1 var(--sans);
+      letter-spacing: .22em; text-transform: uppercase; text-decoration: none; border: 1px solid transparent; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+    .btn-ember { background: var(--ember); color: var(--ink); }
+    .btn-ember:hover { background: var(--ember-soft); }
+    .btn-line { border-color: rgba(239,233,221,.3); color: var(--bone); background: transparent; }
+    .btn-line:hover { border-color: var(--ember); color: var(--ember); }
+
+    /* nav */
+    nav { position: fixed; inset: 0 0 auto; z-index: 10; display: flex; align-items: center; gap: 1.5rem; padding: 14px var(--gutter);
+      background: rgba(20,22,26,.9); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border-bottom: 1px solid rgba(239,233,221,.06); }
+    nav .mark { font: italic 1.25rem var(--serif); text-decoration: none; margin-right: auto; color: rgba(239,233,221,.8); }
+    nav .links { display: flex; gap: 1.5rem; }
+    nav .links a { font: 700 11px var(--sans); letter-spacing: .22em; text-transform: uppercase; text-decoration: none; color: var(--moth); }
+    nav .links a:hover { color: var(--bone); }
+    nav .btn { padding: .8rem 1.2rem; }
+    nav .lang { font: 700 11px var(--sans); letter-spacing: .22em; color: var(--moth); text-decoration: none; padding: .6rem .2rem; }
+    nav .lang:hover { color: var(--ember); }
+    @media (max-width: 720px) { nav .links { display: none; } }
+
+    /* hero */
+    #hero { position: relative; min-height: 100svh; display: grid; place-items: center; text-align: center; overflow: hidden;
+      background: linear-gradient(180deg, rgba(20,22,26,.55) 0%, rgba(20,22,26,.35) 35%, rgba(20,22,26,.8) 75%, var(--ink) 100%), url(../art/home-hero.webp) 62% 30%/cover no-repeat, var(--ink);
+      padding: 110px 0 60px; isolation: isolate; }
+    .emblem { width: 84px; height: 84px; margin: 0 auto 1.2rem; border-radius: 50%; object-fit: cover; box-shadow: 0 0 40px rgba(200,151,63,.35); }
+    #flies { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+    #hero h1 { font-size: clamp(3.2rem, 11vw, 7.5rem); margin-top: 1.2rem; }
+    #hero h1 em { font-family: var(--serif); font-style: italic; color: var(--ember); }
+    #hero .lede { margin: 1.4rem auto 0; }
+    .parade { position: relative; display: flex; justify-content: center; align-items: flex-end; gap: clamp(4px, 2vw, 22px); margin: 2.6rem auto 0; height: clamp(150px, 26vw, 230px); }
+    .parade::after { content: ""; position: absolute; left: -10%; right: -10%; bottom: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--ember), transparent); opacity: .6; }
+    .parade svg { height: 82%; width: auto; opacity: 0; transform: translateY(24px); animation: walk .9s ease-out forwards; }
+    .parade svg.lead { height: 100%; }
+    @keyframes walk { to { opacity: 1; transform: none; } }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; margin-top: 2.6rem; }
+    .meta { margin-top: 1.6rem; font: 700 11px var(--sans); letter-spacing: .24em; color: var(--moth); }
+
+    section { padding: clamp(72px, 12vw, 140px) 0; }
+
+    /* the day */
+    .day-head { display: grid; gap: 1.2rem; max-width: 760px; }
+    .day-head h2 { font-size: clamp(2.4rem, 6vw, 4.2rem); }
+    .worlds { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 3.5rem; border: 1px solid rgba(239,233,221,.1); }
+    .world { padding: clamp(24px, 4vw, 44px); padding-top: clamp(140px, 18vw, 200px); display: flex; flex-direction: column; gap: 1rem; min-height: 520px; }
+    .world h3 { font-size: 2rem; }
+    .world p { font: italic 1.2rem/1.45 var(--serif); }
+    .world ul { list-style: none; display: grid; gap: .45rem; margin-top: auto; font-size: .92rem; }
+    .world li { display: flex; gap: .6rem; align-items: baseline; }
+    .world li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .5; flex: none; transform: translateY(-2px); }
+    .world .hour { font: 700 11px var(--sans); letter-spacing: .26em; text-transform: uppercase; }
+    .world { position: relative; isolation: isolate; }
+    .world::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--art) center/cover no-repeat; }
+    .world::after { content: ""; position: absolute; inset: 0; z-index: -1; }
+    .w-maison { --art: url(../art/world-maison.webp); color: var(--sable); }
+    .w-maison::after { background: linear-gradient(180deg, rgba(245,240,232,.55), rgba(245,240,232,.88) 45%, #F5F0E8); }
+    .w-maison .hour { color: var(--brass); } .w-maison p { color: var(--verdigris); }
+    .w-atelier { --art: url(../art/world-atelier.webp); color: #F2EDE4; }
+    .w-atelier::after { background: linear-gradient(180deg, rgba(31,28,25,.35), rgba(31,28,25,.82) 45%, #1f1c19); }
+    .w-atelier .hour { color: var(--ember-soft); } .w-atelier p { color: var(--warmgrey); }
+    .w-nocturne { --art: url(../art/world-nocturne.webp); }
+    .w-nocturne::after { background: linear-gradient(180deg, rgba(20,22,26,.3), rgba(20,22,26,.82) 45%, var(--ink)); }
+    .w-nocturne .hour { color: var(--ember); } .w-nocturne p { color: rgba(239,233,221,.75); }
+    @media (max-width: 860px) { .worlds { grid-template-columns: 1fr; } .world { min-height: 0; } }
+
+    /* moments */
+    .moments-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1.5rem; }
+    .moments-head h2 { font-size: clamp(2.4rem, 6vw, 4.2rem); max-width: 12ch; }
+    .moments { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1px; margin-top: 3rem; background: rgba(239,233,221,.1); border: 1px solid rgba(239,233,221,.1); }
+    .moment { background: var(--ink); padding: 0 0 28px; display: grid; gap: .7rem; align-content: start; }
+    .moment > :not(img) { padding: 0 28px; }
+    .moment img { width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; display: block; margin-bottom: .6rem; }
+    .moment.plain { padding-top: 28px; }
+    .moment .where { font: 700 10px var(--sans); letter-spacing: .26em; text-transform: uppercase; color: var(--moth); }
+    .moment h3 { font-size: 1.6rem; }
+    .moment p { color: rgba(239,233,221,.7); font-size: .95rem; }
+    .moment.star { background: radial-gradient(ellipse at 50% 0%, rgba(200,151,63,.18), var(--ink) 70%); }
+    .moment.star h3 { color: var(--ember-soft); }
+
+    /* muses */
+    #muses { padding-bottom: clamp(40px, 6vw, 80px); }
+    .muse-row { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); padding: 3rem var(--gutter) 1rem; scrollbar-width: thin; }
+    .muse-row figure { flex: 0 0 clamp(200px, 26vw, 280px); scroll-snap-align: start; border: 1px solid rgba(239,233,221,.12); background: var(--dusk); }
+    .muse-row img { width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; display: block; }
+    .muse-row figcaption { padding: 14px 16px; font: 1.3rem var(--display); display: grid; gap: .2rem; }
+    .muse-row figcaption span { font: 700 10px var(--sans); letter-spacing: .24em; text-transform: uppercase; color: var(--ember); }
+
+    /* runway feature */
+    #runway { position: relative; overflow: hidden; background: linear-gradient(var(--ink), var(--dusk) 50%, var(--ink)); }
+    .runway-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
+    .runway-grid h2 { font-size: clamp(2.6rem, 7vw, 5rem); }
+    .runway-grid .lede { margin-top: 1.2rem; }
+    .score { margin-top: 2rem; border-top: 1px solid rgba(239,233,221,.12); }
+    .score div { display: flex; justify-content: space-between; padding: .55rem 0; border-bottom: 1px solid rgba(239,233,221,.08); font: italic 1.15rem var(--serif); }
+    .score b { font: 400 1.2rem var(--display); color: var(--ember); font-variant-numeric: tabular-nums; }
+    .score .total { font-style: normal; border-bottom: 0; padding-top: 1rem; }
+    .score .total b { font-size: 2.6rem; }
+    .stage { position: relative; height: clamp(420px, 60vw, 640px); }
+    .stage img { width: 100%; height: 100%; object-fit: cover; display: block; -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 80%, transparent); mask-image: linear-gradient(transparent, #000 12%, #000 80%, transparent); }
+    @media (max-width: 860px) { .runway-grid { grid-template-columns: 1fr; } .stage { order: -1; } }
+
+    /* roles */
+    .roles { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.2rem; margin-top: 3rem; }
+    .role { border: 1px solid rgba(239,233,221,.12); padding: 26px; display: grid; gap: .6rem; align-content: start; }
+    .role { padding: 0 0 26px; } .role > :not(img) { padding: 0 26px; }
+    .role img { width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; display: block; margin-bottom: .4rem; }
+    .role h3 { font-size: 1.5rem; margin-top: .4rem; }
+    .role i { font: italic 1.1rem var(--serif); color: rgba(239,233,221,.7); }
+    .role ul { list-style: none; font-size: .9rem; color: rgba(239,233,221,.72); display: grid; gap: .3rem; margin-top: .4rem; }
+
+    /* how */
+    .how { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; margin-top: 3rem; counter-reset: step; }
+    .how li { list-style: none; border-top: 1px solid var(--ember); padding-top: 1.2rem; }
+    .how li::before { counter-increment: step; content: counter(step); font: italic 2.6rem/1 var(--serif); color: var(--ember); display: block; margin-bottom: .6rem; }
+    .how h3 { font-size: 1.35rem; margin-bottom: .4rem; }
+    .how p { color: rgba(239,233,221,.72); font-size: .95rem; }
+
+    /* list */
+    #list { background: radial-gradient(ellipse at 50% 120%, var(--char), var(--ink) 65%); text-align: center; }
+    #list h2 { font-size: clamp(2.4rem, 6vw, 4rem); }
+    #list .lede { margin: 1rem auto 0; }
+    form { display: flex; gap: .6rem; max-width: 520px; margin: 2.4rem auto 0; }
+    input[type=email] { flex: 1; min-width: 0; padding: 1rem 1.1rem; background: rgba(20,22,26,.6); border: 1px solid rgba(239,233,221,.25); color: var(--bone); font: 1rem var(--sans); }
+    input[type=email]::placeholder { color: var(--moth); }
+    input[type=email]:focus { border-color: var(--ember); outline: none; }
+    .hp { position: absolute; left: -9999px; }
+    #list-msg { min-height: 1.6em; margin-top: 1rem; font: italic 1.15rem var(--serif); }
+    #list-msg.err { color: var(--clay); }
+    .small { font-size: .8rem; color: var(--moth); margin-top: .6rem; }
+    @media (max-width: 520px) { form { flex-direction: column; } }
+
+    footer { border-top: 1px solid rgba(239,233,221,.08); padding: 36px 0 48px; font-size: .85rem; color: var(--moth); }
+    footer .wrap { display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: space-between; }
+    footer .mark { font: italic 1.2rem var(--serif); color: rgba(239,233,221,.8); }
+
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s ease, transform .8s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal, .parade svg { opacity: 1; transform: none; animation: none; transition: none; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <a class="mark" href="#hero">Luciole</a>
+  <div class="links">
+    <a href="#day">La journée</a>
+    <a href="#moments">Les moments</a>
+    <a href="#how">Comment jouer</a>
+    <a href="#list">Nouvelles</a>
+  </div>
+  <a class="lang" href="../" hreflang="en" lang="en">EN</a>
+  <a class="btn btn-ember" href="https://fashion-house-2ao.pages.dev/">Jouer</a>
+</nav>
+
+<header id="hero">
+  <canvas id="flies" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <img class="emblem" src="../art/fh-monogram.webp" alt="" width="84" height="84" />
+    <p class="eyebrow">Un jeu Luciole · gratuit, en ligne</p>
+    <h1>The Fashion <em>House</em></h1>
+    <p class="lede">Trouvez une muse, achetez la soie, coupez la silhouette et faites-la défiler à la Fashion Week avant que les lumières ne s’éteignent.</p>
+    <div class="parade" id="parade" aria-label="Cinq silhouettes sur un podium"></div>
+    <div class="hero-cta">
+      <a class="btn btn-ember" href="https://fashion-house-2ao.pages.dev/">Jouer dans le navigateur</a>
+      <a class="btn btn-line" href="#how">Comment jouer</a>
+    </div>
+    <p class="meta">1 À 4 MAISONS · TROIS SAISONS · ENVIRON UNE HEURE ET DEMIE</p>
+  </div>
+</header>
+
+<main>
+<section id="day">
+  <div class="wrap">
+    <div class="day-head reveal">
+      <p class="eyebrow">Vingt-huit cases, une longue journée</p>
+      <h2>Le matin à l’atelier. Minuit sur le podium.</h2>
+      <p class="lede">Le plateau fait le tour d’une seule journée. La lumière change à chaque tour, et ce que la maison attend de vous aussi.</p>
+    </div>
+    <div class="worlds reveal">
+      <article class="world w-maison">
+        <span class="hour">Matin · La Maison</span>
+        <h3>Le métier au grand jour</h3>
+        <p>Du lin sur la table de coupe, une muse à la fenêtre.</p>
+        <ul><li>Jour de paie à La Maison</li><li>Inspiration : choisir une muse</li><li>Marché aux tissus : acheter le rouleau</li><li>Studio de création : couper une collection</li><li>Foire vintage : trouver la touche finale</li><li>Salle des prototypes : parfaire la toile</li><li>École de Couture : apprendre une technique</li></ul>
+      </article>
+      <article class="world w-atelier">
+        <span class="hour">Après-midi · L’Atelier</span>
+        <h3>Les affaires, en douceur</h3>
+        <p>Des contrats, des essayages, une vitrine à votre nom.</p>
+        <ul><li>Rendez-vous acheteur : signer ou négocier</li><li>Cliente célèbre : habiller une star</li><li>Bureau de la rédaction : accepter une commande</li><li>Ouverture de boutique : votre nom sur la porte</li><li>Collaboration : une capsule avec un rival</li><li>Premier rang : la presse vous observe</li></ul>
+      </article>
+      <article class="world w-nocturne">
+        <span class="hour">Nuit · Nocturne</span>
+        <h3>À la nuit tombée</h3>
+        <p>Une seule lumière chaude, les objectifs, et le défilé.</p>
+        <ul><li>Séance photo : la couverture, puis la tendance</li><li>Fashion Week : trois occasions de défiler</li><li>Gala de charité : lever la palette</li><li>After-party : tout peut arriver</li><li>Les Lucioles : la remise des prix</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="moments">
+  <div class="wrap">
+    <div class="moments-head reveal">
+      <h2>Chaque case est un moment</h2>
+      <p class="lede">Tomber sur une case, ce n’est pas une ligne de texte. Une scène s’ouvre, et toute la table la regarde se jouer.</p>
+    </div>
+    <div class="moments reveal">
+      <article class="moment"><img src="../art/inspiration.webp" alt="" loading="lazy" width="640" height="480" /><span class="where">Inspiration</span><h3>Une muse entre</h3><p>Deux muses, vous en gardez une. À la Fashion Week, chaque muse qui partage le style de la silhouette ajoute des points.</p></article>
+      <article class="moment"><img src="../art/studio.webp" alt="" loading="lazy" width="640" height="480" /><span class="where">Studio de création</span><h3>Couper la silhouette</h3><p>Choisissez la coupe, le tissu et le style, et regardez la pièce apparaître, taillée dans l’étoffe même, tandis que le score monte.</p></article>
+      <article class="moment"><img src="../art/buyer.webp" alt="" loading="lazy" width="640" height="480" /><span class="where">Rendez-vous acheteur</span><h3>Signer ou insister</h3><p>Acceptez l’offre, ou lancez le dé pour moitié plus, au risque de voir l’acheteur partir.</p></article>
+      <article class="moment"><img src="../art/celebrity.webp" alt="" loading="lazy" width="640" height="480" /><span class="where">Cliente célèbre</span><h3>Le tapis rouge</h3><p>Prêtez une tenue. Si elle correspond au goût de la star, les flashs crépitent et le prestige est entier.</p></article>
+      <article class="moment"><img src="../art/shoot.webp" alt="" loading="lazy" width="640" height="480" /><span class="where">Séance photo</span><h3>La couverture</h3><p>Votre silhouette en couverture de Luciole, les abonnés affluent, puis vous fixez la prochaine tendance pour tous.</p></article>
+      <article class="moment star"><img src="../art/fashionWeek.webp" alt="" loading="lazy" width="640" height="480" /><span class="where">Fashion Week</span><h3>Le défilé</h3><p>Choisissez la silhouette qui clôt le défilé, ajoutez un accessoire, rythmez trois pas sur le podium, et regardez les notes du jury tomber une à une.</p></article>
+      <article class="moment plain"><span class="where">Bureau de la rédaction</span><h3>Une commande scellée</h3><p>Habiller une altesse, vendre à trois acheteurs, donner au gala. Des quêtes secondaires qui rapportent du prestige quand vous les réussissez.</p></article>
+      <article class="moment plain"><span class="where">Foire vintage</span><h3>La touche finale</h3><p>Des perles, des gants d’opéra, une broche papillon de lune. Assortissez l’accessoire au style de la silhouette et il rapporte encore sur le podium.</p></article>
+      <article class="moment plain"><span class="where">Gala de charité</span><h3>Lever la palette</h3><p>Donnez généreusement à la lueur des bougies. La salle s’en souvient, le jury aussi.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="muses">
+  <div class="wrap">
+    <div class="moments-head reveal">
+      <h2>Seize muses, et d’autres à venir</h2>
+      <p class="lede">Chaque silhouette commence par quelqu’un. Gardez les muses qui partagent votre style : elles élèvent chacun de vos défilés.</p>
+    </div>
+  </div>
+  <div class="muse-row reveal" tabindex="0" aria-label="Cartes muses, faites défiler sur le côté">
+    <figure><img src="../art/m-moth.webp" alt="" loading="lazy" width="560" height="700" /><figcaption>Papillon de lune<span>Nocturne</span></figcaption></figure>
+    <figure><img src="../art/m-golden.webp" alt="" loading="lazy" width="560" height="700" /><figcaption>L’heure dorée<span>Romance moderne</span></figcaption></figure>
+    <figure><img src="../art/m-cafe.webp" alt="" loading="lazy" width="560" height="700" /><figcaption>Café Society<span>Chic parisien</span></figcaption></figure>
+    <figure><img src="../art/m-disco.webp" alt="" loading="lazy" width="560" height="700" /><figcaption>Retour du disco<span>Studio 54</span></figcaption></figure>
+    <figure><img src="../art/m-sea.webp" alt="" loading="lazy" width="560" height="700" /><figcaption>Escapade en bord de mer<span>Luxe côtier</span></figcaption></figure>
+    <figure><img src="../art/m-velvet.webp" alt="" loading="lazy" width="560" height="700" /><figcaption>Rêves de velours<span>Studio 54</span></figcaption></figure>
+    <figure><img src="../art/m-garden.webp" alt="" loading="lazy" width="560" height="700" /><figcaption>Garden-party<span>Romance moderne</span></figcaption></figure>
+    <figure><img src="../art/m-firefly.webp" alt="" loading="lazy" width="560" height="700" /><figcaption>L’heure des lucioles<span>Nocturne</span></figcaption></figure>
+  </div>
+</section>
+
+<section id="runway">
+  <div class="wrap runway-grid">
+    <div class="reveal">
+      <p class="eyebrow">Fashion Week</p>
+      <h2>Tout ce que vous avez bâti, en un seul défilé</h2>
+      <p class="lede">Une collection ne compte qu’une fois. Les muses, la tendance, l’accessoire, votre rôle, vos abonnés et le défilé lui-même : tout compte.</p>
+      <div class="score" aria-label="Exemple de score à la Fashion Week">
+        <div><span>La collection · Cape Luna en velours</span><b>+14</b></div>
+        <div><span>Deux muses qui aiment Nocturne</span><b>+4</b></div>
+        <div><span>Dans la tendance : saison du velours</span><b>+4</b></div>
+        <div><span>Broche papillon de lune, assortie</span><b>+4</b></div>
+        <div><span>L’œil du créateur</span><b>+1</b></div>
+        <div><span>Le défilé</span><b>+3</b></div>
+        <div class="total"><span>Prestige</span><b>30</b></div>
+      </div>
+    </div>
+    <div class="stage reveal"><img src="../art/fashion-week-runway.webp" alt="Un mannequin défile entre deux rangées de photographes à la Fashion Week" loading="lazy" /></div>
+  </div>
+</section>
+
+<section id="roles">
+  <div class="wrap">
+    <p class="eyebrow reveal">Quatre façons de diriger une maison</p>
+    <h2 class="reveal" style="font-size:clamp(2.4rem,6vw,4.2rem);margin-top:1rem">Choisissez votre rôle</h2>
+    <div class="roles">
+      <article class="role reveal"><img src="../art/designer.webp" alt="" loading="lazy" width="560" height="700" /><h3>Le Créateur</h3><i>Vit au studio. Chaque défilé est personnel.</i><ul><li>+1 à chacun de vos défilés</li><li>Soie et velours 3 $ moins chers</li></ul></article>
+      <article class="role reveal"><img src="../art/stylist.webp" alt="" loading="lazy" width="560" height="700" /><h3>La Styliste</h3><i>Sent l’air du temps avant tout le monde.</i><ul><li>Bonus de tendance doublé</li><li>+1 000 abonnés à chaque séance photo</li></ul></article>
+      <article class="role reveal"><img src="../art/buyer.webp" alt="" loading="lazy" width="560" height="700" /><h3>L’Acheteuse</h3><i>Sait ce qui se vend, et à qui.</i><ul><li>+6 $ sur chaque contrat acheteur</li><li>Commence avec une boutique ; les boutiques rapportent 4 $ de plus</li></ul></article>
+      <article class="role reveal"><img src="../art/entrepreneur.webp" alt="" loading="lazy" width="560" height="700" /><h3>L’Entrepreneur</h3><i>Bâtit l’empire autour de la robe.</i><ul><li>Boutiques 6 $ moins chères</li><li>+2 de prestige par célébrité</li></ul></article>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <p class="eyebrow reveal">Comment jouer</p>
+    <h2 class="reveal" style="font-size:clamp(2.4rem,6vw,4.2rem);margin-top:1rem">Un tour en quatre temps, une partie en trois saisons</h2>
+    <ol class="how">
+      <li class="reveal"><h3>Deux dés, un choix</h3><p>Lancez deux dés et choisissez lequel suivre. Les deux destinations s’affichent avant que vous décidiez.</p></li>
+      <li class="reveal"><h3>Jouer le moment</h3><p>La case où vous tombez ouvre sa scène : une muse, un rouleau de soie, un contrat, une star, une couverture.</p></li>
+      <li class="reveal"><h3>Construire la ligne</h3><p>Coupez jusqu’à deux silhouettes par passage au studio, faites-en des prototypes, et poursuivez en parallèle vos deux commandes scellées.</p></li>
+      <li class="reveal"><h3>La présenter</h3><p>Faites défiler une silhouette sur l’une des trois cases Fashion Week. À la fin de chaque saison, chaque maison envoie sa meilleure silhouette inédite au grand final.</p></li>
+      <li class="reveal"><h3>Trois saisons</h3><p>Printemps-été, automne-hiver, puis haute couture. La collection de la saison rapporte davantage à chaque fois, et la maison au plus grand prestige après la couture l’emporte.</p></li>
+    </ol>
+    <div class="hero-cta reveal" style="justify-content:flex-start">
+      <a class="btn btn-ember" href="https://fashion-house-2ao.pages.dev/">Jouer contre des maisons rivales</a>
+      <a class="btn btn-line" href="https://fashion-house-2ao.pages.dev/">Ouvrir un salon pour vos amis</a>
+    </div>
+  </div>
+</section>
+
+<section id="list">
+  <div class="wrap">
+    <p class="eyebrow">Des nouvelles de la maison</p>
+    <h2>Recevez les nouvelles saisons</h2>
+    <p class="lede">De nouvelles muses, de nouveaux rôles, de nouvelles nuits sur le podium. Nous n’écrivons que lorsqu’il y a quelque chose à voir.</p>
+    <form id="list-form" novalidate>
+      <label class="hp" aria-hidden="true">Laisser vide <input name="company" tabindex="-1" autocomplete="off" /></label>
+      <input type="email" name="email" required placeholder="vous@exemple.fr" autocomplete="email" aria-label="Adresse e-mail" />
+      <button class="btn btn-ember" type="submit">S’inscrire</button>
+    </form>
+    <p id="list-msg" role="status" aria-live="polite"></p>
+    <p class="small">Votre adresse est conservée par Luciole Designs pour les nouvelles du jeu uniquement, et n’est jamais partagée.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="mark">Luciole Designs</span>
+    <span>The Fashion House se joue gratuitement dans le navigateur. Le jeu est en anglais pour l’instant.</span>
+    <a href="https://fashion-house-2ao.pages.dev/">Jouer maintenant</a>
+  </div>
+</footer>
+
+<script>
+  // Looks are drawn the same way as in the game: a croquis cut from the fabric.
+  const G = {
+    gown: 'M42 30 C44 27 56 27 58 30 L60 48 C61 58 58 64 58 70 C66 110 80 150 88 194 L12 194 C20 150 34 110 42 70 C42 64 39 58 40 48 Z',
+    suit: 'M33 31 L67 31 L71 104 L64 104 L62 192 L54 192 L50 118 L46 192 L38 192 L36 104 L29 104 Z',
+    statement: 'M20 36 C28 22 72 22 80 36 L68 54 L62 74 L78 156 L22 156 L38 74 L32 54 Z',
+    cape: 'M40 29 L60 29 C78 44 88 120 92 194 L8 194 C12 120 22 44 40 29 Z',
+    tee: 'M30 32 L70 32 L82 50 L71 57 L68 94 L32 94 L29 57 L18 50 Z',
+  };
+  const LEGS = { statement: 'M42 156 L45 194 L48 194 L48 156 Z M52 156 L52 194 L55 194 L58 156 Z', tee: 'M32 94 L68 94 L64 194 L55 194 L50 112 L45 194 L36 194 Z' };
+  const FAB = {
+    silk: ['#bb9a6c', '#f6ead2', '#c8a777', '#efe0c2'], velvet: ['#2a0d12', '#7a2f3a', '#4a1820', '#2a0d12'],
+    linen: ['#d9d0c1', '#ece5d8', '#e1d8c9', '#d6cdbd'], organza: ['#bfb3cb', '#e6dfec', '#cfc4d8', '#b9adc6'], crepe: ['#2f2924', '#433b33', '#3a332c', '#2c2622'],
+  };
+  let n = 0;
+  function look(sil, fab, cls) {
+    const id = 'l' + (n++);
+    const c = FAB[fab];
+    const legs = LEGS[sil] ? `<path d="${LEGS[sil]}" fill="${sil === 'tee' ? '#3A332C' : '#EFE9DD'}" opacity="${sil === 'tee' ? 1 : .75}"/>` : '';
+    return `<svg class="${cls || ''}" viewBox="0 0 100 200" role="img" aria-label="${fab} ${sil}">
+      <defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2=".6">
+        <stop offset="0" stop-color="${c[0]}"/><stop offset=".4" stop-color="${c[1]}"/><stop offset=".55" stop-color="${c[2]}"/><stop offset="1" stop-color="${c[3]}"/></linearGradient>
+        <pattern id="${id}p" patternUnits="userSpaceOnUse" width="70" height="70"><image href="../art/${fab}.webp" width="70" height="70" preserveAspectRatio="xMidYMid slice"/></pattern>
+        <linearGradient id="${id}s" x1="0" x2="1"><stop offset="0" stop-opacity=".35"/><stop offset=".45" stop-opacity="0"/><stop offset="1" stop-opacity=".3"/></linearGradient></defs>
+      <g fill="#EFE9DD" opacity=".85"><ellipse cx="50" cy="15" rx="7.5" ry="9"/><rect x="47.5" y="22" width="5" height="10"/>
+        <path d="M33 34 L27 100 L30 101 L38 40 Z M67 34 L73 100 L70 101 L62 40 Z" opacity=".75"/></g>
+      ${legs}<path d="${G[sil]}" fill="url(#${id})"/><path d="${G[sil]}" fill="url(#${id}p)"/><path d="${G[sil]}" fill="url(#${id}s)"/>
+      <path d="${G[sil]}" fill="none" stroke="#EFE9DD" stroke-opacity=".28" stroke-width=".8"/></svg>`;
+  }
+  const parade = [['gown', 'silk'], ['cape', 'velvet'], ['suit', 'linen'], ['statement', 'organza'], ['tee', 'crepe']];
+  document.getElementById('parade').innerHTML = parade.map(([s, f], i) => look(s, f, i === 2 ? 'lead' : '')).join('');
+  document.querySelectorAll('.parade svg').forEach((el, i) => { el.style.animationDelay = (0.3 + i * 0.15) + 's'; });
+
+  // Fireflies.
+  (function () {
+    const c = document.getElementById('flies'); const g = c.getContext('2d');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const dpr = Math.min(2, devicePixelRatio || 1); let w, h;
+    const size = () => { w = c.clientWidth; h = c.clientHeight; c.width = w * dpr; c.height = h * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0); };
+    size(); addEventListener('resize', size);
+    const F = Array.from({ length: 30 }, () => ({ x: Math.random(), y: Math.random(), vx: (Math.random() - .5) * .0004, vy: (Math.random() - .5) * .0003, p: Math.random() * 6.28, s: .6 + Math.random() * 1.4 }));
+    function draw(t) {
+      g.clearRect(0, 0, w, h);
+      for (const f of F) {
+        if (!reduce) { f.x = (f.x + f.vx + 1) % 1; f.y = (f.y + f.vy + 1) % 1; }
+        const a = .25 + .75 * Math.max(0, Math.sin(t / 900 * f.s + f.p)), x = f.x * w, y = f.y * h, r = 10 * f.s;
+        const gr = g.createRadialGradient(x, y, 0, x, y, r);
+        gr.addColorStop(0, `rgba(227,192,126,${.9 * a})`); gr.addColorStop(.25, `rgba(200,151,63,${.35 * a})`); gr.addColorStop(1, 'rgba(200,151,63,0)');
+        g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, 6.29); g.fill();
+      }
+      if (!reduce) requestAnimationFrame(draw);
+    }
+    requestAnimationFrame(draw);
+  })();
+
+  // Reveal on scroll.
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+  // The news list. Emails go to a Cloudflare Pages Function and are kept in KV.
+  const form = document.getElementById('list-form'); const msg = document.getElementById('list-msg');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = form.email.value.trim();
+    msg.className = '';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msg.className = 'err'; msg.textContent = 'Cette adresse e-mail semble incomplète.'; form.email.focus(); return; }
+    const btn = form.querySelector('button'); btn.disabled = true; msg.textContent = 'Inscription…';
+    try {
+      const r = await fetch('/api/waitlist', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, company: form.company.value }) });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(d.error || 'La liste est fermée un instant. Réessayez bientôt.');
+      msg.textContent = d.already ? "Vous êtes déjà sur la liste." : "C’est noté. À la nuit tombée.";
+      form.reset();
+    } catch (err) { msg.className = 'err'; msg.textContent = err.message; }
+    finally { btn.disabled = false; }
+  });
+</script>
+</body>
+</html>
