@@ -73,7 +73,7 @@ export const useGame = create<Store>((set, get) => {
 
     resumeSolo: () => {
       const s = load<GameState>(SOLO_KEY);
-      if (!s || s.v !== 2 || s.status !== 'playing') return false;
+      if (!s || s.v !== 3 || s.status !== 'playing') return false;
       set({ mode: 'solo', game: s, me: 'p0', room: null, token: null, screen: 'table' });
       return true;
     },
@@ -172,5 +172,5 @@ export const useGame = create<Store>((set, get) => {
 
 export const hasSoloSave = () => {
   const s = load<GameState>(SOLO_KEY);
-  return !!s && s.v === 2 && s.status === 'playing';
+  return !!s && s.v === 3 && s.status === 'playing';
 };

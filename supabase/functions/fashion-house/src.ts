@@ -55,6 +55,7 @@ function roomCode(r: unknown): string {
 
 async function load(room: string) {
   const { data, error } = await db.from('fh_rooms').select('state, version').eq('code', room).maybeSingle();
+  if (data && (data.state as GameState).v !== 3) throw new HttpError(410, 'This room was opened before the three-season update. Start a new room.');
   if (error) throw error;
   if (!data) throw new HttpError(404, 'No room with that code.');
   return data as { state: GameState; version: number };

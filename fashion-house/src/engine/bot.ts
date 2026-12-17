@@ -1,16 +1,16 @@
 // Rival houses for solo play, and the players in the balance simulator.
 // Bots only ever choose legal actions through the same reducer as people.
 
-import { SPACES, SILHOUETTES, FABRICS, STYLES, MUSES, CELEBRITIES, RULES, byId } from './data';
-import { buildCost, collectionScore, currentPlayer, fabricPrice, trendMatches } from './engine';
+import { SPACES, SILHOUETTES, FABRICS, STYLES, MUSES, CELEBRITIES, RULES, ACCESSORIES, COMMISSIONS, byId } from './data';
+import { buildCost, collectionScore, currentPlayer, fabricPrice, trendMatches, accessoryValue } from './engine';
 import type { Action, Collection, GameState, Player } from './types';
 
 type Rand = () => number;
 
-function bestBuild(s: GameState, p: Player) {
+function bestBuild(s: GameState, p: Player, fee = 0) {
   let best: { silhouette: string; fabric: string; style: string; value: number } | null = null;
   for (const sil of SILHOUETTES) for (const fab of FABRICS) for (const sty of STYLES) {
-    const cost = buildCost(p, fab.id);
+    const cost = buildCost(p, fab.id) + fee;
     if (cost > p.dollars) continue;
     const c = { silhouette: sil.id, fabric: fab.id, style: sty.id };
     let value = collectionScore(sil.id, fab.id, sty.id).total;
@@ -22,6 +22,7 @@ function bestBuild(s: GameState, p: Player) {
   return best;
 }
 
+void accessoryValue;
 function bestShow(p: Player, s: GameState): Collection | undefined {
   const unshown = p.collections.filter((c) => !c.shown);
   const val = (c: Collection) => c.score + (trendMatches(s.trend, c) ? 4 : 0) + p.muses.filter((m) => byId(MUSES, m).style === c.style).length * 2;
@@ -44,6 +45,11 @@ function spaceValue(s: GameState, p: Player, index: number): number {
     case 'awards': return 4;
     case 'inspiration': return 3;
     case 'event': return 2;
+    case 'vintage': return p.accessories.length < RULES.maxAccessories && p.dollars >= RULES.accessoryCost + 6 ? 4 : 1;
+    case 'commission': return p.commissions.length < RULES.maxCommissions ? 5 : 2;
+    case 'gala': return p.dollars >= 20 ? 5 : 1;
+    case 'collab': return 4;
+    case 'school': return p.skill < RULES.maxSkill && p.dollars >= 14 ? 5 : 0;
   }
 }
 
@@ -72,7 +78,8 @@ export function botAction(s: GameState, rand: Rand = Math.random): Action {
     }
     case 'studio': {
       if (p.collections.filter((c) => !c.shown).length >= RULES.maxCollections) return { type: 'pass' };
-      const b = bestBuild(s, p);
+      if (pend.built && p.dollars < 16) return { type: 'pass' };
+      const b = bestBuild(s, p, pend.built ? RULES.secondLookFee : 0);
       return b ? { type: 'build', silhouette: b.silhouette, fabric: b.fabric, style: b.style } : { type: 'pass' };
     }
     case 'sampling': {
@@ -99,8 +106,31 @@ export function botAction(s: GameState, rand: Rand = Math.random): Action {
     }
     case 'fashionWeek': {
       const c = bestShow(p, s);
-      return c ? { type: 'present', collection: c.id, walk: 1 + Math.floor(rand() * 3) } : { type: 'pass' };
+      // people land the walk better than chance; model a fair player
+      const walk = [1, 2, 2, 3][Math.floor(rand() * 4)];
+      return c ? { type: 'present', collection: c.id, walk } : { type: 'pass' };
     }
+    case 'vintage': {
+      if (p.accessories.length >= RULES.maxAccessories || p.dollars < RULES.accessoryCost + 4) return { type: 'pass' };
+      const styles = p.collections.filter((c) => !c.shown).map((c) => c.style).concat(p.muses.map((m) => byId(MUSES, m).style));
+      const pick = [...pend.options].sort((a, b) => +styles.includes(byId(ACCESSORIES, b).style) - +styles.includes(byId(ACCESSORIES, a).style))[0];
+      return { type: 'buyAccessory', accessory: pick };
+    }
+    case 'commission': {
+      const val = (id: string) => byId(COMMISSIONS, id).prestige + rand() * 3;
+      return { type: 'pick', index: val(pend.options[0]) >= val(pend.options[1]) ? 0 : 1 };
+    }
+    case 'gala': {
+      if (p.dollars >= 32) return { type: 'gift', amount: 20 };
+      if (p.dollars >= 18) return { type: 'gift', amount: 10 };
+      return { type: 'pass' };
+    }
+    case 'collab': {
+      const others = s.players.filter((x) => x.id !== p.id).sort((a, b) => a.prestige - b.prestige);
+      return { type: 'collab', partner: others[0]?.id ?? null };
+    }
+    case 'school':
+      return p.skill < RULES.maxSkill && p.dollars >= pend.cost + 4 ? { type: 'learn' } : { type: 'pass' };
     default:
       return { type: 'continue' };
   }

@@ -48,7 +48,7 @@ describe('turn order and permissions', () => {
   it('only the active player earns pay day when passing La Maison', () => {
     let s = game();
     const before = s.players.map((p) => p.dollars);
-    currentPlayer(s).position = 18;
+    currentPlayer(s).position = SPACES.length - 2;
     s.pending = { kind: 'move', dice: [4, 4] };
     s = act(s, { type: 'move', die: 0 });
     expect(s.lastMove?.passedHome).toBe(true);
@@ -136,21 +136,22 @@ describe('les lucioles', () => {
   });
 });
 
+function play(roles: Array<'Designer' | 'Stylist' | 'Buyer' | 'Entrepreneur'>, seed: number) {
+  let s = game(roles, seed);
+  let r = seed;
+  const rnd = () => ((r = (r * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff);
+  let guard = 0;
+  while (s.status === 'playing' && guard++ < 5000) s = act(s, botAction(s, rnd));
+  return s;
+}
+
 describe('whole games', () => {
-  function play(roles: Array<'Designer' | 'Stylist' | 'Buyer' | 'Entrepreneur'>, seed: number) {
-    let s = game(roles, seed);
-    let r = seed;
-    const rnd = () => ((r = (r * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff);
-    let guard = 0;
-    while (s.status === 'playing' && guard++ < 5000) s = act(s, botAction(s, rnd));
-    return s;
-  }
 
   it('always ends within the round cap', () => {
     for (let seed = 1; seed < 60; seed++) {
       const s = play(['Designer', 'Stylist', 'Buyer', 'Entrepreneur'], seed);
       expect(s.status).toBe('ended');
-      expect(s.round).toBeLessThanOrEqual(RULES.maxRounds);
+      expect(s.round).toBeLessThanOrEqual(s.seasonRounds * 3);
       expect(s.winners.length).toBeGreaterThan(0);
     }
   });
@@ -174,5 +175,61 @@ describe('whole games', () => {
     console.log('balance', { wins, avgRounds: +(rounds / N).toFixed(1), avgWinner: +(top / N).toFixed(1), goalHit: `${Math.round((goalHit / N) * 100)}%` });
     for (const k of roles) expect(wins[k] / N).toBeLessThan(0.4);
     for (const k of roles) expect(wins[k] / N).toBeGreaterThan(0.12);
+  });
+});
+
+describe('the house rules added for three seasons', () => {
+  it('lets the studio cut a second look for a fee, then ends the visit', () => {
+    let s = game();
+    s = landOn(s, idx('studio'), { dollars: 60 });
+    const before = currentPlayer(s).dollars;
+    s = act(s, { type: 'build', silhouette: 'gown', fabric: 'silk', style: 'paris' });
+    expect(s.resolved).toBe(false);
+    const mid = currentPlayer(s).dollars;
+    s = act(s, { type: 'build', silhouette: 'suit', fabric: 'linen', style: 'quiet' });
+    expect(s.resolved).toBe(true);
+    expect(currentPlayer(s).collections).toHaveLength(2);
+    expect(mid - currentPlayer(s).dollars).toBe(4 + RULES.rushFee + RULES.secondLookFee);
+    expect(before).toBeGreaterThan(mid);
+  });
+
+  it('uses an accessory once at Fashion Week and adds its bonus', () => {
+    let s = game();
+    const me = currentPlayer(s);
+    me.collections.push({ id: 'cx', name: 'Test', silhouette: 'slip', fabric: 'linen', style: 'paris', score: 7, sampled: false, shown: false });
+    me.accessories = ['a-pearls'];
+    s = landOn(s, idx('fashionWeek'));
+    s = act(s, { type: 'present', collection: 'cx', walk: 0 });
+    const r = (s.pending as { result: { parts: { label: string; points: number }[] } }).result;
+    expect(r.parts.find((x) => x.label === 'Pearl Choker')?.points).toBe(RULES.accessoryBonus + RULES.accessoryMatch);
+    expect(currentPlayer(s).accessories).toHaveLength(0);
+  });
+
+  it('pays out a commission the moment it is finished', () => {
+    let s = game();
+    const me = currentPlayer(s);
+    me.commissions = ['q-patron'];
+    const p0 = me.prestige;
+    s = landOn(s, idx('gala'), { dollars: 30 });
+    s = act(s, { type: 'gift', amount: 10 });
+    const after = currentPlayer(s);
+    expect(after.completed).toContain('q-patron');
+    expect(after.prestige).toBe(p0 + RULES.galaGifts[0][1] + 4);
+    expect(s.notice?.title).toMatch(/Patron/);
+  });
+
+  it('collaboration rewards both houses', () => {
+    let s = game();
+    const other = s.players[1].followers;
+    s = landOn(s, idx('collab'));
+    s = act(s, { type: 'collab', partner: 'p1' });
+    expect(s.players[1].followers).toBe(other + RULES.collabFollowers);
+    expect(() => act(game(), { type: 'collab', partner: 'p0' })).toThrow();
+  });
+
+  it('runs a Season Finale for every house at the end of each season', () => {
+    const s = play(['Designer', 'Stylist', 'Buyer', 'Entrepreneur'], 99);
+    expect(s.finale?.season).toBe(2);
+    expect(s.players.some((p) => p.awards.some((a) => a.startsWith('Collection of the Season')))).toBe(true);
   });
 });

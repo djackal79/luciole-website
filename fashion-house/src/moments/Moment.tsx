@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
-  SPACES, MUSES, STYLES, FABRICS, SILHOUETTES, TRENDS, CELEBRITIES, BUYERS, EVENTS, RULES, byId,
+  SPACES, MUSES, STYLES, FABRICS, SILHOUETTES, TRENDS, CELEBRITIES, BUYERS, EVENTS, RULES, ACCESSORIES, COMMISSIONS, byId,
 } from '../engine/data';
-import { buildCost, collectionScore, fabricPrice, showScore, trendMatches } from '../engine/engine';
+import { accessoryValue, bestAccessory, buildCost, collectionScore, fabricPrice, showScore, trendMatches } from '../engine/engine';
 import type { Action, Collection, GameState, Player } from '../engine/types';
 import Look, { Swatch, fabricFill } from '../ui/Look';
 import { sfx } from '../ui/sfx';
@@ -31,6 +31,11 @@ export default function Moment({ game, mine, act, busy }: { game: GameState; min
     case 'shoot': return <Shoot {...props} />;
     case 'fashionWeek': return <FashionWeek {...props} />;
     case 'awards': return <Awards {...props} />;
+    case 'vintage': return <Vintage {...props} />;
+    case 'commission': return <Commission {...props} />;
+    case 'gala': return <Gala {...props} />;
+    case 'collab': return <Collab {...props} />;
+    case 'school': return <School {...props} />;
     default: return null;
   }
 }
@@ -158,11 +163,13 @@ function Studio(props: P) {
   const [fab, setFab] = useState(p.fabrics[0] ?? 'linen');
   const [sty, setSty] = useState(museStyle);
   const sc = collectionScore(sil, fab, sty);
-  const cost = buildCost(p, fab);
+  const second = !!pend.built;
+  const cost = buildCost(p, fab) + (second ? RULES.secondLookFee : 0);
   const muses = p.muses.filter((m) => byId(MUSES, m).style === sty).length;
   const onTrend = trendMatches(game.trend, { silhouette: sil, fabric: fab, style: sty });
   const full = p.collections.filter((c) => !c.shown).length >= RULES.maxCollections;
   const built = pend.built ? p.collections.find((c) => c.id === pend.built) : null;
+  const built2 = pend.second ? p.collections.find((c) => c.id === pend.second) : null;
 
   if (game.resolved || !mine) {
     return (
@@ -171,10 +178,14 @@ function Studio(props: P) {
         <div className="flex flex-1 flex-col items-center justify-center gap-4">
           {built ? (
             <>
-              <motion.div initial={{ opacity: 0, scale: 0.8, filter: 'blur(8px)' }} animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }} transition={{ duration: 1 }}>
-                <Look silhouette={built.silhouette} fabric={built.fabric} style={built.style} size={280} />
-              </motion.div>
-              <Points value={`${built.score}`} label="Collection score" sub={`+${RULES.buildPrestige} prestige for the new line`} />
+              <div className="flex items-end justify-center gap-4">
+                {[built, built2].filter(Boolean).map((b, i) => (
+                  <motion.div key={b!.id} initial={{ opacity: 0, scale: 0.8, filter: 'blur(8px)' }} animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }} transition={{ duration: 1, delay: i * 0.3 }}>
+                    <Look silhouette={b!.silhouette} fabric={b!.fabric} style={b!.style} size={built2 ? 190 : 280} />
+                  </motion.div>
+                ))}
+              </div>
+              <Points value={built2 ? `${built.score} · ${built2.score}` : `${built.score}`} label={built2 ? 'Two new lines' : 'Collection score'} sub={`+${RULES.buildPrestige * (built2 ? 2 : 1)} prestige for the new work`} />
             </>
           ) : (
             <motion.p className="font-serif text-2xl italic opacity-70" animate={{ opacity: [0.4, 0.9, 0.4] }} transition={{ repeat: Infinity, duration: 2 }}>
@@ -194,13 +205,14 @@ function Studio(props: P) {
   );
   const chip = (on: boolean) => `shrink-0 border px-3 py-2 text-left text-sm transition-colors ${on ? 'border-ember bg-ember/15' : 'border-ember/25 opacity-80 hover:opacity-100'}`;
   return (
-    <Shell art={spaceArt(game)} world={world} eyebrow="Your house · Design Studio" title="Cut a collection" footer={
+    <Shell art={second ? undefined : spaceArt(game)} world={world} eyebrow="Your house · Design Studio" title={second ? 'One more for the rail?' : 'Cut a collection'}
+      line={second && built ? `"${built.name}" is pinned up. A second look costs $${RULES.secondLookFee} more than its fabric.` : undefined} footer={
       <>
         <div className="flex w-full max-w-md gap-2">
-          <button className="btn-cur flex-1" disabled={busy} onClick={() => void act({ type: 'pass' })}>Not today</button>
+          <button className="btn-cur flex-1" disabled={busy} onClick={() => void act({ type: 'pass' })}>{second ? "That's enough" : 'Not today'}</button>
           <button className="btn-ember flex-[2]" disabled={busy || full || p.dollars < cost}
             onClick={() => { sfx.stitch(); void act({ type: 'build', silhouette: sil, fabric: fab, style: sty }); }}>
-            {full ? 'Studio full' : p.dollars < cost ? `Need $${cost}` : `Cut it · ${cost ? `$${cost}` : 'free'}`}
+            {full ? 'Studio full' : p.dollars < cost ? `Need $${cost}` : `${second ? 'Cut a second' : 'Cut it'} · ${cost ? `$${cost}` : 'free'}`}
           </button>
         </div>
       </>
@@ -556,6 +568,7 @@ function FashionWeek(props: P) {
   const pend = game.pending as Extract<GameState['pending'], { kind: 'fashionWeek' }>;
   const unshown = p.collections.filter((c) => !c.shown);
   const [pick, setPick] = useState<Collection | null>(null);
+  const [acc, setAcc] = useState<string | null>(null);
   const result = pend.result;
   const shown = result ? p.collections.find((c) => c.id === result.collection) : null;
   const saved = useRef(false);
@@ -599,7 +612,21 @@ function FashionWeek(props: P) {
         footer={<button className="btn-quiet" onClick={() => setPick(null)}>Choose a different look</button>}>
         <div className="flex flex-1 flex-col items-center justify-center gap-6">
           <Look silhouette={pick.silhouette} fabric={pick.fabric} style={pick.style} size={200} />
-          <WalkGame onDone={(walk) => { sfx.applause(); void act({ type: 'present', collection: pick.id, walk }); }} />
+          {p.accessories.length > 0 && (
+            <div className="w-full max-w-md">
+              <p className="eyebrow mb-2 text-center">Finish the look</p>
+              <div className="flex flex-wrap justify-center gap-2">
+                {[null, ...p.accessories].map((a) => (
+                  <button key={a ?? 'none'} aria-pressed={acc === a} onClick={() => { sfx.tap(); setAcc(a); }}
+                    className={`flex items-center gap-2 border px-2 py-1.5 text-sm ${acc === a ? 'border-ember bg-ember/15' : 'border-bone/20 opacity-80'}`}>
+                    {a && art(`accessories/${a}`) && <img src={art(`accessories/${a}`)} alt="" className="h-8 w-8 object-cover" />}
+                    {a ? <>{byId(ACCESSORIES, a).name} <span className="num text-ember">+{accessoryValue(pick, a)}</span></> : 'Nothing'}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+          <WalkGame onDone={(walk) => { sfx.applause(); void act({ type: 'present', collection: pick.id, walk, accessory: acc }); }} />
         </div>
       </Shell>
     );
@@ -611,9 +638,9 @@ function FashionWeek(props: P) {
       <div className="flex flex-1 flex-wrap items-center justify-center gap-4">
         {unshown.length === 0 && <p className="font-serif text-xl italic opacity-70">Nothing ready to show. Next season.</p>}
         {unshown.map((c) => {
-          const est = showScore(game, p, c, 0).total;
+          const est = showScore(game, p, c, 0, bestAccessory(p, c)).total;
           return (
-            <button key={c.id} disabled={busy} onClick={() => { sfx.tap(); setPick(c); }}
+            <button key={c.id} disabled={busy} onClick={() => { sfx.tap(); setPick(c); setAcc(bestAccessory(p, c)); }}
               className="flex flex-col items-center border border-bone/15 p-3 hover:border-ember">
               <Look silhouette={c.silhouette} fabric={c.fabric} style={c.style} size={170} />
               <p className="mt-2 text-sm">{c.name}</p>
@@ -692,3 +719,194 @@ function Awards(props: P) {
   );
 }
 
+
+// ── Vintage Fair: one of two accessories ──────────────────────────────────
+function Vintage(props: P) {
+  const { game, p, mine, act, busy } = props;
+  const pend = game.pending as Extract<GameState['pending'], { kind: 'vintage' }>;
+  const world = space(game).world;
+  const full = p.accessories.length >= RULES.maxAccessories;
+  return (
+    <Shell art={spaceArt(game)} seq={spaceSeq(game)} world={world} eyebrow={`${who(game, p, mine)} · ${space(game).name}`} title="Something with a story"
+      line={`$${RULES.accessoryCost} each. At your next show: +${RULES.accessoryBonus}, or +${RULES.accessoryBonus + RULES.accessoryMatch} on a look in its style.`}
+      footer={<Foot {...props}><button className="btn-cur" disabled={busy} onClick={() => void act({ type: 'pass' })}>Just browsing</button></Foot>}>
+      <div className="my-auto grid grid-cols-2 gap-3 sm:gap-6">
+        {pend.options.map((id, i) => {
+          const a = byId(ACCESSORIES, id);
+          const st = byId(STYLES, a.style);
+          const bought = pend.bought === id;
+          const pic = art(`accessories/${id}`);
+          return (
+            <motion.div key={id} initial={{ y: 30, opacity: 0, rotate: i ? 2 : -2 }}
+              animate={{ y: bought ? -8 : 0, opacity: pend.bought !== undefined && !bought ? 0.35 : 1, rotate: i ? 1.5 : -1.5 }}
+              transition={{ delay: 0.15 + i * 0.15 }}
+              className="flex flex-col overflow-hidden border border-ember/30 shadow-xl" style={{ background: world === 'maison' ? '#FBF7EF' : '#1f1c19' }}>
+              <div className="relative aspect-square w-full overflow-hidden" style={{ background: `radial-gradient(circle at 50% 40%, ${st.tone}55, transparent 70%)` }}>
+                {pic ? <img src={pic} alt="" className="h-full w-full object-cover" draggable={false} />
+                  : <span className="absolute inset-0 flex items-center justify-center font-serif text-6xl italic opacity-30">{a.name.charAt(0)}</span>}
+                <span className="absolute left-2 top-2 rotate-[-4deg] bg-parchment px-2 py-0.5 text-xs text-sable shadow">${RULES.accessoryCost}</span>
+              </div>
+              <div className="flex flex-1 flex-col p-3">
+                <p className="text-[10px] uppercase tracking-[0.25em] text-brass">{st.name}</p>
+                <p className="font-display text-lg leading-tight">{a.name}</p>
+                <p className="mt-1 font-serif text-sm italic opacity-75">{a.line}</p>
+                {mine && !game.resolved && (
+                  <button className="btn-ember mt-3 px-2" disabled={busy || full || p.dollars < RULES.accessoryCost}
+                    onClick={() => { sfx.cash(); void act({ type: 'buyAccessory', accessory: id }); }}>
+                    {full ? 'Hands full' : p.dollars < RULES.accessoryCost ? 'Short' : 'Take it'}
+                  </button>
+                )}
+                {bought && <p className="mt-3 text-xs font-bold uppercase tracking-widest text-brass">Wrapped in tissue</p>}
+              </div>
+            </motion.div>
+          );
+        })}
+      </div>
+    </Shell>
+  );
+}
+
+// ── Editor's Desk: commissions (side quests) ──────────────────────────────
+function Commission(props: P) {
+  const { game, p, mine, act, busy } = props;
+  const pend = game.pending as Extract<GameState['pending'], { kind: 'commission' }>;
+  const world = space(game).world;
+  const full = p.commissions.length >= RULES.maxCommissions;
+  return (
+    <Shell art={spaceArt(game)} seq={spaceSeq(game)} world={world} eyebrow={`${who(game, p, mine)} · ${space(game).name}`} title="Two envelopes on the desk"
+      line={`Take one. Finish the task and it pays its prestige and $${RULES.commissionPay} the moment you do.`}
+      footer={<Foot {...props}><button className="btn-cur" disabled={busy} onClick={() => void act({ type: 'pass' })}>Leave them sealed</button></Foot>}>
+      <div className="my-auto grid grid-cols-2 items-stretch gap-3 sm:gap-6">
+        {pend.options.map((id, i) => {
+          const q = byId(COMMISSIONS, id);
+          const chosen = pend.chosen === id;
+          const pic = art(`commissions/${id}`);
+          return (
+            <motion.button key={id} disabled={!mine || busy || game.resolved} onClick={() => { sfx.chime(); void act({ type: 'pick', index: i }); }}
+              initial={false} animate={{ opacity: pend.chosen && !chosen ? 0.3 : 1, scale: chosen ? 1.04 : 1 }} className="group h-full text-left">
+              <FlipCard delay={i * 0.25} className="h-full">
+                <div className="flex h-full flex-col overflow-hidden border border-sable/25 bg-parchment text-sable shadow-[0_20px_40px_-20px_rgba(0,0,0,.6)] group-enabled:group-hover:border-brass">
+                  {pic ? <img src={pic} alt="" className="aspect-[4/3] w-full object-cover" draggable={false} />
+                    : <div className="flex aspect-[4/3] items-center justify-center bg-[#efe6d4]"><span className="h-14 w-14 rounded-full bg-oxblood/80 shadow-inner" /></div>}
+                  <div className="flex flex-1 flex-col p-3 sm:p-4">
+                    <p className="text-[10px] uppercase tracking-[0.25em] text-brass">Commission</p>
+                    <p className="mt-1 font-display text-xl leading-tight">{q.name}</p>
+                    <p className="mt-2 font-serif text-base italic">{q.task}</p>
+                    <p className="num mt-auto pt-3 text-sm font-bold text-brass">+{q.prestige} prestige · ${RULES.commissionPay}</p>
+                  </div>
+                </div>
+              </FlipCard>
+            </motion.button>
+          );
+        })}
+      </div>
+      {!game.resolved && full && mine && <p className="mt-4 text-center text-sm opacity-70">You hold two. Taking one returns "{byId(COMMISSIONS, p.commissions[0]).name}".</p>}
+      {pend.dropped && <p className="mt-4 text-center text-sm opacity-70">"{byId(COMMISSIONS, pend.dropped).name}" goes back in the drawer.</p>}
+    </Shell>
+  );
+}
+
+// ── Charity Gala: turn dollars into prestige ──────────────────────────────
+function Gala(props: P) {
+  const { game, p, mine, act, busy } = props;
+  const pend = game.pending as Extract<GameState['pending'], { kind: 'gala' }>;
+  useEffect(() => { if (pend.gift) sfx.fanfare(); }, [pend.gift]);
+  return (
+    <Shell art={spaceArt(game)} seq={spaceSeq(game)} world="nocturne" eyebrow={`${who(game, p, mine)} · Charity Gala`} title={game.resolved ? (pend.gift ? 'A paddle in the air' : 'Dancing till dawn') : 'The auctioneer raises a hand'}
+      line={`Everyone here gains ${RULES.galaFollowers} followers. A gift turns dollars into prestige.`}
+      footer={
+        <Foot {...props}>
+          <div className="flex w-full max-w-md flex-col gap-2">
+            {RULES.galaGifts.map(([cost, prestige]) => (
+              <button key={cost} className="btn-ember" disabled={busy || p.dollars < cost} onClick={() => void act({ type: 'gift', amount: cost })}>
+                {p.dollars < cost ? `Need $${cost}` : `Give $${cost} · +${prestige} prestige`}
+              </button>
+            ))}
+            <button className="btn-cur" disabled={busy} onClick={() => void act({ type: 'pass' })}>Simply enjoy the evening</button>
+          </div>
+        </Foot>
+      }>
+      <div className="flex flex-1 items-center justify-center">
+        {game.resolved ? (
+          pend.gift ? (
+            <motion.div initial={{ y: 60, rotate: -20, opacity: 0 }} animate={{ y: 0, rotate: -6, opacity: 1 }} transition={{ type: 'spring', stiffness: 120, damping: 10 }}
+              className="flex h-40 w-32 flex-col items-center justify-center rounded-t-full border-4 border-ember bg-bone text-ink shadow-2xl">
+              <span className="text-[10px] uppercase tracking-[0.3em]">Lot</span>
+              <span className="num font-display text-4xl">${pend.gift}</span>
+              <span className="num text-sm text-oxblood">+{pend.prestige} prestige</span>
+            </motion.div>
+          ) : <p className="font-serif text-2xl italic opacity-75">The quartet plays on.</p>
+        ) : (
+          <motion.p className="font-serif text-2xl italic opacity-75" animate={{ opacity: [0.5, 1, 0.5] }} transition={{ repeat: Infinity, duration: 2.4 }}>
+            {mine ? `You have $${p.dollars}.` : `${p.name} considers the paddle…`}
+          </motion.p>
+        )}
+      </div>
+    </Shell>
+  );
+}
+
+// ── Collaboration: two houses, one capsule ────────────────────────────────
+function Collab(props: P) {
+  const { game, p, mine, act, busy } = props;
+  const pend = game.pending as Extract<GameState['pending'], { kind: 'collab' }>;
+  const others = game.players.filter((x) => x.id !== p.id);
+  const partner = pend.partner ? game.players.find((x) => x.id === pend.partner) : null;
+  return (
+    <Shell art={spaceArt(game)} seq={spaceSeq(game)} world="atelier" eyebrow={`${who(game, p, mine)} · Collaboration`} title={partner ? `${p.name} × ${partner.name}` : 'Who would you work with?'}
+      line={`A capsule together: +${RULES.collabPrestige} prestige for you, +${RULES.collabFollowers.toLocaleString('en-AU')} followers for you both.`}
+      footer={<Foot {...props}><button className="btn-cur" disabled={busy} onClick={() => void act({ type: 'pass' })}>Go it alone</button></Foot>}>
+      <div className="my-auto flex flex-wrap justify-center gap-4">
+        {(partner ? [partner] : others).map((o) => (
+          <motion.button key={o.id} disabled={!mine || busy || game.resolved} onClick={() => { sfx.chime(); void act({ type: 'collab', partner: o.id }); }}
+            initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1, scale: partner ? 1.08 : 1 }}
+            className="flex w-[30%] max-w-36 flex-col items-center gap-2 border border-ember/30 p-2 enabled:hover:border-ember sm:p-3">
+            {art(`roles/${o.role.toLowerCase()}`)
+              ? <img src={art(`roles/${o.role.toLowerCase()}`)} alt="" className="aspect-[4/5] w-full object-cover" style={{ outline: `2px solid ${o.color}` }} />
+              : <span className="flex aspect-[4/5] w-full items-center justify-center font-display text-5xl" style={{ background: o.color }}>{o.name.charAt(0)}</span>}
+            <span className="font-display text-base leading-tight sm:text-lg">{o.name}</span>
+            <span className="text-[10px] uppercase tracking-widest opacity-70">{o.role} · {o.prestige} prestige</span>
+          </motion.button>
+        ))}
+      </div>
+    </Shell>
+  );
+}
+
+// ── École de Couture: techniques that lift every show ─────────────────────
+const TECHNIQUES = ['Hand-rolled hems', 'Bias draping'];
+function School(props: P) {
+  const { game, p, mine, act, busy } = props;
+  const pend = game.pending as Extract<GameState['pending'], { kind: 'school' }>;
+  const maxed = p.skill >= RULES.maxSkill && !pend.learned;
+  const next = TECHNIQUES[Math.min(p.skill - (pend.learned ? 1 : 0), TECHNIQUES.length - 1)];
+  return (
+    <Shell art={spaceArt(game)} seq={spaceSeq(game)} world="maison" eyebrow={`${who(game, p, mine)} · École de Couture`}
+      title={pend.learned ? `${next}, mastered` : maxed ? 'Nothing left to teach' : `Today's class: ${next}`}
+      line="Each technique adds +2 to every show you walk from now on."
+      footer={
+        <Foot {...props}>
+          <div className="flex w-full max-w-md gap-2">
+            <button className="btn-cur flex-1" disabled={busy} onClick={() => void act({ type: 'pass' })}>{maxed ? 'Wave hello' : 'Skip class'}</button>
+            {!maxed && <button className="btn-ember flex-[2]" disabled={busy || p.dollars < pend.cost} onClick={() => { sfx.stitch(); void act({ type: 'learn' }); }}>
+              {p.dollars < pend.cost ? `Need $${pend.cost}` : `Enrol · $${pend.cost}`}
+            </button>}
+          </div>
+        </Foot>
+      }>
+      <div className="my-auto flex justify-center gap-4">
+        {TECHNIQUES.map((t, i) => {
+          const have = i < p.skill;
+          return (
+            <motion.div key={t} initial={{ opacity: 0, y: 10 }} animate={{ opacity: have ? 1 : 0.45, y: 0, scale: pend.learned && i === p.skill - 1 ? 1.08 : 1 }}
+              className={`w-36 border p-4 text-center ${have ? 'border-brass bg-white/50' : 'border-sable/20'}`}>
+              <p className="text-[10px] uppercase tracking-[0.25em] text-brass">Technique {i + 1}</p>
+              <p className="mt-1 font-display text-lg leading-tight">{t}</p>
+              <p className="mt-2 text-xs">{have ? 'Learned · +2 a show' : 'Not yet'}</p>
+            </motion.div>
+          );
+        })}
+      </div>
+    </Shell>
+  );
+}

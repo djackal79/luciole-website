@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useGame } from '../store/game';
-import { SPACES, TRENDS, RULES, ROLES, MUSES, STYLES, byId } from '../engine/data';
+import { SPACES, TRENDS, RULES, ROLES, MUSES, STYLES, SEASONS, ACCESSORIES, COMMISSIONS, byId } from '../engine/data';
+import { season, maxRounds } from '../engine/engine';
 import type { GameState, Player } from '../engine/types';
 import Board from '../ui/Board';
 import Look, { Swatch } from '../ui/Look';
@@ -9,6 +10,7 @@ import Moment from '../moments/Moment';
 import End from './End';
 import { sfx, isMuted, setMuted } from '../ui/sfx';
 import { Die } from '../moments/parts';
+import SeasonFinale from './Finale';
 
 export const k = (n: number) => (n >= 10000 ? `${Math.round(n / 1000)}k` : n >= 1000 ? `${(n / 1000).toFixed(1).replace(/\.0$/, '')}k` : `${n}`);
 
@@ -56,16 +58,32 @@ export default function Table() {
 
   const { pos, walking } = useWalk(game!);
 
+  // The Season Finale plays for everyone when a season closes; rivals wait for it.
+  const finaleSeen = useRef(game?.finale?.n ?? 0);
+  const [finale, setFinale] = useState<GameState['finale']>(null);
+  useEffect(() => {
+    if (game?.finale && game.finale.n > finaleSeen.current) { finaleSeen.current = game.finale.n; setFinale(game.finale); }
+  }, [game?.finale]);
+  const noticeSeen = useRef(game?.notice?.n ?? 0);
+  const [notice, setNotice] = useState<GameState['notice']>(null);
+  useEffect(() => {
+    if (game?.notice && game.notice.n > noticeSeen.current) {
+      noticeSeen.current = game.notice.n; setNotice(game.notice); sfx.chime();
+      const t = setTimeout(() => setNotice(null), 5200);
+      return () => clearTimeout(t);
+    }
+  }, [game?.notice]);
+
   // Rival houses take their turns at a watchable pace.
   useEffect(() => {
-    if (!game || mode !== 'solo' || game.status !== 'playing' || walking) return;
+    if (!game || mode !== 'solo' || game.status !== 'playing' || walking || finale) return;
     const p = game.players[game.current];
     if (!p.isBot) return;
     const pend = game.pending;
     const delay = !pend ? 800 : pend.kind === 'move' ? 900 : game.resolved ? 2200 : 1700;
     const t = setTimeout(botStep, delay);
     return () => clearTimeout(t);
-  }, [game, mode, walking, botStep]);
+  }, [game, mode, walking, botStep, finale]);
 
   if (!game || !me) return null;
   const cur = game.players[game.current];
@@ -86,7 +104,7 @@ export default function Table() {
         </button>
         <div className="min-w-0 flex-1 text-center">
           <p className="truncate text-[10px] uppercase tracking-[0.25em] text-moth">
-            Round {game.round} of {RULES.maxRounds}{game.finalRound && <span className="text-ember"> · final round</span>}
+            {SEASONS[season(game)]} · round {game.round} of {maxRounds(game)}{game.finalRound && <span className="text-ember"> · final round</span>}
             {room && <span> · room {room}</span>}
           </p>
           <p className="truncate font-serif italic text-bone/80">Trend: {byId(TRENDS, game.trend).name}</p>
@@ -120,7 +138,19 @@ export default function Table() {
       <AnimatePresence>
         {showMoment && <Moment key={`${game.round}-${game.current}-${game.space}`} game={game} mine={mine} act={act} busy={busy} />}
       </AnimatePresence>
-      {game.status === 'ended' && <End game={game} me={me} onLeave={leave} />}
+      <AnimatePresence>
+        {finale && <SeasonFinale finale={finale} game={game} onClose={() => setFinale(null)} />}
+      </AnimatePresence>
+      {game.status === 'ended' && !finale && <End game={game} me={me} onLeave={leave} />}
+      <AnimatePresence>
+        {notice && !finale && (
+          <motion.div role="status" initial={{ y: -40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -40, opacity: 0 }}
+            className="fixed inset-x-4 top-3 z-[70] mx-auto max-w-md border border-ember/60 bg-ink/95 px-4 py-3 text-center shadow-2xl">
+            <p className="eyebrow text-ember">{notice.title}</p>
+            <p className="mt-1 font-serif italic text-bone/90">{notice.text}</p>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <AnimatePresence>
         {error && (
@@ -192,9 +222,10 @@ function Dock({ game, mine, busy, onRoll, onMove }: { game: GameState; mine: boo
 
 function MyHouse({ p, game }: { p: Player; game: GameState }) {
   const role = ROLES.find((r) => r.id === p.role)!;
-  const pct = Math.min(100, (p.prestige / RULES.goalPrestige) * 100);
+  const pct = Math.min(100, ((game.round - 1) % game.seasonRounds) / game.seasonRounds * 100);
   const unshown = p.collections.filter((c) => !c.shown);
   const shown = p.collections.filter((c) => c.shown);
+  const left = game.seasonRounds - ((game.round - 1) % game.seasonRounds);
   return (
     <div className="panel p-4">
       <div className="flex items-baseline justify-between gap-2">
@@ -202,8 +233,9 @@ function MyHouse({ p, game }: { p: Player; game: GameState }) {
         <p className="text-[10px] uppercase tracking-widest text-moth">{role.title}</p>
       </div>
       <div className="mt-3">
-        <div className="flex justify-between text-xs"><span className="text-moth">Prestige</span><span className="num text-ember">{p.prestige} / {RULES.goalPrestige}</span></div>
+        <div className="flex items-baseline justify-between text-xs"><span className="text-moth">Prestige</span><span className="num font-display text-2xl text-ember">{p.prestige}</span></div>
         <div className="mt-1 h-1 bg-bone/10"><motion.div className="h-full bg-ember" animate={{ width: `${pct}%` }} /></div>
+        <p className="mt-1 text-[11px] text-moth">{SEASONS[season(game)]} finale in {left} round{left > 1 ? 's' : ''}. Keep a look on the rail.</p>
       </div>
       <dl className="mt-3 grid grid-cols-3 gap-2 text-center">
         <Stat label="Dollars" value={`$${p.dollars}`} />
@@ -239,6 +271,27 @@ function MyHouse({ p, game }: { p: Player; game: GameState }) {
           <div className="mt-2 flex gap-1.5">{p.fabrics.map((f, i) => <Swatch key={i} fabric={f} size={26} />)}</div>
         </>
       )}
+      {p.commissions.length > 0 && (
+        <>
+          <p className="eyebrow mt-4 text-moth">Commissions</p>
+          <ul className="mt-2 space-y-1.5">
+            {p.commissions.map((id) => {
+              const q = byId(COMMISSIONS, id);
+              return <li key={id} className="border border-ember/25 px-2.5 py-1.5 text-sm"><span className="font-display">{q.name}</span> <span className="num text-ember">+{q.prestige}</span><span className="block text-xs text-bone/70">{q.task}</span></li>;
+            })}
+          </ul>
+        </>
+      )}
+      {(p.accessories.length > 0 || p.skill > 0) && (
+        <>
+          <p className="eyebrow mt-4 text-moth">Finishing touches</p>
+          <div className="mt-2 flex flex-wrap gap-1.5">
+            {p.accessories.map((a, i) => <span key={a + i} className="chip">{byId(ACCESSORIES, a).name}</span>)}
+            {p.skill > 0 && <span className="chip text-ember">Technique ×{p.skill} · +{p.skill * 2} a show</span>}
+          </div>
+        </>
+      )}
+      {p.completed.length > 0 && <p className="mt-3 text-xs text-bone/60">Commissions done: {p.completed.map((id) => byId(COMMISSIONS, id).name).join(', ')}</p>}
       {p.awards.length > 0 && <p className="mt-4 font-serif text-sm italic text-ember-soft">{p.awards.join(' · ')}</p>}
       {game.trend && <p className="mt-4 text-xs text-moth">Looks that match the trend score +4 at Fashion Week.</p>}
     </div>

@@ -10,21 +10,29 @@ var SPACES = [
   { kind: "inspiration", name: "Inspiration", world: "maison", line: "A muse walks in." },
   { kind: "fabric", name: "Fabric Market", world: "maison", line: "Bolts, swatches, bargains." },
   { kind: "studio", name: "Design Studio", world: "maison", line: "Pin, cut, create." },
+  { kind: "vintage", name: "Vintage Fair", world: "maison", line: "Old treasures, new life." },
   { kind: "sampling", name: "Sampling Room", world: "maison", line: "Perfect the toile." },
-  { kind: "inspiration", name: "Inspiration", world: "maison", line: "A postcard from Paris." },
+  { kind: "school", name: "\xC9cole de Couture", world: "maison", line: "Learn a technique the old masters kept." },
   { kind: "fabric", name: "Fabric Market", world: "maison", line: "The silk merchant is in." },
+  { kind: "studio", name: "Design Studio", world: "maison", line: "Chalk, scissors, morning light." },
+  { kind: "inspiration", name: "Inspiration", world: "maison", line: "A postcard from Paris." },
   { kind: "buyer", name: "Buyer Meeting", world: "atelier", line: "A deal on the table." },
   { kind: "celebrity", name: "Celebrity Client", world: "atelier", line: "Someone famous is calling." },
-  { kind: "studio", name: "Design Studio", world: "atelier", line: "The atelier hums." },
+  { kind: "commission", name: "Editor's Desk", world: "atelier", line: "A commission, sealed in an envelope." },
   { kind: "retail", name: "Retail Launch", world: "atelier", line: "Doors, awning, opening night." },
   { kind: "event", name: "Front Row", world: "atelier", line: "The press is watching." },
+  { kind: "collab", name: "Collaboration", world: "atelier", line: "Two houses, one capsule." },
   { kind: "buyer", name: "Buyer Meeting", world: "atelier", line: "Department store calling." },
   { kind: "celebrity", name: "Celebrity Client", world: "atelier", line: "A red carpet fitting." },
+  { kind: "studio", name: "Design Studio", world: "atelier", line: "The atelier hums." },
   { kind: "shoot", name: "Fashion Shoot", world: "nocturne", line: "Lights. Flash. Cover." },
   { kind: "fashionWeek", name: "Fashion Week", world: "nocturne", line: "The runway, after dark." },
+  { kind: "gala", name: "Charity Gala", world: "nocturne", line: "Candles, a string quartet, a paddle raised." },
   { kind: "event", name: "After Party", world: "nocturne", line: "Anything can happen." },
-  { kind: "shoot", name: "Fashion Shoot", world: "nocturne", line: "Golden hour editorial." },
   { kind: "fashionWeek", name: "Fashion Week", world: "nocturne", line: "The final show of the night." },
+  { kind: "shoot", name: "Fashion Shoot", world: "nocturne", line: "Golden hour editorial." },
+  { kind: "vintage", name: "Moonlight Flea", world: "nocturne", line: "Lanterns over trestle tables." },
+  { kind: "fashionWeek", name: "Fashion Week", world: "nocturne", line: "The midnight show. Last looks, last chance." },
   { kind: "awards", name: "Les Lucioles", world: "nocturne", line: "The firefly awards." }
 ];
 var ROLES = [
@@ -32,7 +40,7 @@ var ROLES = [
     id: "Designer",
     title: "The Designer",
     pitch: "Lives in the studio. Every show is personal.",
-    perks: ["+2 to every Fashion Week score", "Silk Satin and Velvet cost $3 less"],
+    perks: ["+1 to every show you walk", "Silk Satin and Velvet cost $3 less"],
     startDollars: 30,
     startBoutiques: 0,
     monogram: "D"
@@ -72,7 +80,9 @@ var SILHOUETTES = [
   { id: "resort", name: "Resort Dress", points: 2 },
   { id: "statement", name: "Statement Piece", points: 4 },
   { id: "cape", name: "Luna Cape", points: 4 },
-  { id: "tee", name: "Nocturnal Tee", points: 1 }
+  { id: "tee", name: "Nocturnal Tee", points: 1 },
+  { id: "trench", name: "Trench Coat", points: 3 },
+  { id: "jumpsuit", name: "Jumpsuit", points: 2 }
 ];
 var FABRICS = [
   { id: "silk", name: "Silk Satin", quality: 5, price: 12, swatch: "linear-gradient(115deg,#d9c6a5 0%,#f6ead2 38%,#c8a777 52%,#efe0c2 70%,#bb9a6c 100%)" },
@@ -80,7 +90,10 @@ var FABRICS = [
   { id: "velvet", name: "Velvet", quality: 4, price: 9, swatch: "radial-gradient(ellipse at 30% 30%,#7a2f3a 0%,#4a1820 55%,#2a0d12 100%)" },
   { id: "organza", name: "Organza", quality: 3, price: 7, swatch: "repeating-linear-gradient(60deg,rgba(239,233,221,.55) 0 2px,rgba(239,233,221,.15) 2px 6px),#cfc4d8" },
   { id: "crepe", name: "Crepe", quality: 3, price: 6, swatch: "repeating-linear-gradient(0deg,#3a332c 0 1px,#433b33 1px 3px),#3a332c" },
-  { id: "linen", name: "Linen", quality: 2, price: 4, swatch: "repeating-linear-gradient(0deg,rgba(58,51,44,.12) 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,rgba(58,51,44,.12) 0 1px,transparent 1px 4px),#e7dfd1" }
+  { id: "linen", name: "Linen", quality: 2, price: 4, swatch: "repeating-linear-gradient(0deg,rgba(58,51,44,.12) 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,rgba(58,51,44,.12) 0 1px,transparent 1px 4px),#e7dfd1" },
+  { id: "cashmere", name: "Cashmere", quality: 5, price: 11, swatch: "radial-gradient(ellipse at 40% 30%,#efe4d2 0%,#d8c7ad 60%,#c2ad8e 100%)" },
+  { id: "tweed", name: "Tweed", quality: 3, price: 5, swatch: "repeating-linear-gradient(45deg,#5b4a3a 0 2px,#8a7358 2px 4px,#3f342a 4px 6px),#5b4a3a" },
+  { id: "brocade", name: "Brocade", quality: 4, price: 8, swatch: "radial-gradient(circle at 50% 50%,#c8973f 0 2px,transparent 3px) 0 0/10px 10px,#4a2a3a" }
 ];
 var STYLES = [
   { id: "paris", name: "Parisian Chic", points: 3, tone: "#1C1F22" },
@@ -88,7 +101,9 @@ var STYLES = [
   { id: "quiet", name: "Quiet Luxury", points: 4, tone: "#B9B2A6" },
   { id: "romance", name: "Modern Romance", points: 2, tone: "#B97A56" },
   { id: "disco", name: "Studio 54 Glamour", points: 3, tone: "#C8973F" },
-  { id: "nocturne", name: "Nocturne", points: 3, tone: "#23202B" }
+  { id: "nocturne", name: "Nocturne", points: 3, tone: "#23202B" },
+  { id: "heritage", name: "Heritage", points: 3, tone: "#5B4A3A" },
+  { id: "avant", name: "Avant-Garde", points: 4, tone: "#8A8F98" }
 ];
 var SYNERGIES = [
   { silhouette: "gown", with: { fabric: "silk" }, bonus: 3, note: "Gown in silk" },
@@ -97,7 +112,12 @@ var SYNERGIES = [
   { silhouette: "statement", with: { style: "disco" }, bonus: 3, note: "Statement at Studio 54" },
   { silhouette: "slip", with: { style: "romance" }, bonus: 3, note: "Slip, romantic" },
   { silhouette: "cape", with: { fabric: "velvet" }, bonus: 3, note: "Velvet cape" },
-  { silhouette: "tee", with: { style: "nocturne" }, bonus: 5, note: "The Nocturnal Series" }
+  { silhouette: "tee", with: { style: "nocturne" }, bonus: 5, note: "The Nocturnal Series" },
+  { silhouette: "trench", with: { style: "paris" }, bonus: 3, note: "A trench on the Left Bank" },
+  { silhouette: "jumpsuit", with: { style: "avant" }, bonus: 3, note: "Sculpted jumpsuit" },
+  { silhouette: "suit", with: { fabric: "tweed" }, bonus: 2, note: "Tweed tailoring" },
+  { silhouette: "statement", with: { fabric: "brocade" }, bonus: 2, note: "Brocade drama" },
+  { silhouette: "trench", with: { fabric: "cashmere" }, bonus: 2, note: "Cashmere trench" }
 ];
 var MUSES = [
   { id: "m-cafe", name: "Caf\xE9 Society", style: "paris", line: "Espresso, a striped knit, a bicycle." },
@@ -111,7 +131,11 @@ var MUSES = [
   { id: "m-velvet", name: "Velvet Dreams", style: "disco", line: "Three in the morning, still dancing." },
   { id: "m-disco", name: "Disco Revival", style: "disco", line: "Mirrorball on sequins." },
   { id: "m-moth", name: "Luna Moth", style: "nocturne", line: "Pale wings drawn to one warm light." },
-  { id: "m-firefly", name: "Firefly Hour", style: "nocturne", line: "The garden lights itself." }
+  { id: "m-firefly", name: "Firefly Hour", style: "nocturne", line: "The garden lights itself." },
+  { id: "m-country", name: "Country House", style: "heritage", line: "Wellingtons by the door, a fire lit at noon." },
+  { id: "m-library", name: "The Library", style: "heritage", line: "Leather spines and a ladder on rails." },
+  { id: "m-sculpt", name: "Sculpture Garden", style: "avant", line: "Bronze curves in wet grass." },
+  { id: "m-paper", name: "Paper Moon", style: "avant", line: "Folded, pleated, impossible." }
 ];
 var TRENDS = [
   { id: "t-quiet", name: "Quiet Luxury", match: { style: "quiet" } },
@@ -127,7 +151,11 @@ var TRENDS = [
   { id: "t-lace", name: "Lace Moment", match: { fabric: "lace" } },
   { id: "t-velvet", name: "Velvet Season", match: { fabric: "velvet" } },
   { id: "t-paris", name: "Left Bank", match: { style: "paris" } },
-  { id: "t-coastal", name: "Coastal Summer", match: { style: "coastal" } }
+  { id: "t-coastal", name: "Coastal Summer", match: { style: "coastal" } },
+  { id: "t-cashmere", name: "Cashmere Winter", match: { fabric: "cashmere" } },
+  { id: "t-heritage", name: "Heritage Revival", match: { style: "heritage" } },
+  { id: "t-avant", name: "The New Avant-Garde", match: { style: "avant" } },
+  { id: "t-trench", name: "Trench Season", match: { silhouette: "trench" } }
 ];
 var TREND_BONUS = 4;
 var CELEBRITIES = [
@@ -136,14 +164,18 @@ var CELEBRITIES = [
   { id: "c-actress", name: "The Leading Lady", taste: "romance", prestige: 5, followers: 2500 },
   { id: "c-royal", name: "The Royal", taste: "paris", prestige: 7, followers: 1500 },
   { id: "c-influencer", name: "The Influencer", taste: "coastal", prestige: 3, followers: 5e3 },
-  { id: "c-dj", name: "The Headline DJ", taste: "nocturne", prestige: 5, followers: 3500 }
+  { id: "c-dj", name: "The Headline DJ", taste: "nocturne", prestige: 5, followers: 3500 },
+  { id: "c-novelist", name: "The Novelist", taste: "heritage", prestige: 5, followers: 2e3 },
+  { id: "c-artist", name: "The Artist", taste: "avant", prestige: 6, followers: 2500 }
 ];
 var BUYERS = [
   { id: "b-dept", name: "Department Store", base: 6, perBoutique: 4 },
   { id: "b-excl", name: "Exclusive Boutique", base: 13 },
   { id: "b-export", name: "International Export", base: 7, perThousandFollowers: 1 },
   { id: "b-online", name: "Online Platform", base: 8, followers: 1e3 },
-  { id: "b-conglo", name: "Luxury Conglomerate", base: 18, needsPrestige: 20 }
+  { id: "b-conglo", name: "Luxury Conglomerate", base: 18, needsPrestige: 20 },
+  { id: "b-popup", name: "Concept Pop-up", base: 9, followers: 1500 },
+  { id: "b-private", name: "Private Client", base: 6, perShow: 4 }
 ];
 var EVENTS = [
   { id: "e-cover", name: "Magazine Cover", line: "Your look on every newsstand.", prestige: 4, followers: 1500 },
@@ -155,11 +187,50 @@ var EVENTS = [
   { id: "e-nominee", name: "Award Nomination", line: "Your name in the envelope.", prestige: 3 },
   { id: "e-disaster", name: "Runway Disaster", line: "A heel breaks. The clip goes viral for everyone.", prestige: -3, othersFollowers: 500 },
   { id: "e-windfall", name: "Mill Ends", line: "A mill clears its end-of-roll stock to you.", fabric: true },
-  { id: "e-dip", name: "Market Dip", line: "Everyone tightens their belts.", allDollars: -3 }
+  { id: "e-dip", name: "Market Dip", line: "Everyone tightens their belts.", allDollars: -3 },
+  { id: "e-viral", name: "Viral Moment", line: "A stranger films your look. Millions watch.", followers: 3e3 },
+  { id: "e-heir", name: "An Heiress Calls", line: "She wants the whole rail. Cash, today.", dollars: 12 },
+  { id: "e-copy", name: "Copycat", line: "The high street copies your best look.", prestige: -2, followers: 1e3 },
+  { id: "e-patron", name: "A Patron", line: "An old admirer funds your next season.", prestige: 2, dollars: 6 }
 ];
+var ACCESSORIES = [
+  { id: "a-pearls", name: "Pearl Choker", style: "paris", line: "Three strands, a little yellowed. Perfect." },
+  { id: "a-scarf", name: "Silk Carr\xE9", style: "coastal", line: "Knotted at the throat against the wind." },
+  { id: "a-watch", name: "Vintage Watch", style: "quiet", line: "Thin gold, a worn leather strap." },
+  { id: "a-gloves", name: "Opera Gloves", style: "romance", line: "Ivory kid, above the elbow." },
+  { id: "a-clutch", name: "Sequin Clutch", style: "disco", line: "Catches every light in the room." },
+  { id: "a-brooch", name: "Luna Moth Brooch", style: "nocturne", line: "Pale green enamel wings." },
+  { id: "a-boots", name: "Riding Boots", style: "heritage", line: "Polished by three generations." },
+  { id: "a-cuff", name: "Sculpted Cuff", style: "avant", line: "Brushed silver, bent like a wave." }
+];
+var COMMISSIONS = [
+  { id: "q-velvet", name: "Velvet Hours", task: "Show a collection in Velvet.", prestige: 5 },
+  { id: "q-silk", name: "Liquid Gold", task: "Show an Evening Gown in Silk Satin.", prestige: 7 },
+  { id: "q-trend", name: "Ahead of the Curve", task: "Show a collection that is on trend.", prestige: 5 },
+  { id: "q-perfect", name: "Flawless", task: "Walk a perfect three-step show.", prestige: 5 },
+  { id: "q-empire", name: "The Empire", task: "Own three boutiques.", prestige: 6 },
+  { id: "q-famous", name: "Household Name", task: "Reach 12,000 followers.", prestige: 5 },
+  { id: "q-carpet", name: "Red Carpet Regular", task: "Dress three celebrities.", prestige: 6 },
+  { id: "q-match", name: "Perfect Fit", task: "Dress a celebrity in their favourite style.", prestige: 4 },
+  { id: "q-deals", name: "Order Book", task: "Sign three buyer deals.", prestige: 5 },
+  { id: "q-salon", name: "Salon of Muses", task: "Hold three muses of three different styles.", prestige: 4 },
+  { id: "q-night", name: "The Night Shift", task: "Show a Nocturne collection.", prestige: 5 },
+  { id: "q-riviera", name: "Riviera", task: "Show a Resort Dress or a Coastal Luxe look.", prestige: 4 },
+  { id: "q-big", name: "Showstopper", task: "Score 26 or more at a single show.", prestige: 7 },
+  { id: "q-finish", name: "The Finishing Touch", task: "Show a collection with a matching accessory.", prestige: 5 },
+  { id: "q-patron", name: "Patron of the Arts", task: "Give at a Charity Gala.", prestige: 4 },
+  { id: "q-master", name: "Master Craft", task: "Learn both techniques at the \xC9cole.", prestige: 5 },
+  { id: "q-black", name: "In the Black", task: "Hold $60 at once.", prestige: 4 },
+  { id: "q-heritage", name: "Heritage House", task: "Show a Heritage look in Tweed or Cashmere.", prestige: 6 },
+  { id: "q-avant", name: "The Avant-Garde", task: "Show an Avant-Garde collection.", prestige: 5 },
+  { id: "q-collab", name: "Friends in Fashion", task: "Collaborate twice.", prestige: 5 }
+];
+var SEASONS = ["Spring/Summer", "Autumn/Winter", "Haute Couture"];
 var RULES = {
-  goalPrestige: 45,
-  maxRounds: 12,
+  /** 0 = no early finish: the game is always three full seasons */
+  goalPrestige: 0,
+  /** rounds per season by number of houses, so every table plays for about an hour or more */
+  seasonRoundsFor: { 1: 10, 2: 10, 3: 8, 4: 7 },
   payBase: 8,
   payPerBoutique: 5,
   buyerBoutiqueBonus: 4,
@@ -170,14 +241,33 @@ var RULES = {
   museBonus: 2,
   buildPrestige: 2,
   rushFee: 3,
+  secondLookFee: 4,
   sampleCost: 6,
   sampleBonus: 3,
   shootFollowers: 1e3,
   followersPerFWPoint: 2e3,
+  maxBuzz: 6,
+  showPay: 5,
   awardHost: 2,
   awardPeoples: 4,
   awardRetail: 3,
   awardRising: 3,
+  accessoryCost: 6,
+  accessoryBonus: 2,
+  accessoryMatch: 2,
+  maxAccessories: 3,
+  maxCommissions: 2,
+  commissionPay: 5,
+  schoolCost: 10,
+  schoolStep: 4,
+  maxSkill: 2,
+  galaGifts: [[10, 3], [20, 7]],
+  galaFollowers: 500,
+  collabPrestige: 2,
+  collabFollowers: 1e3,
+  seasonPrize: [4, 6, 10],
+  designerEye: 1,
+  finaleWalk: 2,
   idleSkipMs: 12e4
 };
 var PLAYER_COLORS = ["#C8973F", "#B97A56", "#8FA79A", "#A99BC0"];
@@ -213,7 +303,9 @@ function draw(s, deck, exclude = []) {
     celebrity: CELEBRITIES.map((c) => c.id),
     buyer: BUYERS.map((b) => b.id),
     event: EVENTS.map((e) => e.id),
-    trend: TRENDS.map((t) => t.id)
+    trend: TRENDS.map((t) => t.id),
+    accessory: ACCESSORIES.map((a) => a.id),
+    commission: COMMISSIONS.map((q) => q.id)
   };
   for (let tries = 0; tries < 3; tries++) {
     if (s.decks[deck].length === 0) s.decks[deck] = shuffle(s, source[deck]);
@@ -225,18 +317,22 @@ function draw(s, deck, exclude = []) {
 }
 function createLobby(seed) {
   return {
-    v: 2,
+    v: 3,
     status: "lobby",
     rng: seed | 0,
     players: [],
     current: 0,
     round: 1,
+    seasonRounds: 7,
     pending: null,
     resolved: false,
     space: null,
     lastMove: null,
     trend: TRENDS[0].id,
-    decks: { muse: [], celebrity: [], buyer: [], event: [], trend: [] },
+    decks: { muse: [], celebrity: [], buyer: [], event: [], trend: [], accessory: [], commission: [] },
+    seasonBest: null,
+    notice: null,
+    finale: null,
     log: [],
     logN: 0,
     finalRound: false,
@@ -281,7 +377,12 @@ function newPlayer(id, name, role, seat, isBot) {
     muses: [],
     collections: [],
     awards: [],
-    laps: 0
+    laps: 0,
+    accessories: [],
+    commissions: [],
+    completed: [],
+    skill: 0,
+    stats: { celebs: 0, matched: 0, deals: 0, gala: 0, collab: 0 }
   };
 }
 function startGame(prev, now) {
@@ -294,21 +395,27 @@ function startGame(prev, now) {
     celebrity: shuffle(s, CELEBRITIES.map((c) => c.id)),
     buyer: shuffle(s, BUYERS.map((b) => b.id)),
     event: shuffle(s, EVENTS.map((e) => e.id)),
-    trend: shuffle(s, TRENDS.map((t) => t.id))
+    trend: shuffle(s, TRENDS.map((t) => t.id)),
+    accessory: shuffle(s, ACCESSORIES.map((a) => a.id)),
+    commission: shuffle(s, COMMISSIONS.map((q) => q.id))
   };
   s.trend = draw(s, "trend");
-  for (const p of s.players) p.muses.push(draw(s, "muse"));
+  for (const p of s.players) {
+    p.muses.push(draw(s, "muse"));
+    p.commissions.push(draw(s, "commission"));
+  }
   s.current = 0;
   s.round = 1;
+  s.seasonRounds = RULES.seasonRoundsFor[s.players.length] ?? 7;
   s.turnStartedAt = now;
-  log(s, `The season opens. Trend: ${byId(TRENDS, s.trend).name}.`);
+  log(s, `${SEASONS[0]} opens. Trend: ${byId(TRENDS, s.trend).name}.`);
   return s;
 }
 function collectionScore(silhouette, fabric, style) {
   const sil = byId(SILHOUETTES, silhouette);
   const fab = byId(FABRICS, fabric);
   const sty = byId(STYLES, style);
-  const syn = SYNERGIES.find(
+  const syns = SYNERGIES.filter(
     (x) => x.silhouette === silhouette && (x.with.fabric ? x.with.fabric === fabric : x.with.style === style)
   );
   return {
@@ -316,9 +423,9 @@ function collectionScore(silhouette, fabric, style) {
       { label: sil.name, points: sil.points },
       { label: fab.name, points: fab.quality },
       { label: sty.name, points: sty.points },
-      ...syn ? [{ label: syn.note, points: syn.bonus }] : []
+      ...syns.map((x) => ({ label: x.note, points: x.bonus }))
     ],
-    total: sil.points + fab.quality + sty.points + (syn?.bonus ?? 0)
+    total: sil.points + fab.quality + sty.points + syns.reduce((a, x) => a + x.bonus, 0)
   };
 }
 function fabricPrice(role, fabric) {
@@ -338,13 +445,25 @@ function trendMatches(trend, c) {
   const m = byId(TRENDS, trend).match;
   return !!m.style && m.style === c.style || !!m.fabric && m.fabric === c.fabric || !!m.silhouette && m.silhouette === c.silhouette;
 }
-function showScore(s, p, c, walk) {
+function accessoryValue(c, accessory) {
+  return RULES.accessoryBonus + (byId(ACCESSORIES, accessory).style === c.style ? RULES.accessoryMatch : 0);
+}
+function bestAccessory(p, c) {
+  return [...p.accessories].sort((a, b) => accessoryValue(c, b) - accessoryValue(c, a))[0] ?? null;
+}
+function season(s) {
+  return Math.min(SEASONS.length - 1, Math.floor((s.round - 1) / s.seasonRounds));
+}
+var maxRounds = (s) => s.seasonRounds * SEASONS.length;
+function showScore(s, p, c, walk, accessory = null) {
   const parts = [{ label: "The collection", points: c.score }];
+  if (accessory) parts.push({ label: byId(ACCESSORIES, accessory).name, points: accessoryValue(c, accessory) });
+  if (p.skill) parts.push({ label: "Couture technique", points: p.skill * 2 });
   const muses = p.muses.filter((m) => byId(MUSES, m).style === c.style).length;
   if (muses) parts.push({ label: `Muse${muses > 1 ? "s" : ""}`, points: muses * RULES.museBonus });
   if (trendMatches(s.trend, c)) parts.push({ label: `On trend: ${byId(TRENDS, s.trend).name}`, points: TREND_BONUS * (p.role === "Stylist" ? 2 : 1) });
-  if (p.role === "Designer") parts.push({ label: "Designer's eye", points: 2 });
-  const buzz = Math.floor(p.followers / RULES.followersPerFWPoint);
+  if (p.role === "Designer") parts.push({ label: "Designer's eye", points: RULES.designerEye });
+  const buzz = Math.min(RULES.maxBuzz, Math.floor(p.followers / RULES.followersPerFWPoint));
   if (buzz) parts.push({ label: "Front-row buzz", points: buzz });
   const w = Math.max(0, Math.min(3, Math.round(Number(walk) || 0)));
   parts.push({ label: "The walk", points: w });
@@ -352,7 +471,7 @@ function showScore(s, p, c, walk) {
 }
 function buyerOffer(p, card) {
   const b = byId(BUYERS, card);
-  let offer = b.base + (b.perBoutique ?? 0) * p.boutiques + Math.min(10, (b.perThousandFollowers ?? 0) * Math.floor(p.followers / 1e3));
+  let offer = b.base + (b.perBoutique ?? 0) * p.boutiques + Math.min(10, (b.perThousandFollowers ?? 0) * Math.floor(p.followers / 1e3)) + Math.min(16, (b.perShow ?? 0) * p.collections.filter((c) => c.shown).length);
   if (b.needsPrestige && p.prestige < b.needsPrestige) offer = Math.floor(offer / 2);
   if (p.role === "Buyer") offer += 6;
   return offer;
@@ -361,6 +480,11 @@ function currentPlayer(s) {
   return s.players[s.current];
 }
 function applyAction(prev, actorId, action, now) {
+  const s = reduce(prev, actorId, action, now);
+  if (s.status === "playing") checkCommissions(s);
+  return s;
+}
+function reduce(prev, actorId, action, now) {
   if (prev.status !== "playing") throw new RuleError("The game is not in play.");
   const s = clone(prev);
   const me = currentPlayer(s);
@@ -433,7 +557,7 @@ function applyAction(prev, actorId, action, now) {
     }
     case "studio": {
       if (action.type === "pass") {
-        s.pending = { ...pend, built: null };
+        s.pending = { ...pend, built: pend.built ?? null };
         s.resolved = true;
         return s;
       }
@@ -443,10 +567,11 @@ function applyAction(prev, actorId, action, now) {
       byId(STYLES, action.style);
       if (me.collections.filter((c) => !c.shown).length >= RULES.maxCollections)
         throw new RuleError(`You can hold ${RULES.maxCollections} unshown collections. Show one first.`);
-      const cost = buildCost(me, action.fabric);
-      if (me.dollars < cost) throw new RuleError(`You need $${cost} for that fabric.`);
+      const second = !!pend.built;
+      const cost = buildCost(me, action.fabric) + (second ? RULES.secondLookFee : 0);
+      if (me.dollars < cost) throw new RuleError(`You need $${cost} for that${second ? " second look" : " fabric"}.`);
       me.dollars -= cost;
-      if (cost === 0) me.fabrics.splice(me.fabrics.indexOf(action.fabric), 1);
+      if (me.fabrics.includes(action.fabric) && buildCost(me, action.fabric) === 0) me.fabrics.splice(me.fabrics.indexOf(action.fabric), 1);
       const sc = collectionScore(action.silhouette, action.fabric, action.style);
       const col = {
         id: `c${s.nextId++}`,
@@ -460,8 +585,8 @@ function applyAction(prev, actorId, action, now) {
       };
       me.collections.push(col);
       me.prestige += RULES.buildPrestige;
-      s.pending = { ...pend, built: col.id };
-      s.resolved = true;
+      s.pending = second ? { ...pend, second: col.id } : { ...pend, built: col.id };
+      s.resolved = second || me.collections.filter((c) => !c.shown).length >= RULES.maxCollections;
       log(s, `${me.name} designs "${col.name}" in ${byId(FABRICS, action.fabric).name} (${col.score}).`, me.id);
       return s;
     }
@@ -499,6 +624,7 @@ function applyAction(prev, actorId, action, now) {
       me.dollars += paid;
       const card = byId(BUYERS, pend.card);
       if (card.followers && paid > 0) me.followers += card.followers;
+      if (paid > 0) me.stats.deals += 1;
       s.pending = { ...pend, outcome: { roll, paid, deal } };
       s.resolved = true;
       log(s, deal === "lost" ? `${me.name} pushed too hard. ${card.name} walks.` : `${me.name} signs ${card.name} for $${paid}.`, me.id);
@@ -515,6 +641,8 @@ function applyAction(prev, actorId, action, now) {
         prestige = matched ? celeb.prestige : Math.floor(celeb.prestige / 2);
         followers = matched ? celeb.followers : Math.floor(celeb.followers / 2);
         if (me.role === "Entrepreneur") prestige += 2;
+        me.stats.celebs += 1;
+        if (matched) me.stats.matched += 1;
       }
       me.prestige += prestige;
       me.followers += followers;
@@ -570,14 +698,92 @@ function applyAction(prev, actorId, action, now) {
       if (action.type !== "present") throw new RuleError("Present a collection or watch from the front row.");
       const c = me.collections.find((x) => x.id === action.collection && !x.shown);
       if (!c) throw new RuleError("Present one of your unshown collections.");
-      const result = showScore(s, me, c, action.walk);
-      c.shown = true;
-      me.prestige += result.total;
-      me.dollars += 5;
+      const acc = action.accessory === void 0 ? bestAccessory(me, c) : action.accessory;
+      if (acc && !me.accessories.includes(acc)) throw new RuleError("You do not own that accessory.");
+      const result = present(s, me, c, action.walk, acc ?? null);
       s.pending = { ...pend, result };
       s.resolved = true;
       log(s, `${me.name} shows "${c.name}" for ${result.total} prestige.`, me.id);
       checkGoal(s);
+      return s;
+    }
+    case "vintage": {
+      if (action.type === "pass" || action.type === "buyAccessory" && !action.accessory) {
+        s.pending = { ...pend, bought: null };
+      } else if (action.type === "buyAccessory" && action.accessory && pend.options.includes(action.accessory)) {
+        if (me.accessories.length >= RULES.maxAccessories) throw new RuleError(`You can keep ${RULES.maxAccessories} accessories. Use one at Fashion Week first.`);
+        if (me.dollars < RULES.accessoryCost) throw new RuleError(`It costs $${RULES.accessoryCost}.`);
+        me.dollars -= RULES.accessoryCost;
+        me.accessories.push(action.accessory);
+        s.pending = { ...pend, bought: action.accessory };
+        log(s, `${me.name} finds a ${byId(ACCESSORIES, action.accessory).name}.`, me.id);
+      } else throw new RuleError("Buy one of the pieces, or pass.");
+      s.resolved = true;
+      return s;
+    }
+    case "commission": {
+      if (action.type === "pass") {
+        s.pending = { ...pend, chosen: null };
+      } else if (action.type === "pick" && pend.options[action.index]) {
+        const chosen = pend.options[action.index];
+        let dropped = null;
+        if (me.commissions.length >= RULES.maxCommissions) dropped = me.commissions.shift() ?? null;
+        me.commissions.push(chosen);
+        s.pending = { ...pend, chosen, dropped };
+        log(s, `${me.name} accepts a commission: ${byId(COMMISSIONS, chosen).name}.`, me.id);
+      } else throw new RuleError("Take one of the commissions, or pass.");
+      s.resolved = true;
+      return s;
+    }
+    case "gala": {
+      if (action.type !== "gift" && action.type !== "pass") throw new RuleError("Raise a paddle or simply enjoy the evening.");
+      const amount = action.type === "gift" ? action.amount : 0;
+      const tier = RULES.galaGifts.find(([cost]) => cost === amount);
+      if (amount && !tier) throw new RuleError("Choose one of the gifts.");
+      if (tier && me.dollars < tier[0]) throw new RuleError(`You need $${tier[0]}.`);
+      const prestige = tier ? tier[1] : 0;
+      if (tier) {
+        me.dollars -= tier[0];
+        me.prestige += prestige;
+        me.stats.gala += 1;
+      }
+      me.followers += RULES.galaFollowers;
+      s.pending = { ...pend, gift: amount || null, prestige };
+      s.resolved = true;
+      log(s, tier ? `${me.name} gives $${tier[0]} at the gala (+${prestige} prestige).` : `${me.name} dances all night at the gala.`, me.id);
+      checkGoal(s);
+      return s;
+    }
+    case "collab": {
+      if (action.type === "pass" || action.type === "collab" && !action.partner) {
+        s.pending = { ...pend, partner: null };
+      } else if (action.type === "collab" && action.partner) {
+        const partner = s.players.find((x) => x.id === action.partner && x.id !== me.id);
+        if (!partner) throw new RuleError("Choose another house.");
+        me.prestige += RULES.collabPrestige;
+        me.followers += RULES.collabFollowers;
+        partner.followers += RULES.collabFollowers;
+        me.stats.collab += 1;
+        s.pending = { ...pend, partner: partner.id };
+        log(s, `${me.name} and ${partner.name} launch a capsule together.`, me.id);
+      } else throw new RuleError("Choose a house to work with, or pass.");
+      s.resolved = true;
+      checkGoal(s);
+      return s;
+    }
+    case "school": {
+      if (action.type === "pass") {
+        s.pending = { ...pend, learned: null };
+      } else if (action.type === "learn") {
+        if (me.skill >= RULES.maxSkill) throw new RuleError("You have learned every technique.");
+        if (me.dollars < pend.cost) throw new RuleError(`The class costs $${pend.cost}.`);
+        me.dollars -= pend.cost;
+        me.skill += 1;
+        me.prestige += 1;
+        s.pending = { ...pend, learned: true };
+        log(s, `${me.name} masters a new couture technique.`, me.id);
+      } else throw new RuleError("Take the class, or pass.");
+      s.resolved = true;
       return s;
     }
     default:
@@ -646,6 +852,28 @@ function land(s, me, index) {
       p = { kind: "awards", winners: runAwards(s, me) };
       s.resolved = true;
       break;
+    case "vintage": {
+      const a = draw(s, "accessory", me.accessories);
+      const b = draw(s, "accessory", [...me.accessories, a]);
+      p = { kind: "vintage", options: [a, b] };
+      break;
+    }
+    case "commission": {
+      const held = [...me.commissions, ...me.completed];
+      const a = draw(s, "commission", held);
+      const b = draw(s, "commission", [...held, a]);
+      p = { kind: "commission", options: [a, b] };
+      break;
+    }
+    case "gala":
+      p = { kind: "gala" };
+      break;
+    case "collab":
+      p = { kind: "collab" };
+      break;
+    case "school":
+      p = { kind: "school", cost: schoolCost(me) };
+      break;
   }
   s.pending = p;
   checkGoal(s);
@@ -707,7 +935,63 @@ function runAwards(s, host) {
   log(s, `Les Lucioles: ${winners.map((w) => w.award).join(", ")} awarded.`, host.id);
   return winners;
 }
+function present(s, me, c, walkIn, acc) {
+  const walk = Math.max(0, Math.min(3, Math.round(Number(walkIn) || 0)));
+  const result = showScore(s, me, c, walk, acc);
+  if (acc) me.accessories.splice(me.accessories.indexOf(acc), 1);
+  c.shown = true;
+  c.show = { total: result.total, onTrend: trendMatches(s.trend, c), walk, accessory: acc, matched: !!acc && byId(ACCESSORIES, acc).style === c.style };
+  me.prestige += result.total;
+  me.dollars += RULES.showPay;
+  if (!s.seasonBest || result.total > s.seasonBest.total) s.seasonBest = { playerId: me.id, total: result.total, collection: c.name };
+  return result;
+}
+function schoolCost(p) {
+  return RULES.schoolCost + p.skill * RULES.schoolStep;
+}
+var shownLooks = (p) => p.collections.filter((c) => c.shown && c.show);
+var COMMISSION_DONE = {
+  "q-velvet": (p) => shownLooks(p).some((c) => c.fabric === "velvet"),
+  "q-silk": (p) => shownLooks(p).some((c) => c.silhouette === "gown" && c.fabric === "silk"),
+  "q-trend": (p) => shownLooks(p).some((c) => c.show.onTrend),
+  "q-perfect": (p) => shownLooks(p).some((c) => c.show.walk >= 3),
+  "q-empire": (p) => p.boutiques >= 3,
+  "q-famous": (p) => p.followers >= 12e3,
+  "q-carpet": (p) => p.stats.celebs >= 3,
+  "q-match": (p) => p.stats.matched >= 1,
+  "q-deals": (p) => p.stats.deals >= 3,
+  "q-salon": (p) => new Set(p.muses.map((m) => byId(MUSES, m).style)).size >= 3,
+  "q-night": (p) => shownLooks(p).some((c) => c.style === "nocturne"),
+  "q-riviera": (p) => shownLooks(p).some((c) => c.silhouette === "resort" || c.style === "coastal"),
+  "q-big": (p) => shownLooks(p).some((c) => c.show.total >= 26),
+  "q-finish": (p) => shownLooks(p).some((c) => c.show.matched),
+  "q-patron": (p) => p.stats.gala >= 1,
+  "q-master": (p) => p.skill >= 2,
+  "q-black": (p) => p.dollars >= 60,
+  "q-heritage": (p) => shownLooks(p).some((c) => c.style === "heritage" && (c.fabric === "tweed" || c.fabric === "cashmere")),
+  "q-avant": (p) => shownLooks(p).some((c) => c.style === "avant"),
+  "q-collab": (p) => p.stats.collab >= 2
+};
+function checkCommissions(s) {
+  for (const p of s.players) {
+    for (const id of [...p.commissions]) {
+      if (!COMMISSION_DONE[id]?.(p)) continue;
+      const q = byId(COMMISSIONS, id);
+      p.commissions.splice(p.commissions.indexOf(id), 1);
+      p.completed.push(id);
+      p.prestige += q.prestige;
+      p.dollars += RULES.commissionPay;
+      notify(s, p.id, `Commission complete: ${q.name}`, `${p.name} earns +${q.prestige} prestige and $${RULES.commissionPay}.`);
+      log(s, `${p.name} completes ${q.name} (+${q.prestige}).`, p.id);
+    }
+  }
+  checkGoal(s);
+}
+function notify(s, playerId, title, text) {
+  s.notice = { n: (s.notice?.n ?? 0) + 1, playerId, title, text };
+}
 function checkGoal(s) {
+  if (!RULES.goalPrestige) return;
   if (!s.finalRound && s.players.some((p) => p.prestige >= RULES.goalPrestige)) {
     s.finalRound = true;
     const leader = [...s.players].sort((a, b) => b.prestige - a.prestige)[0];
@@ -720,10 +1004,40 @@ function endTurn(s, now) {
   s.space = null;
   s.current = (s.current + 1) % s.players.length;
   if (s.current === 0) {
-    if (s.finalRound || s.round >= RULES.maxRounds) return finish(s);
+    if (s.round % s.seasonRounds === 0) endSeason(s);
+    if (s.finalRound || s.round >= maxRounds(s)) return finish(s);
     s.round += 1;
   }
   s.turnStartedAt = now;
+}
+function endSeason(s) {
+  const done = season(s);
+  const looks = [];
+  for (const p of s.players) {
+    const unshown = p.collections.filter((c) => !c.shown);
+    if (!unshown.length) continue;
+    const pick = unshown.map((c) => ({ c, acc: bestAccessory(p, c) })).sort((a, b) => showScore(s, p, b.c, RULES.finaleWalk, b.acc).total - showScore(s, p, a.c, RULES.finaleWalk, a.acc).total)[0];
+    const r = present(s, p, pick.c, RULES.finaleWalk, pick.acc);
+    looks.push({ playerId: p.id, name: pick.c.name, silhouette: pick.c.silhouette, fabric: pick.c.fabric, style: pick.c.style, accessory: pick.acc, total: r.total, parts: r.parts });
+  }
+  const best = s.seasonBest;
+  s.finale = { n: (s.finale?.n ?? 0) + 1, season: done, looks, winner: best?.playerId ?? null };
+  if (best) {
+    const p = s.players.find((x) => x.id === best.playerId);
+    p.prestige += RULES.seasonPrize[done];
+    p.awards.push(`Collection of the Season: ${SEASONS[done]}`);
+    notify(s, p.id, `${SEASONS[done]}: Collection of the Season`, `"${best.collection}" by ${p.name} (${best.total}) wins +${RULES.seasonPrize[done]} prestige.`);
+    log(s, `${SEASONS[done]} closes. Collection of the Season: ${p.name}.`, p.id);
+  }
+  s.seasonBest = null;
+  if (done + 1 < SEASONS.length && s.round < maxRounds(s)) {
+    s.trend = draw(s, "trend", [s.trend]);
+    for (const p of s.players) {
+      if (p.commissions.length < RULES.maxCommissions) p.commissions.push(draw(s, "commission", [...p.commissions, ...p.completed]));
+    }
+    log(s, `${SEASONS[done + 1]} opens. Trend: ${byId(TRENDS, s.trend).name}. New commissions are in.`);
+  }
+  checkGoal(s);
 }
 function ranking(s) {
   return [...s.players].sort((a, b) => b.prestige - a.prestige || b.followers - a.followers || b.dollars - a.dollars);
@@ -787,6 +1101,7 @@ function roomCode(r) {
 }
 async function load(room) {
   const { data, error } = await db.from("fh_rooms").select("state, version").eq("code", room).maybeSingle();
+  if (data && data.state.v !== 3) throw new HttpError(410, "This room was opened before the three-season update. Start a new room.");
   if (error) throw error;
   if (!data) throw new HttpError(404, "No room with that code.");
   return data;
@@ -798,7 +1113,7 @@ async function seatFor(room, t) {
   if (!data) throw new HttpError(403, "That seat token is not valid for this room.");
   return data.seat;
 }
-async function notify(room, version) {
+async function notify2(room, version) {
   try {
     await fetch(`${URL_}/realtime/v1/api/broadcast`, {
       method: "POST",
@@ -815,7 +1130,7 @@ async function mutate(room, fn) {
     const { data, error } = await db.from("fh_rooms").update({ state: next, version: cur.version + 1, updated_at: (/* @__PURE__ */ new Date()).toISOString() }).eq("code", room).eq("version", cur.version).select("version");
     if (error) throw error;
     if (data && data.length) {
-      await notify(room, cur.version + 1);
+      await notify2(room, cur.version + 1);
       return { state: next, version: cur.version + 1 };
     }
   }

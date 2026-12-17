@@ -1,6 +1,6 @@
 import type { SpaceKind } from '../engine/data';
 
-// Line icons for the twenty spaces, drawn in a 20×20 box.
+// Line icons for the board spaces, drawn in a 20×20 box.
 export function SpaceIcon({ kind, color }: { kind: SpaceKind; color: string }) {
   const p = { fill: 'none', stroke: color, strokeWidth: 1.4, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const };
   switch (kind) {
@@ -15,6 +15,11 @@ export function SpaceIcon({ kind, color }: { kind: SpaceKind; color: string }) {
     case 'event': return <g {...p}><path d="M11 2 L5 11 H10 L9 18 L15 9 H10 Z" /></g>;
     case 'shoot': return <g {...p}><rect x="3" y="6" width="14" height="10" rx="1" /><circle cx="10" cy="11" r="3" /><path d="M7 6 L8 4 H12 L13 6" /></g>;
     case 'fashionWeek': return <g {...p}><path d="M8 3 H12 L16 17 H4 Z" /><path d="M10 6 V15" strokeDasharray="1.4 1.6" /></g>;
+    case 'vintage': return <g {...p}><circle cx="10" cy="9" r="5" /><circle cx="10" cy="9" r="2" /><path d="M10 14 V18 M7 18 H13" /></g>;
+    case 'commission': return <g {...p}><rect x="3" y="5" width="14" height="10" /><path d="M3 5 L10 11 L17 5" /><circle cx="10" cy="12.5" r="1.6" fill={color} /></g>;
+    case 'gala': return <g {...p}><path d="M6 3 H10 L9.5 8 Q8 10 6.5 8 Z" /><path d="M8 9.5 V16 M6 16 H10" /><path d="M12 3 H16 L15.5 8 Q14 10 12.5 8 Z" /><path d="M14 9.5 V16 M12 16 H16" /></g>;
+    case 'collab': return <g {...p}><circle cx="7.5" cy="10" r="4.5" /><circle cx="12.5" cy="10" r="4.5" /></g>;
+    case 'school': return <g {...p}><path d="M2 8 L10 4 L18 8 L10 12 Z" /><path d="M5 9.5 V14 Q10 17 15 14 V9.5" /><path d="M18 8 V13" /></g>;
     case 'awards': return <g {...p}><circle cx="10" cy="11" r="3" fill={color} /><circle cx="10" cy="11" r="6.5" strokeOpacity=".45" /><path d="M10 2 V3.5 M3 4 L4 5 M17 4 L16 5" /></g>;
   }
 }

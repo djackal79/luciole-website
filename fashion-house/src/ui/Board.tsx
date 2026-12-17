@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
-import { SPACES, TRENDS, byId, type World } from '../engine/data';
+import { SPACES, TRENDS, SEASONS, byId, type World } from '../engine/data';
+import { season } from '../engine/engine';
 import type { GameState } from '../engine/types';
 import { SpaceIcon } from './icons';
 import { art } from './art';
@@ -88,7 +89,7 @@ export default function Board({
         const { x, y } = spacePoint(i);
         const t = TILE[sp.world];
         const big = sp.kind === 'fashionWeek' || sp.kind === 'maison';
-        const r = big ? 21 : 18;
+        const r = big ? 17 : 14.5;
         const isTarget = targets.includes(i);
         const isHere = game.space === i;
         return (
@@ -100,7 +101,7 @@ export default function Board({
             )}
             {isHere && <circle r={r + 5} fill="#C8973F" opacity=".35" />}
             <circle r={r} fill={t.fill} stroke={big ? '#C8973F' : t.ring} strokeOpacity={big ? 1 : 0.5} strokeWidth={big ? 1.6 : 1} />
-            <g transform="translate(-10 -10)"><SpaceIcon kind={sp.kind} color={t.icon} /></g>
+            <g transform="translate(-8 -8) scale(.8)"><SpaceIcon kind={sp.kind} color={t.icon} /></g>
             <title>{sp.name}</title>
           </g>
         );
@@ -109,13 +110,13 @@ export default function Board({
       {game.players.map((p, k) => {
         const pos = positions[p.id] ?? p.position;
         const { x, y } = spacePoint(pos);
-        const off = [[-9, -9], [9, -9], [-9, 9], [9, 9]][k];
+        const off = [[-7, -7], [7, -7], [-7, 7], [7, 7]][k];
         const active = p.id === cur.id && game.status === 'playing';
         return (
           <motion.g key={p.id} initial={false} animate={{ x: x + off[0], y: y + off[1] }} transition={{ type: 'spring', stiffness: 320, damping: 26 }}>
             {active && <motion.circle r={11} fill={p.color} opacity={0.3} animate={{ scale: [0.8, 1.2, 0.8] }} transition={{ duration: 1.6, repeat: Infinity }} />}
-            <circle r={7} fill={p.color} stroke="#14161A" strokeWidth={2} />
-            <text y={3} textAnchor="middle" fontSize="8" fontFamily="Playfair Display" fill="#14161A">{initial(p.name)}</text>
+            <circle r={6.5} fill={p.color} stroke="#14161A" strokeWidth={2} />
+            <text y={3} textAnchor="middle" fontSize="7.5" fontFamily="Playfair Display" fill="#14161A">{initial(p.name)}</text>
           </motion.g>
         );
       })}
@@ -131,7 +132,7 @@ export default function Board({
             <>
               <p className="text-[9px] uppercase tracking-[0.3em] text-ember-soft">The trend</p>
               <p className="mt-1 font-display text-xl leading-tight text-bone">{trend.name}</p>
-              <p className="mt-1 font-serif text-sm italic text-bone/85">Round {game.round}{game.finalRound ? ' · final round' : ''}</p>
+              <p className="mt-1 font-serif text-sm italic text-bone/85">{SEASONS[season(game)]} · round {game.round}</p>
             </>
           )}
         </div>
