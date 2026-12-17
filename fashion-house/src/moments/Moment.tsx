@@ -520,12 +520,15 @@ function Shoot(props: P) {
             const chosen = pend.trend === t;
             return (
               <button key={t} disabled={!mine || busy || pend.step === 'done'} onClick={() => { sfx.chime(); void act({ type: 'pick', index: i }); }}
-                className={`border p-4 text-left transition-colors ${chosen ? 'border-ember bg-ember/10' : 'border-bone/15'} enabled:hover:border-ember ${pend.step === 'done' && !chosen ? 'opacity-30' : ''}`}>
+                className={`flex items-center gap-4 border p-4 text-left transition-colors ${chosen ? 'border-ember bg-ember/10' : 'border-bone/15'} enabled:hover:border-ember ${pend.step === 'done' && !chosen ? 'opacity-30' : ''}`}>
+                {art(`trends/${t}`) && <img src={art(`trends/${t}`)} alt="" aria-hidden="true" className="aspect-[4/5] w-16 shrink-0 object-cover object-top" />}
+                <span>
                 <p className="font-display text-xl">{tr.name}</p>
                 <p className="text-xs opacity-70">
                   {tr.match.style ? byId(STYLES, tr.match.style).name : tr.match.fabric ? byId(FABRICS, tr.match.fabric).name : byId(SILHOUETTES, tr.match.silhouette!).name}
                   {mine && ` · fits ${fits} of your unshown looks`}
                 </p>
+                </span>
               </button>
             );
           })}
