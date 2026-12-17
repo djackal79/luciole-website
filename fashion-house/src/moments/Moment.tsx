@@ -309,8 +309,9 @@ function Buyer(props: P) {
     b.needsPrestige ? `Halved below ${b.needsPrestige} prestige` : null,
     p.role === 'Buyer' ? 'Buyer role: +$6' : null,
   ].filter(Boolean);
+  const venue = art(`buyers/${b.id}`);
   return (
-    <Shell art={spaceArt(game)} world="atelier" eyebrow={`${who(game, p, mine)} · Buyer Meeting`} title={b.name} line="A contract slides across the table."
+    <Shell art={venue ?? spaceArt(game)} wide={!!venue} world="atelier" eyebrow={`${who(game, p, mine)} · Buyer Meeting`} title={b.name} line="A contract slides across the table."
       footer={
         <Foot {...props}>
           <div className="flex w-full max-w-md gap-2">
