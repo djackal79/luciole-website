@@ -1,9 +1,10 @@
 import { ROLES, type RoleId } from '../engine/data';
 import { art } from './art';
+import { t } from '../i18n';
 
 export default function RolePicker({ value, onChange, taken = [] }: { value: RoleId; onChange: (r: RoleId) => void; taken?: RoleId[] }) {
   return (
-    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2" role="radiogroup" aria-label="Your role">
+    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2" role="radiogroup" aria-label={t('Your role')}>
       {ROLES.map((r) => {
         const on = r.id === value;
         return (
@@ -24,12 +25,12 @@ export default function RolePicker({ value, onChange, taken = [] }: { value: Rol
             )}
             <span className="min-w-0">
               <span className="flex items-baseline gap-2">
-                <span className="font-display text-lg">{r.title}</span>
-                {taken.includes(r.id) && <span className="text-[10px] uppercase tracking-widest text-moth">also taken</span>}
+                <span className="font-display text-lg">{t(r.title)}</span>
+                {taken.includes(r.id) && <span className="text-[10px] uppercase tracking-widest text-moth">{t('also taken')}</span>}
               </span>
-              <span className="block font-serif italic text-bone/70">{r.pitch}</span>
+              <span className="block font-serif italic text-bone/70">{t(r.pitch)}</span>
               <span className="mt-2 block text-xs leading-relaxed text-bone/60">
-                ${r.startDollars} to start · {r.perks.join(' · ')}
+                {t('${n} to start', { n: r.startDollars })} · {r.perks.map((x) => t(x)).join(' · ')}
               </span>
             </span>
           </button>
@@ -39,6 +40,6 @@ export default function RolePicker({ value, onChange, taken = [] }: { value: Rol
   );
 }
 
-export function Back({ onClick, label = 'Back' }: { onClick: () => void; label?: string }) {
+export function Back({ onClick, label = t('Back') }: { onClick: () => void; label?: string }) {
   return <button className="btn-quiet -ml-3" onClick={onClick}>← {label}</button>;
 }

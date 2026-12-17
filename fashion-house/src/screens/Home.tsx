@@ -3,6 +3,7 @@ import { useGame, hasSoloSave } from '../store/game';
 import Fireflies from '../ui/Fireflies';
 import Look from '../ui/Look';
 import { art } from '../ui/art';
+import { t, fr, setLang } from '../i18n';
 
 const EMBLEM = art('key/fh-monogram');
 const NIGHT = art('key/home-hero') ?? art('key/world-nocturne');
@@ -31,7 +32,10 @@ export default function Home() {
 
       <header className="flex items-center justify-between px-5 pt-5 sm:px-10">
         <span className="font-serif text-lg italic text-bone/70">Luciole</span>
-        <button className="btn-quiet" onClick={() => go('lookbook')}>Lookbook</button>
+        <div className="flex items-center gap-1">
+          <button className="btn-quiet" aria-label={fr ? 'Switch to English' : 'Passer en français'} onClick={() => setLang(fr ? 'en' : 'fr')}>{fr ? 'EN' : 'FR'}</button>
+          <button className="btn-quiet" onClick={() => go('lookbook')}>{t('Lookbook')}</button>
+        </div>
       </header>
 
       <section className="mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center px-5 py-10 text-center">
@@ -42,7 +46,7 @@ export default function Home() {
             initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.9 }} />
         )}
         <motion.p className="eyebrow" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }}>
-          A season from morning to midnight
+          {t('A season from morning to midnight')}
         </motion.p>
         <motion.h1
           className="mt-5 text-5xl leading-[0.95] sm:text-7xl"
@@ -54,7 +58,7 @@ export default function Home() {
           className="mt-5 max-w-md font-serif text-xl text-bone/75"
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }}
         >
-          Find a muse, buy the silk, cut the look, and walk it at Fashion Week before the lights go out.
+          {t('Find a muse, buy the silk, cut the look, and walk it at Fashion Week before the lights go out.')}
         </motion.p>
 
         {/* the runway parade */}
@@ -77,15 +81,15 @@ export default function Home() {
           className="mt-10 flex w-full max-w-sm flex-col gap-3"
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.4 }}
         >
-          {canResume && <button className="btn-ember" onClick={() => resumeSolo()}>Resume your season</button>}
-          <button className={canResume ? 'btn-line' : 'btn-ember'} onClick={() => go('solo')}>Play against rival houses</button>
-          <button className="btn-line" onClick={() => go('online')}>Play online with friends</button>
-          <button className="btn-quiet" onClick={() => go('howto')}>How to play</button>
+          {canResume && <button className="btn-ember" onClick={() => resumeSolo()}>{t('Resume your season')}</button>}
+          <button className={canResume ? 'btn-line' : 'btn-ember'} onClick={() => go('solo')}>{t('Play against rival houses')}</button>
+          <button className="btn-line" onClick={() => go('online')}>{t('Play online with friends')}</button>
+          <button className="btn-quiet" onClick={() => go('howto')}>{t('How to play')}</button>
         </motion.div>
       </section>
 
       <footer className="px-5 pb-6 text-center text-[11px] tracking-widest text-moth">
-        FREE TO PLAY · 1–4 HOUSES · ABOUT 25 MINUTES
+        {t('FREE TO PLAY · 1–4 HOUSES · ABOUT 90 MINUTES')}
       </footer>
     </div>
   );

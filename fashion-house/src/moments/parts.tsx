@@ -4,6 +4,7 @@ import { art as artOf } from '../ui/art';
 import { motion } from 'framer-motion';
 import type { World } from '../engine/data';
 import { sfx } from '../ui/sfx';
+import { t } from '../i18n';
 
 const PIPS: Record<number, [number, number][]> = {
   1: [[50, 50]], 2: [[28, 28], [72, 72]], 3: [[28, 28], [50, 50], [72, 72]],
@@ -153,8 +154,8 @@ export function WalkGame({ onDone }: { onDone: (hits: number) => void }) {
   };
   return (
     <div className="flex flex-col items-center gap-5">
-      <p className="font-serif text-lg italic opacity-80">Tap as the light crosses the gold. Three steps.</p>
-      <button onClick={tap} className="relative h-20 w-full max-w-md overflow-hidden border border-ember/40" aria-label="Step">
+      <p className="font-serif text-lg italic opacity-80">{t('Tap as the light crosses the gold. Three steps.')}</p>
+      <button onClick={tap} className="relative h-20 w-full max-w-md overflow-hidden border border-ember/40" aria-label={t('Step')}>
         <span className="absolute inset-y-0 left-[39%] w-[22%] bg-ember/25" />
         <span className="absolute inset-y-0 left-1/2 w-px bg-ember" />
         <span className="absolute top-1/2 h-10 w-10 -translate-x-1/2 -translate-y-1/2 rounded-full"

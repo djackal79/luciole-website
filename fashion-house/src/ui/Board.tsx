@@ -4,6 +4,7 @@ import { season } from '../engine/engine';
 import type { GameState } from '../engine/types';
 import { SpaceIcon } from './icons';
 import { art } from './art';
+import { t as tr } from '../i18n';
 
 const SKY = art('key/board-sky');
 
@@ -39,7 +40,7 @@ export default function Board({
 
   return (
     <div className="relative h-full w-full">
-    <svg viewBox={`0 0 ${W} ${H}`} className="h-full w-full select-none" role="group" aria-label="The board">
+    <svg viewBox={`0 0 ${W} ${H}`} className="h-full w-full select-none" role="group" aria-label={tr('The board')}>
       <defs>
         <linearGradient id="sky" x1="0" y1="1" x2="1" y2="0">
           <stop offset="0" stopColor="#F5F0E8" />
@@ -102,7 +103,7 @@ export default function Board({
             {isHere && <circle r={r + 5} fill="#C8973F" opacity=".35" />}
             <circle r={r} fill={t.fill} stroke={big ? '#C8973F' : t.ring} strokeOpacity={big ? 1 : 0.5} strokeWidth={big ? 1.6 : 1} />
             <g transform="translate(-8 -8) scale(.8)"><SpaceIcon kind={sp.kind} color={t.icon} /></g>
-            <title>{sp.name}</title>
+            <title>{tr(sp.name)}</title>
           </g>
         );
       })}
@@ -124,15 +125,15 @@ export default function Board({
 <div className="pointer-events-none absolute left-1/2 top-1/2 flex w-[52%] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center text-center" style={{ textShadow: '0 1px 8px rgba(20,22,26,.6)' }}>
           {shown != null ? (
             <>
-              <p className="text-[9px] uppercase tracking-[0.3em] text-ember-soft">{SPACES[shown].world}</p>
-              <p className="mt-1 font-display text-xl leading-tight text-bone">{SPACES[shown].name}</p>
-              <p className="mt-1 font-serif text-sm italic text-bone/85">{SPACES[shown].line}</p>
+              <p className="text-[9px] uppercase tracking-[0.3em] text-ember-soft">{tr(SPACES[shown].world)}</p>
+              <p className="mt-1 font-display text-xl leading-tight text-bone">{tr(SPACES[shown].name)}</p>
+              <p className="mt-1 font-serif text-sm italic text-bone/85">{tr(SPACES[shown].line)}</p>
             </>
           ) : (
             <>
-              <p className="text-[9px] uppercase tracking-[0.3em] text-ember-soft">The trend</p>
-              <p className="mt-1 font-display text-xl leading-tight text-bone">{trend.name}</p>
-              <p className="mt-1 font-serif text-sm italic text-bone/85">{SEASONS[season(game)]} · round {game.round}</p>
+              <p className="text-[9px] uppercase tracking-[0.3em] text-ember-soft">{tr('The trend')}</p>
+              <p className="mt-1 font-display text-xl leading-tight text-bone">{tr(trend.name)}</p>
+              <p className="mt-1 font-serif text-sm italic text-bone/85">{tr(SEASONS[season(game)])} · {tr('round {n}', { n: game.round })}</p>
             </>
           )}
         </div>

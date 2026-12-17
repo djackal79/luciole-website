@@ -3,6 +3,7 @@
 import { createClient, type RealtimeChannel } from '@supabase/supabase-js';
 import type { Action, GameState } from '../engine/types';
 import type { RoleId } from '../engine/data';
+import { t } from '../i18n';
 
 const SUPABASE_URL = 'https://arlwezgblzgktpqrorpj.supabase.co';
 // Public "anon" key: safe in the browser. It grants nothing on the game tables.
@@ -23,7 +24,7 @@ async function call(body: Record<string, unknown>): Promise<RoomReply> {
       body: JSON.stringify(body),
     });
   } catch {
-    throw new ApiError('Cannot reach the house. Check your connection and try again.', 0);
+    throw new ApiError(t('Cannot reach the house. Check your connection and try again.'), 0);
   }
   const data = await res.json().catch(() => ({ error: 'Unexpected reply from the server.' }));
   if (!res.ok) throw new ApiError(data.error ?? 'Something went wrong.', res.status);

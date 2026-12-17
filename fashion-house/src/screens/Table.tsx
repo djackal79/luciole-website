@@ -11,6 +11,7 @@ import End from './End';
 import { sfx, isMuted, setMuted } from '../ui/sfx';
 import { Die } from '../moments/parts';
 import SeasonFinale from './Finale';
+import { t, tmsg, tcol } from '../i18n';
 
 export const k = (n: number) => (n >= 10000 ? `${Math.round(n / 1000)}k` : n >= 1000 ? `${(n / 1000).toFixed(1).replace(/\.0$/, '')}k` : `${n}`);
 
@@ -99,18 +100,18 @@ export default function Table() {
     <div className="relative flex min-h-[100dvh] flex-col">
       {/* top bar */}
       <header className="flex items-center gap-3 border-b border-bone/10 px-4 py-2.5">
-        <button className="btn-quiet -ml-3" onClick={() => { if (game.status === 'ended' || confirm('Leave the table? Your seat is kept on this device.')) leave(); }}>
-          ← Leave
+        <button className="btn-quiet -ml-3" onClick={() => { if (game.status === 'ended' || confirm(t('Leave the table? Your seat is kept on this device.'))) leave(); }}>
+          ← {t('Leave')}
         </button>
         <div className="min-w-0 flex-1 text-center">
           <p className="truncate text-[10px] uppercase tracking-[0.25em] text-moth">
-            {SEASONS[season(game)]} · round {game.round} of {maxRounds(game)}{game.finalRound && <span className="text-ember"> · final round</span>}
-            {room && <span> · room {room}</span>}
+            {t(SEASONS[season(game)])} · {t('round {n} of {m}', { n: game.round, m: maxRounds(game) })}{game.finalRound && <span className="text-ember"> · {t('final round')}</span>}
+            {room && <span> · {t('room')} {room}</span>}
           </p>
-          <p className="truncate font-serif italic text-bone/80">Trend: {byId(TRENDS, game.trend).name}</p>
+          <p className="truncate font-serif italic text-bone/80">{t('Trend')} : {t(byId(TRENDS, game.trend).name)}</p>
         </div>
         <button className="btn-quiet -mr-3" aria-pressed={!muted} onClick={() => { setMuted(!muted); setM(!muted); }}>
-          {muted ? 'Sound off' : 'Sound on'}
+          {muted ? t('Sound off') : t('Sound on')}
         </button>
       </header>
 
@@ -124,7 +125,7 @@ export default function Table() {
             onMove={(d) => { sfx.tap(); void act({ type: 'move', die: d }); }} />
           {idle && (
             <button className="btn-line mx-auto" onClick={() => void act({ type: 'skipIdle' })}>
-              {cur.name} has gone quiet. Skip their turn
+              {t('{name} has gone quiet. Skip their turn', { name: cur.name })}
             </button>
           )}
         </section>
@@ -146,8 +147,8 @@ export default function Table() {
         {notice && !finale && (
           <motion.div role="status" initial={{ y: -40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -40, opacity: 0 }}
             className="fixed inset-x-4 top-3 z-[70] mx-auto max-w-md border border-ember/60 bg-ink/95 px-4 py-3 text-center shadow-2xl">
-            <p className="eyebrow text-ember">{notice.title}</p>
-            <p className="mt-1 font-serif italic text-bone/90">{notice.text}</p>
+            <p className="eyebrow text-ember">{tmsg(notice.title)}</p>
+            <p className="mt-1 font-serif italic text-bone/90">{tmsg(notice.text)}</p>
           </motion.div>
         )}
       </AnimatePresence>
@@ -156,7 +157,7 @@ export default function Table() {
         {error && (
           <motion.p role="alert" initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 40, opacity: 0 }}
             className="fixed inset-x-4 bottom-4 z-[60] mx-auto max-w-md border border-clay bg-ink px-4 py-3 text-center text-sm text-bone">
-            {error}
+            {tmsg(error)}
           </motion.p>
         )}
       </AnimatePresence>
@@ -173,9 +174,9 @@ function Houses({ game, me }: { game: GameState; me: string }) {
           <div key={p.id} className={`flex min-w-[132px] flex-1 items-center gap-2 border px-3 py-2 ${on ? 'border-ember bg-ember/10' : 'border-bone/10'}`}>
             <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: p.color }} />
             <div className="min-w-0">
-              <p className="truncate text-sm">{p.name}{p.id === me && <span className="text-moth"> (you)</span>}</p>
+              <p className="truncate text-sm">{p.name}{p.id === me && <span className="text-moth"> ({t('you')})</span>}</p>
               <p className="num text-[11px] text-moth">
-                <span className="text-ember">{p.prestige}</span> prestige · ${p.dollars} · {k(p.followers)}
+                <span className="text-ember">{p.prestige}</span> {t('prestige')} · ${p.dollars} · {k(p.followers)}
               </p>
             </div>
           </div>
@@ -192,17 +193,17 @@ function Dock({ game, mine, busy, onRoll, onMove }: { game: GameState; mine: boo
   if (!pend) {
     return mine ? (
       <div className="flex flex-col items-center gap-2">
-        <button className="btn-ember w-full max-w-xs py-4 text-sm" disabled={busy} onClick={onRoll}>Roll the dice</button>
-        <p className="text-xs text-moth">You roll two dice and choose which one to move by.</p>
+        <button className="btn-ember w-full max-w-xs py-4 text-sm" disabled={busy} onClick={onRoll}>{t('Roll the dice')}</button>
+        <p className="text-xs text-moth">{t('You roll two dice and choose which one to move by.')}</p>
       </div>
     ) : (
-      <p className="text-center font-serif text-lg italic text-bone/70">{cur.name} is about to roll…</p>
+      <p className="text-center font-serif text-lg italic text-bone/70">{t('{name} is about to roll…', { name: cur.name })}</p>
     );
   }
   if (pend.kind !== 'move') return <div className="h-14" />;
   return (
     <div className="flex flex-col items-center gap-2">
-      <p className="eyebrow">{mine ? 'Choose your die' : `${cur.name} is choosing`}</p>
+      <p className="eyebrow">{mine ? t('Choose your die') : t('{name} is choosing', { name: cur.name })}</p>
       <div className="flex gap-4">
         {([0, 1] as const).map((d) => {
           const to = (cur.position + pend.dice[d]) % SPACES.length;
@@ -210,8 +211,8 @@ function Dock({ game, mine, busy, onRoll, onMove }: { game: GameState; mine: boo
             <button key={d} disabled={!mine || busy} onClick={() => onMove(d)}
               className="group flex w-36 flex-col items-center gap-2 border border-bone/15 p-3 transition-colors enabled:hover:border-ember disabled:cursor-default">
               <Die value={pend.dice[d]} tumble />
-              <span className="font-display text-sm leading-tight">{SPACES[to].name}</span>
-              <span className="text-[10px] uppercase tracking-widest text-moth">{SPACES[to].world}</span>
+              <span className="font-display text-sm leading-tight">{t(SPACES[to].name)}</span>
+              <span className="text-[10px] uppercase tracking-widest text-moth">{t(SPACES[to].world)}</span>
             </button>
           );
         })}
@@ -230,70 +231,70 @@ function MyHouse({ p, game }: { p: Player; game: GameState }) {
     <div className="panel p-4">
       <div className="flex items-baseline justify-between gap-2">
         <p className="font-display text-xl">{p.name}</p>
-        <p className="text-[10px] uppercase tracking-widest text-moth">{role.title}</p>
+        <p className="text-[10px] uppercase tracking-widest text-moth">{t(role.title)}</p>
       </div>
       <div className="mt-3">
-        <div className="flex items-baseline justify-between text-xs"><span className="text-moth">Prestige</span><span className="num font-display text-2xl text-ember">{p.prestige}</span></div>
+        <div className="flex items-baseline justify-between text-xs"><span className="text-moth">{t('Prestige')}</span><span className="num font-display text-2xl text-ember">{p.prestige}</span></div>
         <div className="mt-1 h-1 bg-bone/10"><motion.div className="h-full bg-ember" animate={{ width: `${pct}%` }} /></div>
-        <p className="mt-1 text-[11px] text-moth">{SEASONS[season(game)]} finale in {left} round{left > 1 ? 's' : ''}. Keep a look on the rail.</p>
+        <p className="mt-1 text-[11px] text-moth">{t(left > 1 ? '{season} finale in {n} rounds. Keep a look on the rail.' : '{season} finale in {n} round. Keep a look on the rail.', { season: t(SEASONS[season(game)]), n: left })}</p>
       </div>
       <dl className="mt-3 grid grid-cols-3 gap-2 text-center">
-        <Stat label="Dollars" value={`$${p.dollars}`} />
-        <Stat label="Followers" value={k(p.followers)} />
-        <Stat label="Boutiques" value={`${p.boutiques}`} />
+        <Stat label={t('Dollars')} value={`$${p.dollars}`} />
+        <Stat label={t('Followers')} value={k(p.followers)} />
+        <Stat label={t('Boutiques')} value={`${p.boutiques}`} />
       </dl>
 
-      <p className="eyebrow mt-4 text-moth">Collections</p>
+      <p className="eyebrow mt-4 text-moth">{t('Collections')}</p>
       {p.collections.length === 0 ? (
-        <p className="mt-1 font-serif italic text-bone/60">Nothing cut yet. Land on a Design Studio.</p>
+        <p className="mt-1 font-serif italic text-bone/60">{t('Nothing cut yet. Land on a Design Studio.')}</p>
       ) : (
         <div className="mt-2 flex gap-3 overflow-x-auto pb-1">
           {[...unshown, ...shown].map((c) => (
             <div key={c.id} className="flex w-20 shrink-0 flex-col items-center text-center">
-              <Look silhouette={c.silhouette} fabric={c.fabric} style={c.style} size={96} faded={c.shown} label={c.name} />
-              <p className="mt-1 line-clamp-2 text-[10px] leading-tight text-bone/70">{c.name}</p>
-              <p className="num text-[11px] text-ember">{c.shown ? 'shown' : `${c.score}${c.sampled ? ' · sampled' : ''}`}</p>
+              <Look silhouette={c.silhouette} fabric={c.fabric} style={c.style} size={96} faded={c.shown} label={tcol(c.name)} />
+              <p className="mt-1 line-clamp-2 text-[10px] leading-tight text-bone/70">{tcol(c.name)}</p>
+              <p className="num text-[11px] text-ember">{c.shown ? t('shown') : `${c.score}${c.sampled ? ` · ${t('sampled')}` : ''}`}</p>
             </div>
           ))}
         </div>
       )}
 
-      <p className="eyebrow mt-4 text-moth">Muses</p>
+      <p className="eyebrow mt-4 text-moth">{t('Muses')}</p>
       <div className="mt-2 flex flex-wrap gap-1.5">
         {p.muses.map((m) => {
           const mu = byId(MUSES, m);
-          return <span key={m} className="chip"><span className="h-2 w-2 rounded-full" style={{ background: byId(STYLES, mu.style).tone, outline: '1px solid #EFE9DD55' }} />{mu.name}</span>;
+          return <span key={m} className="chip"><span className="h-2 w-2 rounded-full" style={{ background: byId(STYLES, mu.style).tone, outline: '1px solid #EFE9DD55' }} />{t(mu.name)}</span>;
         })}
       </div>
       {p.fabrics.length > 0 && (
         <>
-          <p className="eyebrow mt-4 text-moth">Swatches in hand</p>
+          <p className="eyebrow mt-4 text-moth">{t('Swatches in hand')}</p>
           <div className="mt-2 flex gap-1.5">{p.fabrics.map((f, i) => <Swatch key={i} fabric={f} size={26} />)}</div>
         </>
       )}
       {p.commissions.length > 0 && (
         <>
-          <p className="eyebrow mt-4 text-moth">Commissions</p>
+          <p className="eyebrow mt-4 text-moth">{t('Commissions')}</p>
           <ul className="mt-2 space-y-1.5">
             {p.commissions.map((id) => {
               const q = byId(COMMISSIONS, id);
-              return <li key={id} className="border border-ember/25 px-2.5 py-1.5 text-sm"><span className="font-display">{q.name}</span> <span className="num text-ember">+{q.prestige}</span><span className="block text-xs text-bone/70">{q.task}</span></li>;
+              return <li key={id} className="border border-ember/25 px-2.5 py-1.5 text-sm"><span className="font-display">{t(q.name)}</span> <span className="num text-ember">+{q.prestige}</span><span className="block text-xs text-bone/70">{t(q.task)}</span></li>;
             })}
           </ul>
         </>
       )}
       {(p.accessories.length > 0 || p.skill > 0) && (
         <>
-          <p className="eyebrow mt-4 text-moth">Finishing touches</p>
+          <p className="eyebrow mt-4 text-moth">{t('Finishing touches')}</p>
           <div className="mt-2 flex flex-wrap gap-1.5">
-            {p.accessories.map((a, i) => <span key={a + i} className="chip">{byId(ACCESSORIES, a).name}</span>)}
-            {p.skill > 0 && <span className="chip text-ember">Technique ×{p.skill} · +{p.skill * 2} a show</span>}
+            {p.accessories.map((a, i) => <span key={a + i} className="chip">{t(byId(ACCESSORIES, a).name)}</span>)}
+            {p.skill > 0 && <span className="chip text-ember">{t('Technique ×{n} · +{m} a show', { n: p.skill, m: p.skill * 2 })}</span>}
           </div>
         </>
       )}
-      {p.completed.length > 0 && <p className="mt-3 text-xs text-bone/60">Commissions done: {p.completed.map((id) => byId(COMMISSIONS, id).name).join(', ')}</p>}
-      {p.awards.length > 0 && <p className="mt-4 font-serif text-sm italic text-ember-soft">{p.awards.join(' · ')}</p>}
-      {game.trend && <p className="mt-4 text-xs text-moth">Looks that match the trend score +4 at Fashion Week.</p>}
+      {p.completed.length > 0 && <p className="mt-3 text-xs text-bone/60">{t('Commissions done')}: {p.completed.map((id) => t(byId(COMMISSIONS, id).name)).join(', ')}</p>}
+      {p.awards.length > 0 && <p className="mt-4 font-serif text-sm italic text-ember-soft">{p.awards.map(tmsg).join(' · ')}</p>}
+      {game.trend && <p className="mt-4 text-xs text-moth">{t('Looks that match the trend score +4 at Fashion Week.')}</p>}
     </div>
   );
 }
@@ -311,14 +312,14 @@ function Log({ game }: { game: GameState }) {
   const items = game.log.slice(-6).reverse();
   return (
     <div className="panel p-4">
-      <p className="eyebrow text-moth">The press</p>
+      <p className="eyebrow text-moth">{t('The press')}</p>
       <ul className="mt-2 space-y-1.5">
         {items.map((l) => {
           const p = game.players.find((x) => x.id === l.playerId);
           return (
             <li key={l.n} className="flex gap-2 text-sm leading-snug text-bone/80">
               <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: p?.color ?? '#8B8B85' }} />
-              {l.text}
+              {tmsg(l.text)}
             </li>
           );
         })}

@@ -4,6 +4,7 @@ import { botAction, BOT_NAMES } from '../engine/bot';
 import { ROLES, type RoleId } from '../engine/data';
 import type { Action, GameState } from '../engine/types';
 import { api, ApiError, watchRoom, type RoomReply } from '../net/api';
+import { t } from '../i18n';
 
 export type Screen = 'home' | 'solo' | 'online' | 'table' | 'howto' | 'lookbook';
 
@@ -39,7 +40,7 @@ const load = <T,>(k: string): T | null => { try { const r = localStorage.getItem
 const drop = (k: string) => { try { localStorage.removeItem(k); } catch { /* ignore */ } };
 
 let unwatch: (() => void) | null = null;
-const msg = (e: unknown) => (e instanceof RuleError || e instanceof ApiError ? e.message : 'Something went wrong. Try again.');
+const msg = (e: unknown) => (e instanceof RuleError || e instanceof ApiError ? e.message : t('Something went wrong. Try again.'));
 
 export const useGame = create<Store>((set, get) => {
   const applyReply = (r: RoomReply) => {
