@@ -48,7 +48,9 @@
 
     /* hero */
     #hero { position: relative; min-height: 100svh; display: grid; place-items: center; text-align: center; overflow: hidden;
-      background: radial-gradient(ellipse at 50% 115%, var(--char) 0%, var(--ink) 62%); padding: 110px 0 60px; isolation: isolate; }
+      background: linear-gradient(180deg, rgba(20,22,26,.55) 0%, rgba(20,22,26,.35) 35%, rgba(20,22,26,.8) 75%, var(--ink) 100%), url(art/home-hero.webp) 62% 30%/cover no-repeat, var(--ink);
+      padding: 110px 0 60px; isolation: isolate; }
+    .emblem { width: 84px; height: 84px; margin: 0 auto 1.2rem; border-radius: 50%; object-fit: cover; box-shadow: 0 0 40px rgba(200,151,63,.35); }
     #flies { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
     #hero h1 { font-size: clamp(3.2rem, 11vw, 7.5rem); margin-top: 1.2rem; }
     #hero h1 em { font-family: var(--serif); font-style: italic; color: var(--ember); }
@@ -67,18 +69,24 @@
     .day-head { display: grid; gap: 1.2rem; max-width: 760px; }
     .day-head h2 { font-size: clamp(2.4rem, 6vw, 4.2rem); }
     .worlds { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 3.5rem; border: 1px solid rgba(239,233,221,.1); }
-    .world { padding: clamp(24px, 4vw, 44px); display: flex; flex-direction: column; gap: 1rem; min-height: 420px; }
+    .world { padding: clamp(24px, 4vw, 44px); padding-top: clamp(140px, 18vw, 200px); display: flex; flex-direction: column; gap: 1rem; min-height: 520px; }
     .world h3 { font-size: 2rem; }
     .world p { font: italic 1.2rem/1.45 var(--serif); }
     .world ul { list-style: none; display: grid; gap: .45rem; margin-top: auto; font-size: .92rem; }
     .world li { display: flex; gap: .6rem; align-items: baseline; }
     .world li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .5; flex: none; transform: translateY(-2px); }
     .world .hour { font: 700 11px var(--sans); letter-spacing: .26em; text-transform: uppercase; }
-    .w-maison { background: radial-gradient(ellipse at 20% 0%, #FFFDF8, #F5F0E8 50%, var(--sand)); color: var(--sable); }
+    .world { position: relative; isolation: isolate; }
+    .world::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--art) center/cover no-repeat; }
+    .world::after { content: ""; position: absolute; inset: 0; z-index: -1; }
+    .w-maison { --art: url(art/world-maison.webp); color: var(--sable); }
+    .w-maison::after { background: linear-gradient(180deg, rgba(245,240,232,.55), rgba(245,240,232,.88) 45%, #F5F0E8); }
     .w-maison .hour { color: var(--brass); } .w-maison p { color: var(--verdigris); }
-    .w-atelier { background: radial-gradient(ellipse at 50% 0%, #4a443d, #33302C 55%, #1f1c19); color: #F2EDE4; }
+    .w-atelier { --art: url(art/world-atelier.webp); color: #F2EDE4; }
+    .w-atelier::after { background: linear-gradient(180deg, rgba(31,28,25,.35), rgba(31,28,25,.82) 45%, #1f1c19); }
     .w-atelier .hour { color: var(--ember-soft); } .w-atelier p { color: var(--warmgrey); }
-    .w-nocturne { background: radial-gradient(ellipse at 50% 20%, rgba(200,151,63,.2), var(--dusk) 45%, var(--ink)); }
+    .w-nocturne { --art: url(art/world-nocturne.webp); }
+    .w-nocturne::after { background: linear-gradient(180deg, rgba(20,22,26,.3), rgba(20,22,26,.82) 45%, var(--ink)); }
     .w-nocturne .hour { color: var(--ember); } .w-nocturne p { color: rgba(239,233,221,.75); }
     @media (max-width: 860px) { .worlds { grid-template-columns: 1fr; } .world { min-height: 0; } }
 
@@ -86,12 +94,23 @@
     .moments-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1.5rem; }
     .moments-head h2 { font-size: clamp(2.4rem, 6vw, 4.2rem); max-width: 12ch; }
     .moments { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1px; margin-top: 3rem; background: rgba(239,233,221,.1); border: 1px solid rgba(239,233,221,.1); }
-    .moment { background: var(--ink); padding: 28px; display: grid; gap: .7rem; align-content: start; }
+    .moment { background: var(--ink); padding: 0 0 28px; display: grid; gap: .7rem; align-content: start; }
+    .moment > :not(img) { padding: 0 28px; }
+    .moment img { width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; display: block; margin-bottom: .6rem; }
+    .moment.plain { padding-top: 28px; }
     .moment .where { font: 700 10px var(--sans); letter-spacing: .26em; text-transform: uppercase; color: var(--moth); }
     .moment h3 { font-size: 1.6rem; }
     .moment p { color: rgba(239,233,221,.7); font-size: .95rem; }
     .moment.star { background: radial-gradient(ellipse at 50% 0%, rgba(200,151,63,.18), var(--ink) 70%); }
     .moment.star h3 { color: var(--ember-soft); }
+
+    /* muses */
+    #muses { padding-bottom: clamp(40px, 6vw, 80px); }
+    .muse-row { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); padding: 3rem var(--gutter) 1rem; scrollbar-width: thin; }
+    .muse-row figure { flex: 0 0 clamp(200px, 26vw, 280px); scroll-snap-align: start; border: 1px solid rgba(239,233,221,.12); background: var(--dusk); }
+    .muse-row img { width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; display: block; }
+    .muse-row figcaption { padding: 14px 16px; font: 1.3rem var(--display); display: grid; gap: .2rem; }
+    .muse-row figcaption span { font: 700 10px var(--sans); letter-spacing: .24em; text-transform: uppercase; color: var(--ember); }
 
     /* runway feature */
     #runway { position: relative; overflow: hidden; background: linear-gradient(var(--ink), var(--dusk) 50%, var(--ink)); }
@@ -103,15 +122,15 @@
     .score b { font: 400 1.2rem var(--display); color: var(--ember); font-variant-numeric: tabular-nums; }
     .score .total { font-style: normal; border-bottom: 0; padding-top: 1rem; }
     .score .total b { font-size: 2.6rem; }
-    .stage { position: relative; height: clamp(320px, 50vw, 520px); display: grid; place-items: end center; }
-    .stage::before { content: ""; position: absolute; inset: 0 25%; background: linear-gradient(to top, rgba(239,233,221,.12), transparent); clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%); }
-    .stage svg { position: relative; height: 92%; width: auto; }
+    .stage { position: relative; height: clamp(420px, 60vw, 640px); }
+    .stage img { width: 100%; height: 100%; object-fit: cover; display: block; -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 80%, transparent); mask-image: linear-gradient(transparent, #000 12%, #000 80%, transparent); }
     @media (max-width: 860px) { .runway-grid { grid-template-columns: 1fr; } .stage { order: -1; } }
 
     /* roles */
     .roles { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.2rem; margin-top: 3rem; }
     .role { border: 1px solid rgba(239,233,221,.12); padding: 26px; display: grid; gap: .6rem; align-content: start; }
-    .role .mono { width: 52px; height: 52px; display: grid; place-items: center; border: 1px solid var(--ember); color: var(--ember); font: 1.6rem var(--display); }
+    .role { padding: 0 0 26px; } .role > :not(img) { padding: 0 26px; }
+    .role img { width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; display: block; margin-bottom: .4rem; }
     .role h3 { font-size: 1.5rem; margin-top: .4rem; }
     .role i { font: italic 1.1rem var(--serif); color: rgba(239,233,221,.7); }
     .role ul { list-style: none; font-size: .9rem; color: rgba(239,233,221,.72); display: grid; gap: .3rem; margin-top: .4rem; }
@@ -165,6 +184,7 @@
 <header id="hero">
   <canvas id="flies" aria-hidden="true"></canvas>
   <div class="wrap">
+    <img class="emblem" src="art/fh-monogram.webp" alt="" width="84" height="84" />
     <p class="eyebrow">A Luciole game · free to play online</p>
     <h1>The Fashion <em>House</em></h1>
     <p class="lede">Find a muse, buy the silk, cut the look, and walk it at Fashion Week before the lights go out.</p>
@@ -173,7 +193,7 @@
       <a class="btn btn-ember" href="https://fashion-house-2ao.pages.dev/">Play in your browser</a>
       <a class="btn btn-line" href="#how">How it plays</a>
     </div>
-    <p class="meta">1–4 HOUSES · PHONE OR DESKTOP · ABOUT 25 MINUTES</p>
+    <p class="meta">1–4 HOUSES · THREE SEASONS · ABOUT AN HOUR AND A HALF</p>
   </div>
 </header>
 
@@ -181,7 +201,7 @@
 <section id="day">
   <div class="wrap">
     <div class="day-head reveal">
-      <p class="eyebrow">One lap is one season</p>
+      <p class="eyebrow">Twenty-eight spaces, one long day</p>
       <h2>Morning in the atelier. Midnight on the runway.</h2>
       <p class="lede">The board is a loop through a single day. The light changes as you go round, and so does what the house needs from you.</p>
     </div>
@@ -190,19 +210,19 @@
         <span class="hour">Morning · La Maison</span>
         <h3>Daylight craft</h3>
         <p>Linen on the cutting table, a muse at the window.</p>
-        <ul><li>Pay day at La Maison</li><li>Inspiration: choose a muse</li><li>Fabric Market: buy the bolt</li><li>Design Studio: cut a collection</li><li>Sampling Room: perfect the toile</li></ul>
+        <ul><li>Pay day at La Maison</li><li>Inspiration: choose a muse</li><li>Fabric Market: buy the bolt</li><li>Design Studio: cut a collection</li><li>Vintage Fair: find the finishing piece</li><li>Sampling Room: perfect the toile</li><li>École de Couture: learn a technique</li></ul>
       </article>
       <article class="world w-atelier">
         <span class="hour">Afternoon · L'Atelier</span>
         <h3>Quiet business</h3>
         <p>Contracts, fittings, a shopfront with your name over the door.</p>
-        <ul><li>Buyer Meeting: sign or negotiate</li><li>Celebrity Client: dress a star</li><li>Retail Launch: open a boutique</li><li>Front Row: the press is watching</li></ul>
+        <ul><li>Buyer Meeting: sign or negotiate</li><li>Celebrity Client: dress a star</li><li>Editor's Desk: take a commission</li><li>Retail Launch: open a boutique</li><li>Collaboration: a capsule with a rival</li><li>Front Row: the press is watching</li></ul>
       </article>
       <article class="world w-nocturne">
         <span class="hour">Night · Nocturne</span>
         <h3>After dark</h3>
         <p>One warm light, the cameras, and the walk.</p>
-        <ul><li>Fashion Shoot: the cover, then the trend</li><li>Fashion Week: show a collection</li><li>After Party: anything can happen</li><li>Les Lucioles: the firefly awards</li></ul>
+        <ul><li>Fashion Shoot: the cover, then the trend</li><li>Fashion Week: three chances to show</li><li>Charity Gala: raise a paddle</li><li>After Party: anything can happen</li><li>Les Lucioles: the firefly awards</li></ul>
       </article>
     </div>
   </div>
@@ -215,13 +235,35 @@
       <p class="lede">Landing somewhere is not a line of text. It opens a scene, and everyone at the table watches it play out.</p>
     </div>
     <div class="moments reveal">
-      <article class="moment"><span class="where">Inspiration</span><h3>A muse walks in</h3><p>Two muses, keep one. At Fashion Week every muse that shares your look's style adds to the score.</p></article>
-      <article class="moment"><span class="where">Design Studio</span><h3>Cut the look</h3><p>Choose silhouette, fabric and style and watch the piece appear, cut from the cloth itself, with the score building as you go.</p></article>
-      <article class="moment"><span class="where">Buyer Meeting</span><h3>Sign or push</h3><p>Take the offer, or roll for half as much again and risk the buyer walking.</p></article>
-      <article class="moment"><span class="where">Celebrity Client</span><h3>The red carpet</h3><p>Lend a look. Match the star's taste and the flashes go off for full prestige.</p></article>
-      <article class="moment"><span class="where">Fashion Shoot</span><h3>The cover</h3><p>Your look on the cover of Luciole, followers pouring in, then you set the next trend for everyone.</p></article>
-      <article class="moment star"><span class="where">Fashion Week</span><h3>The walk</h3><p>Choose the look that closes the show, time three steps down the runway, and watch the judges' scores land one by one.</p></article>
+      <article class="moment"><img src="art/inspiration.webp" alt="" loading="lazy" width="640" height="480" /><span class="where">Inspiration</span><h3>A muse walks in</h3><p>Two muses, keep one. At Fashion Week every muse that shares your look's style adds to the score.</p></article>
+      <article class="moment"><img src="art/studio.webp" alt="" loading="lazy" width="640" height="480" /><span class="where">Design Studio</span><h3>Cut the look</h3><p>Choose silhouette, fabric and style and watch the piece appear, cut from the cloth itself, with the score building as you go.</p></article>
+      <article class="moment"><img src="art/buyer.webp" alt="" loading="lazy" width="640" height="480" /><span class="where">Buyer Meeting</span><h3>Sign or push</h3><p>Take the offer, or roll for half as much again and risk the buyer walking.</p></article>
+      <article class="moment"><img src="art/celebrity.webp" alt="" loading="lazy" width="640" height="480" /><span class="where">Celebrity Client</span><h3>The red carpet</h3><p>Lend a look. Match the star's taste and the flashes go off for full prestige.</p></article>
+      <article class="moment"><img src="art/shoot.webp" alt="" loading="lazy" width="640" height="480" /><span class="where">Fashion Shoot</span><h3>The cover</h3><p>Your look on the cover of Luciole, followers pouring in, then you set the next trend for everyone.</p></article>
+      <article class="moment star"><img src="art/fashionWeek.webp" alt="" loading="lazy" width="640" height="480" /><span class="where">Fashion Week</span><h3>The walk</h3><p>Choose the look that closes the show, add an accessory, time three steps down the runway, and watch the judges' scores land one by one.</p></article>
+      <article class="moment plain"><span class="where">Editor's Desk</span><h3>A sealed commission</h3><p>Dress a royal, sell to three buyers, give at the gala. Side quests that pay in prestige when you pull them off.</p></article>
+      <article class="moment plain"><span class="where">Vintage Fair</span><h3>The finishing piece</h3><p>Pearls, opera gloves, a luna moth brooch. Match the accessory to the look's style and it scores again on the runway.</p></article>
+      <article class="moment plain"><span class="where">Charity Gala</span><h3>Raise a paddle</h3><p>Give generously in candlelight. The room remembers, and so do the judges.</p></article>
     </div>
+  </div>
+</section>
+
+<section id="muses">
+  <div class="wrap">
+    <div class="moments-head reveal">
+      <h2>Sixteen muses, and counting</h2>
+      <p class="lede">Every look starts with someone. Keep the muses whose style matches yours and they lift every show you walk.</p>
+    </div>
+  </div>
+  <div class="muse-row reveal" tabindex="0" aria-label="Muse cards, scroll sideways">
+    <figure><img src="art/m-moth.webp" alt="" loading="lazy" width="560" height="700" /><figcaption>Luna Moth<span>Nocturne</span></figcaption></figure>
+    <figure><img src="art/m-golden.webp" alt="" loading="lazy" width="560" height="700" /><figcaption>Golden Hour<span>Modern Romance</span></figcaption></figure>
+    <figure><img src="art/m-cafe.webp" alt="" loading="lazy" width="560" height="700" /><figcaption>Café Society<span>Parisian Chic</span></figcaption></figure>
+    <figure><img src="art/m-disco.webp" alt="" loading="lazy" width="560" height="700" /><figcaption>Disco Revival<span>Studio 54</span></figcaption></figure>
+    <figure><img src="art/m-sea.webp" alt="" loading="lazy" width="560" height="700" /><figcaption>Seaside Escape<span>Coastal Luxe</span></figcaption></figure>
+    <figure><img src="art/m-velvet.webp" alt="" loading="lazy" width="560" height="700" /><figcaption>Velvet Dreams<span>Studio 54</span></figcaption></figure>
+    <figure><img src="art/m-garden.webp" alt="" loading="lazy" width="560" height="700" /><figcaption>Garden Party<span>Modern Romance</span></figcaption></figure>
+    <figure><img src="art/m-firefly.webp" alt="" loading="lazy" width="560" height="700" /><figcaption>Firefly Hour<span>Nocturne</span></figcaption></figure>
   </div>
 </section>
 
@@ -230,17 +272,18 @@
     <div class="reveal">
       <p class="eyebrow">Fashion Week</p>
       <h2>Everything you built, in one walk</h2>
-      <p class="lede">A collection scores once. Muses, the trend, your role, your following and the walk itself all count.</p>
+      <p class="lede">A collection scores once. Muses, the trend, the accessory, your role, your following and the walk itself all count.</p>
       <div class="score" aria-label="An example Fashion Week score">
         <div><span>The collection · Luna Cape in velvet</span><b>+14</b></div>
         <div><span>Two muses who love Nocturne</span><b>+4</b></div>
         <div><span>On trend: Velvet Season</span><b>+4</b></div>
-        <div><span>Designer's eye</span><b>+2</b></div>
+        <div><span>Luna Moth Brooch, matched</span><b>+4</b></div>
+        <div><span>Designer's eye</span><b>+1</b></div>
         <div><span>The walk</span><b>+3</b></div>
-        <div class="total"><span>Prestige</span><b>27</b></div>
+        <div class="total"><span>Prestige</span><b>30</b></div>
       </div>
     </div>
-    <div class="stage reveal" id="stage" aria-hidden="true"></div>
+    <div class="stage reveal"><img src="art/fashion-week-runway.webp" alt="A model walks the Fashion Week runway between rows of photographers" loading="lazy" /></div>
   </div>
 </section>
 
@@ -249,10 +292,10 @@
     <p class="eyebrow reveal">Four ways to run a house</p>
     <h2 class="reveal" style="font-size:clamp(2.4rem,6vw,4.2rem);margin-top:1rem">Choose your role</h2>
     <div class="roles">
-      <article class="role reveal"><span class="mono">D</span><h3>The Designer</h3><i>Lives in the studio. Every show is personal.</i><ul><li>+2 to every Fashion Week score</li><li>Silk and velvet cost $3 less</li></ul></article>
-      <article class="role reveal"><span class="mono">S</span><h3>The Stylist</h3><i>Reads the room before the room knows.</i><ul><li>Trend bonus doubled</li><li>+1,000 followers at every shoot</li></ul></article>
-      <article class="role reveal"><span class="mono">B</span><h3>The Buyer</h3><i>Knows what sells, and to whom.</i><ul><li>+$6 on every buyer deal</li><li>Starts with a boutique; boutiques pay more</li></ul></article>
-      <article class="role reveal"><span class="mono">E</span><h3>The Entrepreneur</h3><i>Builds the empire around the dress.</i><ul><li>Boutiques cost $6 less</li><li>+2 prestige from every celebrity</li></ul></article>
+      <article class="role reveal"><img src="art/designer.webp" alt="" loading="lazy" width="560" height="700" /><h3>The Designer</h3><i>Lives in the studio. Every show is personal.</i><ul><li>+1 to every show you walk</li><li>Silk and velvet cost $3 less</li></ul></article>
+      <article class="role reveal"><img src="art/stylist.webp" alt="" loading="lazy" width="560" height="700" /><h3>The Stylist</h3><i>Reads the room before the room knows.</i><ul><li>Trend bonus doubled</li><li>+1,000 followers at every shoot</li></ul></article>
+      <article class="role reveal"><img src="art/buyer.webp" alt="" loading="lazy" width="560" height="700" /><h3>The Buyer</h3><i>Knows what sells, and to whom.</i><ul><li>+$6 on every buyer deal</li><li>Starts with a boutique; boutiques pay $4 more</li></ul></article>
+      <article class="role reveal"><img src="art/entrepreneur.webp" alt="" loading="lazy" width="560" height="700" /><h3>The Entrepreneur</h3><i>Builds the empire around the dress.</i><ul><li>Boutiques cost $6 less</li><li>+2 prestige from every celebrity</li></ul></article>
     </div>
   </div>
 </section>
@@ -260,12 +303,13 @@
 <section id="how">
   <div class="wrap">
     <p class="eyebrow reveal">How it plays</p>
-    <h2 class="reveal" style="font-size:clamp(2.4rem,6vw,4.2rem);margin-top:1rem">A turn, in four beats</h2>
+    <h2 class="reveal" style="font-size:clamp(2.4rem,6vw,4.2rem);margin-top:1rem">A turn in four beats, a game in three seasons</h2>
     <ol class="how">
       <li class="reveal"><h3>Roll two, move one</h3><p>Roll two dice and choose which to move by. Both destinations are shown before you decide.</p></li>
       <li class="reveal"><h3>Play the moment</h3><p>The space you land on opens its scene: a muse, a bolt of silk, a contract, a star, a cover.</p></li>
-      <li class="reveal"><h3>Build the line</h3><p>Cut collections in the studio and sample them to raise their score. Hold up to four at a time.</p></li>
-      <li class="reveal"><h3>Show it</h3><p>Walk a collection at Fashion Week for prestige. The first house to 45 starts the final round; after twelve rounds the season ends regardless.</p></li>
+      <li class="reveal"><h3>Build the line</h3><p>Cut up to two looks a visit to the studio, sample them, and chase your two sealed commissions on the side.</p></li>
+      <li class="reveal"><h3>Show it</h3><p>Walk a look at any of the three Fashion Week spaces. At the end of each season every house sends its best unshown look to the Season Finale.</p></li>
+      <li class="reveal"><h3>Three seasons</h3><p>Spring/Summer, Autumn/Winter, then Haute Couture. The Collection of the Season wins more each time, and the most prestige after Couture takes the house.</p></li>
     </ol>
     <div class="hero-cta reveal" style="justify-content:flex-start">
       <a class="btn btn-ember" href="https://fashion-house-2ao.pages.dev/">Play against rival houses</a>
@@ -320,16 +364,16 @@
     return `<svg class="${cls || ''}" viewBox="0 0 100 200" role="img" aria-label="${fab} ${sil}">
       <defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2=".6">
         <stop offset="0" stop-color="${c[0]}"/><stop offset=".4" stop-color="${c[1]}"/><stop offset=".55" stop-color="${c[2]}"/><stop offset="1" stop-color="${c[3]}"/></linearGradient>
+        <pattern id="${id}p" patternUnits="userSpaceOnUse" width="70" height="70"><image href="art/${fab}.webp" width="70" height="70" preserveAspectRatio="xMidYMid slice"/></pattern>
         <linearGradient id="${id}s" x1="0" x2="1"><stop offset="0" stop-opacity=".35"/><stop offset=".45" stop-opacity="0"/><stop offset="1" stop-opacity=".3"/></linearGradient></defs>
       <g fill="#EFE9DD" opacity=".85"><ellipse cx="50" cy="15" rx="7.5" ry="9"/><rect x="47.5" y="22" width="5" height="10"/>
         <path d="M33 34 L27 100 L30 101 L38 40 Z M67 34 L73 100 L70 101 L62 40 Z" opacity=".75"/></g>
-      ${legs}<path d="${G[sil]}" fill="url(#${id})"/><path d="${G[sil]}" fill="url(#${id}s)"/>
+      ${legs}<path d="${G[sil]}" fill="url(#${id})"/><path d="${G[sil]}" fill="url(#${id}p)"/><path d="${G[sil]}" fill="url(#${id}s)"/>
       <path d="${G[sil]}" fill="none" stroke="#EFE9DD" stroke-opacity=".28" stroke-width=".8"/></svg>`;
   }
   const parade = [['gown', 'silk'], ['cape', 'velvet'], ['suit', 'linen'], ['statement', 'organza'], ['tee', 'crepe']];
   document.getElementById('parade').innerHTML = parade.map(([s, f], i) => look(s, f, i === 2 ? 'lead' : '')).join('');
   document.querySelectorAll('.parade svg').forEach((el, i) => { el.style.animationDelay = (0.3 + i * 0.15) + 's'; });
-  document.getElementById('stage').innerHTML = look('cape', 'velvet');
 
   // Fireflies.
   (function () {
