@@ -356,8 +356,9 @@ function Celebrity(props: P) {
   const taste = byId(STYLES, c.taste);
   const o = pend.outcome;
   const worn = o?.collection ? p.collections.find((x) => x.id === o.collection) : null;
+  const face = art(`celebrities/${c.id}`);
   return (
-    <Shell art={spaceArt(game)} world="atelier" eyebrow={`${who(game, p, mine)} · Celebrity Client`} title={c.name}
+    <Shell art={o ? spaceArt(game) : (face ?? spaceArt(game))} portrait={!o && !!face} world="atelier" eyebrow={`${who(game, p, mine)} · Celebrity Client`} title={c.name}
       line={`Loves ${taste.name}. A perfect match earns ${c.prestige} prestige and ${k(c.followers)} followers; anything else, half.`}
       footer={<Foot {...props}><button className="btn-cur" disabled={busy} onClick={() => void act({ type: 'dress', collection: null })}>Send a sample (+500 followers)</button></Foot>}>
       {o && worn && <Flashes count={o.matched ? 7 : 3} />}
