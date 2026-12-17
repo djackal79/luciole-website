@@ -7,7 +7,7 @@ import { buildCost, collectionScore, fabricPrice, showScore, trendMatches } from
 import type { Action, Collection, GameState, Player } from '../engine/types';
 import Look, { Swatch, fabricFill } from '../ui/Look';
 import { sfx } from '../ui/sfx';
-import { art, spaceArt } from '../ui/art';
+import { art, spaceArt, spaceSeq } from '../ui/art';
 import { saveLook } from '../screens/Lookbook';
 import { CountUp, Die, FlipCard, Flashes, Points, Shell, WalkGame, WORLD_LOOK } from './parts';
 
@@ -54,7 +54,7 @@ function Maison(props: P) {
   const pend = game.pending as Extract<GameState['pending'], { kind: 'maison' }>;
   useEffect(() => { sfx.cash(); }, []);
   return (
-    <Shell art={spaceArt(game)} big world="maison" eyebrow={`${who(game, p, mine)} is home`} title="La Maison" line="The lights come on in the atelier. Pay day."
+    <Shell art={spaceArt(game)} seq={spaceSeq(game)} big world="maison" eyebrow={`${who(game, p, mine)} is home`} title="La Maison" line="The lights come on in the atelier. Pay day."
       footer={<Foot {...props} />}>
       <div className="flex flex-1 flex-col items-center justify-center gap-4">
         <p className="font-display text-7xl text-brass"><CountUp to={pend.pay} prefix="$" /></p>
@@ -70,7 +70,7 @@ function Inspiration(props: P) {
   const pend = game.pending as Extract<GameState['pending'], { kind: 'inspiration' }>;
   const full = p.muses.length >= RULES.maxMuses;
   return (
-    <Shell art={spaceArt(game)} world="maison" eyebrow={`${who(game, p, mine)} · ${space(game).name}`} title="A muse walks in"
+    <Shell art={spaceArt(game)} seq={spaceSeq(game)} world="maison" eyebrow={`${who(game, p, mine)} · ${space(game).name}`} title="A muse walks in"
       line="Keep one. At Fashion Week, every muse that shares your look's style adds +2." footer={<Foot {...props} />}>
       <div className="grid grid-cols-2 items-start gap-3 sm:gap-6">
         {pend.options.map((id, i) => {
@@ -113,7 +113,7 @@ function Fabric(props: P) {
   const { game, p, mine, act, busy } = props;
   const pend = game.pending as Extract<GameState['pending'], { kind: 'fabric' }>;
   return (
-    <Shell art={spaceArt(game)} world="maison" eyebrow={`${who(game, p, mine)} · ${space(game).name}`} title="The bolts are out"
+    <Shell art={spaceArt(game)} seq={spaceSeq(game)} world="maison" eyebrow={`${who(game, p, mine)} · ${space(game).name}`} title="The bolts are out"
       line="A swatch in hand means no rush fee when you cut it later." footer={
         <Foot {...props}><button className="btn-cur" disabled={busy} onClick={() => void act({ type: 'pass' })}>Walk on by</button></Foot>
       }>
@@ -166,7 +166,7 @@ function Studio(props: P) {
 
   if (game.resolved || !mine) {
     return (
-      <Shell art={spaceArt(game)} world={world} eyebrow={`${who(game, p, mine)} · Design Studio`} title={built ? built.name : game.resolved ? 'The studio stays quiet' : 'Sketching…'}
+      <Shell art={spaceArt(game)} seq={spaceSeq(game)} world={world} eyebrow={`${who(game, p, mine)} · Design Studio`} title={built ? built.name : game.resolved ? 'The studio stays quiet' : 'Sketching…'}
         footer={<Foot {...props} />}>
         <div className="flex flex-1 flex-col items-center justify-center gap-4">
           {built ? (
@@ -253,7 +253,9 @@ function Studio(props: P) {
               const hasMuse = p.muses.some((m) => byId(MUSES, m).style === s.id);
               return (
                 <button key={s.id} className={`${chip(sty === s.id)} flex items-center gap-2`} onClick={() => { sfx.tap(); setSty(s.id); }}>
-                  <span className="h-3 w-3 rounded-full ring-1 ring-black/20" style={{ background: s.tone }} />
+                  {art(`styles/${s.id}`)
+                    ? <img src={art(`styles/${s.id}`)} alt="" className="h-8 w-8 shrink-0 object-cover" />
+                    : <span className="h-3 w-3 rounded-full ring-1 ring-black/20" style={{ background: s.tone }} />}
                   {s.name}{hasMuse && <span className="text-ember">✦</span>}
                 </button>
               );
@@ -274,7 +276,7 @@ function Sampling(props: P) {
   const done = pend.sampled ? p.collections.find((c) => c.id === pend.sampled) : null;
   useEffect(() => { if (done) sfx.stitch(); }, [done]);
   return (
-    <Shell art={spaceArt(game)} world="maison" eyebrow={`${who(game, p, mine)} · Sampling Room`} title={done ? 'The toile is perfect' : 'Perfect a sample'}
+    <Shell art={spaceArt(game)} seq={spaceSeq(game)} world="maison" eyebrow={`${who(game, p, mine)} · Sampling Room`} title={done ? 'The toile is perfect' : 'Perfect a sample'}
       line={`$${RULES.sampleCost} to add +${RULES.sampleBonus} to one unshown collection.`}
       footer={<Foot {...props}><button className="btn-cur" disabled={busy} onClick={() => void act({ type: 'pass' })}>Leave it as is</button></Foot>}>
       <div className="flex flex-1 flex-wrap items-center justify-center gap-6">
@@ -415,7 +417,7 @@ function Retail(props: P) {
   const extra = RULES.payPerBoutique + (p.role === 'Buyer' ? RULES.buyerBoutiqueBonus : 0);
   useEffect(() => { if (pend.opened) sfx.fanfare(); }, [pend.opened]);
   return (
-    <Shell art={spaceArt(game)} world="atelier" eyebrow={`${who(game, p, mine)} · Retail Launch`} title={pend.opened ? `Boutique ${p.boutiques} is open` : 'An empty shopfront'}
+    <Shell art={spaceArt(game)} seq={spaceSeq(game)} world="atelier" eyebrow={`${who(game, p, mine)} · Retail Launch`} title={pend.opened ? `Boutique ${p.boutiques} is open` : 'An empty shopfront'}
       line={`Each boutique pays $${extra} more every pay day. Opening one is +1 prestige.`}
       footer={
         <Foot {...props}>
@@ -451,7 +453,7 @@ function Event(props: P) {
   const e = byId(EVENTS, pend.card);
   const world = space(game).world;
   return (
-    <Shell art={spaceArt(game)} world={world} eyebrow={`${who(game, p, mine)} · ${space(game).name}`} title="The press has a story" footer={<Foot {...props} />}>
+    <Shell art={spaceArt(game)} seq={spaceSeq(game)} world={world} eyebrow={`${who(game, p, mine)} · ${space(game).name}`} title="The press has a story" footer={<Foot {...props} />}>
       <div className="flex flex-1 flex-col items-center justify-center gap-6" style={{ perspective: 900 }}>
         <FlipCard className="w-full max-w-sm">
           <div className="border border-ember/50 text-center" style={{ background: WORLD_LOOK[world].bg }}>
@@ -488,7 +490,7 @@ function Shoot(props: P) {
   const featured = pend.featured ? p.collections.find((c) => c.id === pend.featured) : null;
   if (pend.step === 'feature') {
     return (
-      <Shell art={spaceArt(game)} world="nocturne" eyebrow={`${who(game, p, mine)} · Fashion Shoot`} title="Who's on the cover?"
+      <Shell art={spaceArt(game)} seq={spaceSeq(game)} world="nocturne" eyebrow={`${who(game, p, mine)} · Fashion Shoot`} title="Who's on the cover?"
         line={`Every shoot brings ${k(RULES.shootFollowers)} followers, plus more for a strong look${p.role === 'Stylist' ? ', plus 1,000 for a Stylist' : ''}. Then you choose the next trend.`}
         footer={<Foot {...props}><button className="btn-line" disabled={busy} onClick={() => void act({ type: 'feature', collection: null })}>Shoot the house, no look</button></Foot>}>
         <div className="flex flex-1 flex-wrap items-center justify-center gap-4">
@@ -506,7 +508,7 @@ function Shoot(props: P) {
     );
   }
   return (
-    <Shell art={spaceArt(game)} world="nocturne" eyebrow={`${who(game, p, mine)} · Fashion Shoot`} title={pend.step === 'done' ? 'The trend is set' : 'Set the next trend'}
+    <Shell art={spaceArt(game)} seq={spaceSeq(game)} world="nocturne" eyebrow={`${who(game, p, mine)} · Fashion Shoot`} title={pend.step === 'done' ? 'The trend is set' : 'Set the next trend'}
       footer={<Foot {...props} />}>
       {pend.step === 'trend' && <Flashes count={6} />}
       <div className="grid flex-1 items-center gap-8 sm:grid-cols-2">
@@ -567,7 +569,7 @@ function FashionWeek(props: P) {
 
   if (result && shown) {
     return (
-      <Shell art={spaceArt(game)} backdrop={art('key/fashion-week-runway')} world="nocturne" eyebrow={`${who(game, p, mine)} · Fashion Week`} title={shown.name} footer={<Foot {...props} />}>
+      <Shell art={spaceArt(game)} seq={spaceSeq(game)} backdrop={art('key/fashion-week-runway')} world="nocturne" eyebrow={`${who(game, p, mine)} · Fashion Week`} title={shown.name} footer={<Foot {...props} />}>
         <Flashes count={8} start={900} />
         <Judging parts={result.parts} total={result.total} look={shown} />
       </Shell>
@@ -575,14 +577,14 @@ function FashionWeek(props: P) {
   }
   if (game.resolved) {
     return (
-      <Shell art={spaceArt(game)} backdrop={art('key/fashion-week-runway')} world="nocturne" eyebrow={`${who(game, p, mine)} · Fashion Week`} title="Front row tonight" line="+500 followers for being seen." footer={<Foot {...props} />}>
+      <Shell art={spaceArt(game)} seq={spaceSeq(game)} backdrop={art('key/fashion-week-runway')} world="nocturne" eyebrow={`${who(game, p, mine)} · Fashion Week`} title="Front row tonight" line="+500 followers for being seen." footer={<Foot {...props} />}>
         <div className="flex-1" />
       </Shell>
     );
   }
   if (!mine) {
     return (
-      <Shell art={spaceArt(game)} backdrop={art('key/fashion-week-runway')} world="nocturne" eyebrow={`${p.name} · Fashion Week`} title="Backstage" footer={<Foot {...props} />}>
+      <Shell art={spaceArt(game)} seq={spaceSeq(game)} backdrop={art('key/fashion-week-runway')} world="nocturne" eyebrow={`${p.name} · Fashion Week`} title="Backstage" footer={<Foot {...props} />}>
         <div className="flex flex-1 items-center justify-center">
           <motion.p className="font-serif text-2xl italic" animate={{ opacity: [0.4, 1, 0.4] }} transition={{ repeat: Infinity, duration: 2 }}>
             Steaming, pinning, one last look in the mirror…

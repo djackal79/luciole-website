@@ -21,3 +21,13 @@ export const loop = (key: string): string | undefined => loops[key];
 
 export const spaceArt = (g: GameState): string | undefined =>
   g.space == null ? undefined : art(`spaces/${SPACES[g.space].kind}`);
+
+/** Frames of a flip-book sequence: seq/<key>-1, seq/<key>-2, … in order. */
+export const seq = (key: string): string[] => {
+  const out: string[] = [];
+  for (let i = 1; i <= 8; i++) { const f = stills[`seq/${key}-${i}`]; if (!f) break; out.push(f); }
+  return out;
+};
+
+export const spaceSeq = (g: GameState): string[] =>
+  g.space == null ? [] : seq(SPACES[g.space].kind);

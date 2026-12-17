@@ -25,7 +25,7 @@ export default function Home() {
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_110%,#2A2620_0%,#14161A_60%)]" />
       {NIGHT && (
         <div aria-hidden="true" className="absolute inset-x-0 top-0 -z-10 h-[85vh] opacity-30"
-          style={{ backgroundImage: `url(${NIGHT})`, backgroundSize: 'cover', backgroundPosition: 'center', WebkitMaskImage: 'linear-gradient(to bottom,#000 30%,transparent)', maskImage: 'linear-gradient(to bottom,#000 30%,transparent)' }} />
+          style={{ backgroundImage: `url(${NIGHT})`, backgroundSize: 'cover', backgroundPosition: '62% 30%', WebkitMaskImage: 'linear-gradient(to bottom,#000 30%,transparent)', maskImage: 'linear-gradient(to bottom,#000 30%,transparent)' }} />
       )}
       <Fireflies />
 

@@ -1,3 +1,4 @@
+import Sequence from '../ui/Sequence';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { art as artOf } from '../ui/art';
 import { motion } from 'framer-motion';
@@ -28,9 +29,9 @@ export const WORLD_LOOK: Record<World, { bg: string; fg: string; sub: string; li
   nocturne: { base: '#16171c', bg: 'radial-gradient(ellipse at 50% 20%, rgba(200,151,63,.22) 0%, #23202B 40%, #14161A 100%)', fg: '#EFE9DD', sub: '#8B8B85', line: 'rgba(239,233,221,.14)' },
 };
 
-export function Shell({ world, eyebrow, title, line, children, footer, art, big = false, portrait = false, wide = false, backdrop }: {
+export function Shell({ world, eyebrow, title, line, children, footer, art, big = false, portrait = false, wide = false, backdrop, seq }: {
   world: World; eyebrow: string; title: string; line?: string; children: ReactNode; footer: ReactNode;
-  art?: string; big?: boolean; portrait?: boolean; wide?: boolean; backdrop?: string;
+  art?: string; big?: boolean; portrait?: boolean; wide?: boolean; backdrop?: string; seq?: string[];
 }) {
   const w = WORLD_LOOK[world];
   const bd = backdrop ?? artOf(`key/world-${world}`);
@@ -56,7 +57,7 @@ export function Shell({ world, eyebrow, title, line, children, footer, art, big 
         <motion.h2 className="mt-2 text-center text-4xl sm:text-5xl"
           initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.6 }}>{title}</motion.h2>
         {line && <p className="mt-2 text-center font-serif text-lg italic" style={{ color: w.sub }}>{line}</p>}
-        {art && (
+        {seq && seq.length > 1 ? <Sequence frames={seq} /> : art && (
           <motion.img src={art} alt="" aria-hidden="true" draggable={false}
             className={`mx-auto mt-5 rounded-xl object-cover ${portrait ? 'aspect-[4/5] w-[min(44vw,200px)] object-top' : wide ? 'aspect-[3/2] w-[min(80vw,340px)]' : `aspect-square ${big ? 'w-[min(68vw,300px)]' : 'w-28 sm:w-36'}`}`}
             style={{ boxShadow: world === 'maison' ? '0 12px 30px -12px rgba(58,51,44,.45)' : '0 0 50px -8px rgba(200,151,63,.45)', border: `1px solid ${w.line}` }}
