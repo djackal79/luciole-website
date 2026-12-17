@@ -58,7 +58,7 @@ export function Shell({ world, eyebrow, title, line, children, footer, art, big 
         {line && <p className="mt-2 text-center font-serif text-lg italic" style={{ color: w.sub }}>{line}</p>}
         {art && (
           <motion.img src={art} alt="" aria-hidden="true" draggable={false}
-            className={`mx-auto mt-5 aspect-square rounded-xl object-cover ${big ? 'w-[min(68vw,300px)]' : 'w-24 sm:w-28'}`}
+            className={`mx-auto mt-5 aspect-square rounded-xl object-cover ${big ? 'w-[min(68vw,300px)]' : 'w-28 sm:w-36'}`}
             style={{ boxShadow: world === 'maison' ? '0 12px 30px -12px rgba(58,51,44,.45)' : '0 0 50px -8px rgba(200,151,63,.45)', border: `1px solid ${w.line}` }}
             initial={{ opacity: 0, scale: 0.92, y: 8 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ delay: 0.25, duration: 0.7 }} />
         )}
