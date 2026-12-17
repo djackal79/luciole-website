@@ -5,7 +5,7 @@ import {
 } from '../engine/data';
 import { buildCost, collectionScore, fabricPrice, showScore, trendMatches } from '../engine/engine';
 import type { Action, Collection, GameState, Player } from '../engine/types';
-import Look, { Swatch } from '../ui/Look';
+import Look, { Swatch, fabricFill } from '../ui/Look';
 import { sfx } from '../ui/sfx';
 import { art, spaceArt } from '../ui/art';
 import { saveLook } from '../screens/Lookbook';
@@ -127,7 +127,7 @@ function Fabric(props: P) {
             <motion.div key={id} className="flex flex-col items-center gap-3 text-center"
               initial={{ y: 40, opacity: 0 }} animate={{ y: bought ? -10 : 0, opacity: pend.bought !== undefined && !bought ? 0.35 : 1 }}
               transition={{ delay: 0.2 + i * 0.12 }}>
-              <div className="relative h-40 w-full max-w-[140px] sm:h-56" style={{ background: f.swatch, borderRadius: '6px 6px 2px 2px', boxShadow: '0 24px 30px -18px rgba(58,51,44,.6), inset -12px 0 18px rgba(0,0,0,.18)' }}>
+              <div className="relative h-40 w-full max-w-[140px] sm:h-56" style={{ background: fabricFill(f.id), borderRadius: '6px 6px 2px 2px', boxShadow: '0 24px 30px -18px rgba(58,51,44,.6), inset -12px 0 18px rgba(0,0,0,.18)' }}>
                 <span className="absolute inset-x-0 top-0 h-3 bg-black/10" />
               </div>
               <div>

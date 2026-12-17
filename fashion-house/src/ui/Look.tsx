@@ -1,5 +1,12 @@
 import { useId } from 'react';
 import { FABRICS, STYLES, byId } from '../engine/data';
+import { art } from './art';
+
+/** The painted fabric texture when there is one, else the drawn swatch. */
+export const fabricFill = (id: string): string => {
+  const tex = art(`fabrics/${id}`);
+  return tex ? `url(${tex}) center/cover` : byId(FABRICS, id).swatch;
+};
 
 // A fashion croquis: the silhouette cut from the actual fabric swatch, with
 // the style's tone as the sash. Every collection in the game is drawn this way.
@@ -33,7 +40,7 @@ export default function Look({
   silhouette, fabric, style, size = 120, faded = false, label,
 }: { silhouette: string; fabric: string; style: string; size?: number; faded?: boolean; label?: string }) {
   const id = useId().replace(/:/g, '');
-  const swatch = byId(FABRICS, fabric).swatch;
+  const swatch = fabricFill(fabric);
   const tone = byId(STYLES, style).tone;
   const d = GARMENT[silhouette] ?? GARMENT.slip;
   const legs = LEGS[silhouette];
@@ -68,7 +75,7 @@ export function Swatch({ fabric, size = 40, className = '' }: { fabric: string; 
   return (
     <span
       className={`inline-block border border-bone/20 shrink-0 ${className}`}
-      style={{ width: size, height: size, background: byId(FABRICS, fabric).swatch }}
+      style={{ width: size, height: size, background: fabricFill(fabric) }}
       aria-hidden
     />
   );

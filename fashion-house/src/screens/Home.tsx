@@ -5,7 +5,7 @@ import Look from '../ui/Look';
 import { art } from '../ui/art';
 
 const EMBLEM = art('key/fh-monogram');
-const NIGHT = art('key/world-nocturne');
+const NIGHT = art('key/home-hero') ?? art('key/world-nocturne');
 
 const PARADE = [
   { silhouette: 'gown', fabric: 'silk', style: 'paris' },
