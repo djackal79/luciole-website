@@ -111,7 +111,7 @@ function Fabric(props: P) {
       line="A swatch in hand means no rush fee when you cut it later." footer={
         <Foot {...props}><button className="btn-cur" disabled={busy} onClick={() => void act({ type: 'pass' })}>Walk on by</button></Foot>
       }>
-      <div className="grid flex-1 grid-cols-3 items-end gap-3 sm:gap-6">
+      <div className="my-auto grid grid-cols-3 items-end gap-3 sm:gap-6">
         {pend.options.map((id, i) => {
           const f = byId(FABRICS, id);
           const price = fabricPrice(p.role, id);

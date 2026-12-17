@@ -346,7 +346,7 @@ function showScore(s, p, c, walk) {
   if (p.role === "Designer") parts.push({ label: "Designer's eye", points: 2 });
   const buzz = Math.floor(p.followers / RULES.followersPerFWPoint);
   if (buzz) parts.push({ label: "Front-row buzz", points: buzz });
-  const w = Math.max(0, Math.min(3, Math.round(walk)));
+  const w = Math.max(0, Math.min(3, Math.round(Number(walk) || 0)));
   parts.push({ label: "The walk", points: w });
   return { collection: c.id, parts, total: parts.reduce((a, b) => a + b.points, 0) };
 }
@@ -518,7 +518,7 @@ function applyAction(prev, actorId, action, now) {
       }
       me.prestige += prestige;
       me.followers += followers;
-      s.pending = { ...pend, outcome: { collection: action.collection, matched, prestige, followers } };
+      s.pending = { ...pend, outcome: { collection: action.collection ?? null, matched, prestige, followers } };
       s.resolved = true;
       log(s, action.collection ? `${celeb.name} wears ${me.name}${matched ? " \u2014 a perfect match" : ""}.` : `${me.name} sends ${celeb.name} a sample.`, me.id);
       return s;
@@ -693,7 +693,8 @@ function runAwards(s, host) {
   };
   const top = (f, min = 1) => {
     const best = Math.max(...s.players.map(f));
-    return best < min ? [] : s.players.filter((p) => f(p) === best).map((p) => p.id);
+    const ids = best < min ? [] : s.players.filter((p) => f(p) === best).map((p) => p.id);
+    return s.players.length > 1 && ids.length === s.players.length ? [] : ids;
   };
   give("People's Choice", top((p) => p.followers), RULES.awardPeoples);
   give("Retailer of the Year", top((p) => p.boutiques), RULES.awardRetail);

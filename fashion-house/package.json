@@ -8,7 +8,8 @@
     "build": "tsc && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "build:function": "node scripts/build-function.mjs"
+    "build:function": "node scripts/build-function.mjs",
+    "smoke:online": "vite-node scripts/online-smoke.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.112.2",
