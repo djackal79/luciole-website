@@ -221,11 +221,21 @@ function Studio(props: P) {
         </div>
         <div className="flex min-w-0 flex-col gap-5">
           <Row label="Silhouette">
-            {SILHOUETTES.map((s) => (
-              <button key={s.id} className={chip(sil === s.id)} onClick={() => { sfx.tap(); setSil(s.id); }}>
-                {s.name}<span className="ml-2 opacity-60">{s.points}</span>
-              </button>
-            ))}
+            {SILHOUETTES.map((s) => {
+              const sketch = art(`garments/${s.id}`);
+              return sketch ? (
+                <button key={s.id} aria-pressed={sil === s.id} onClick={() => { sfx.tap(); setSil(s.id); }}
+                  className={`w-[84px] shrink-0 overflow-hidden border text-left transition ${sil === s.id ? 'border-ember ring-1 ring-ember' : 'border-ember/25 opacity-75 hover:opacity-100'}`}
+                  style={{ background: '#EFE9DD', color: '#2A2620' }}>
+                  <img src={sketch} alt="" className="aspect-[2/3] w-full object-cover" />
+                  <span className="block px-2 pb-1.5 pt-1 text-[11px] leading-tight">{s.name}<span className="ml-1 opacity-60">{s.points}</span></span>
+                </button>
+              ) : (
+                <button key={s.id} className={chip(sil === s.id)} onClick={() => { sfx.tap(); setSil(s.id); }}>
+                  {s.name}<span className="ml-2 opacity-60">{s.points}</span>
+                </button>
+              );
+            })}
           </Row>
           <Row label="Fabric">
             {FABRICS.map((f) => {
