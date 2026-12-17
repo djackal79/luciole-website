@@ -126,6 +126,16 @@ describe('spaces do what they say', () => {
   });
 });
 
+describe('les lucioles', () => {
+  it('gives no award when every house is tied for it', () => {
+    let s = landOn(game(['Designer', 'Stylist']), idx('awards'));
+    if (s.pending?.kind !== 'awards') throw new Error();
+    const names = s.pending.winners.map((w) => w.award);
+    expect(names).not.toContain("People's Choice"); // both on 1,000 followers
+    expect(names).toContain('Host of the Night');
+  });
+});
+
 describe('whole games', () => {
   function play(roles: Array<'Designer' | 'Stylist' | 'Buyer' | 'Entrepreneur'>, seed: number) {
     let s = game(roles, seed);

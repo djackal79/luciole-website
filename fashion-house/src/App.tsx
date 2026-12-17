@@ -1,47 +1,41 @@
 import { useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { useGameStore } from './store/gameStore';
-import LandingScreen from './components/LandingScreen';
-import SetupScreen from './components/SetupScreen';
-import LobbyScreen from './components/LobbyScreen';
-import GameBoard from './components/GameBoard';
-import CardDrawScreen from './components/CardDrawScreen';
-import CollectionBuilder from './components/CollectionBuilder';
-import FashionWeekScreen from './components/FashionWeekScreen';
-import BrandDashboard from './components/BrandDashboard';
-import GalleryScreen from './components/GalleryScreen';
-import InstructionsScreen from './components/InstructionsScreen';
-
-const pageTransition = {
-  initial: { opacity: 0 },
-  animate: { opacity: 1 },
-  exit: { opacity: 0 },
-  transition: { duration: 0.35 },
-};
+import { useGame } from './store/game';
+import Home from './screens/Home';
+import Solo from './screens/Solo';
+import Online from './screens/Online';
+import Table from './screens/Table';
+import HowTo from './screens/HowTo';
+import Lookbook from './screens/Lookbook';
 
 export default function App() {
-  const { screen, setScreen } = useGameStore();
+  const screen = useGame((s) => s.screen);
+  const go = useGame((s) => s.go);
+  const resumeRoom = useGame((s) => s.resumeRoom);
 
-  // Redirect to lobby if URL contains ?room=
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    if (params.get('room')) setScreen('lobby');
-  }, [setScreen]);
+    const room = new URLSearchParams(location.search).get('room');
+    if (!room) return;
+    void resumeRoom(room).then((ok) => { if (!ok) go('online'); });
+  }, [go, resumeRoom]);
 
   return (
     <AnimatePresence mode="wait">
-      <motion.div key={screen} {...pageTransition} className="min-h-screen">
-        {screen === 'landing' && <LandingScreen />}
-        {screen === 'setup' && <SetupScreen />}
-        {screen === 'lobby' && <LobbyScreen />}
-        {screen === 'board' && <GameBoard />}
-        {screen === 'card-draw' && <CardDrawScreen />}
-        {screen === 'collection-builder' && <CollectionBuilder />}
-        {screen === 'fashion-week' && <FashionWeekScreen />}
-        {screen === 'brand-dashboard' && <BrandDashboard />}
-        {screen === 'gallery' && <GalleryScreen />}
-        {screen === 'instructions' && <InstructionsScreen />}
-      </motion.div>
+      <motion.main
+        key={screen}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: 0.3 }}
+        className="min-h-[100dvh]"
+      >
+        {screen === 'home' && <Home />}
+        {screen === 'solo' && <Solo />}
+        {screen === 'online' && <Online />}
+        {screen === 'table' && <Table />}
+        {screen === 'howto' && <HowTo />}
+        {screen === 'lookbook' && <Lookbook />}
+      </motion.main>
     </AnimatePresence>
   );
 }

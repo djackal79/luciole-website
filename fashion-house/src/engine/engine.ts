@@ -533,7 +533,9 @@ function runAwards(s: GameState, host: Player) {
   };
   const top = (f: (p: Player) => number, min = 1) => {
     const best = Math.max(...s.players.map(f));
-    return best < min ? [] : s.players.filter((p) => f(p) === best).map((p) => p.id);
+    const ids = best < min ? [] : s.players.filter((p) => f(p) === best).map((p) => p.id);
+    // An award nobody stands out for is not an award.
+    return s.players.length > 1 && ids.length === s.players.length ? [] : ids;
   };
   give("People's Choice", top((p) => p.followers), RULES.awardPeoples);
   give('Retailer of the Year', top((p) => p.boutiques), RULES.awardRetail);
