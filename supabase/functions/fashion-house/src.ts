@@ -96,7 +96,25 @@ async function mutate(room: string, fn: (s: GameState) => GameState) {
   throw new HttpError(409, 'The table is busy. Try again.');
 }
 
-async function handle(b: Record<string, unknown>) {
+// The marketing site's news list. Bots fill the hidden "company" field and are
+// told it worked; each address is stored once; ten signups per IP per hour.
+const EMAIL = /^[^\s@<>"]{1,64}@[^\s@<>"]{1,190}\.[^\s@<>"]{2,24}$/;
+async function waitlist(b: Record<string, unknown>, ip: string) {
+  const fr = b.lang === 'fr';
+  if (typeof b.company === 'string' && b.company.trim()) return { ok: true };
+  const email = String(b.email ?? '').trim().toLowerCase();
+  if (email.length > 254 || !EMAIL.test(email)) throw new HttpError(400, fr ? 'Cette adresse e-mail semble incomplète.' : 'That email address looks incomplete.');
+  const ipHash = await hash('fh-waitlist:' + ip);
+  const since = new Date(Date.now() - 3600_000).toISOString();
+  const { count } = await db.from('fh_waitlist').select('email', { count: 'exact', head: true }).eq('ip_hash', ipHash).gte('created_at', since);
+  if ((count ?? 0) >= 10) throw new HttpError(429, fr ? 'Trop d’essais. Patientez un peu et réessayez.' : 'Too many tries. Please wait a little and try again.');
+  const { error } = await db.from('fh_waitlist').insert({ email, lang: fr ? 'fr' : 'en', ip_hash: ipHash });
+  if (error?.code === '23505') return { ok: true, already: true };
+  if (error) throw error;
+  return { ok: true };
+}
+
+async function handle(b: Record<string, unknown>, ip = '') {
   const now = Date.now();
   switch (b.op) {
     case 'create': {
@@ -158,6 +176,8 @@ async function handle(b: Record<string, unknown>) {
       if (!action || typeof action !== 'object' || typeof action.type !== 'string') throw new HttpError(400, 'Missing action.');
       return { room, seat, ...(await mutate(room, (s) => applyAction(s, seat, action, now))) };
     }
+    case 'waitlist':
+      return waitlist(b, ip);
     default:
       throw new HttpError(400, 'Unknown request.');
   }
@@ -169,7 +189,7 @@ Deno.serve(async (req) => {
   let body: Record<string, unknown>;
   try { body = await req.json(); } catch { return json({ error: 'Send JSON.' }, 400); }
   try {
-    return json(await handle(body));
+    return json(await handle(body, req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? ''));
   } catch (e) {
     if (e instanceof RuleError) return json({ error: e.message, rule: true }, 422);
     if (e instanceof HttpError) return json({ error: e.message }, e.status);

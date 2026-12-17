@@ -405,7 +405,7 @@
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
   document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
 
-  // The news list. Emails go to a Cloudflare Pages Function and are kept in KV.
+  // The news list. Emails go to the game's Supabase function and are kept in the fh_waitlist table.
   const form = document.getElementById('list-form'); const msg = document.getElementById('list-msg');
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -414,7 +414,7 @@
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msg.className = 'err'; msg.textContent = 'Cette adresse e-mail semble incomplète.'; form.email.focus(); return; }
     const btn = form.querySelector('button'); btn.disabled = true; msg.textContent = 'Inscription…';
     try {
-      const r = await fetch('/api/waitlist', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, company: form.company.value }) });
+      const r = await fetch('https://arlwezgblzgktpqrorpj.supabase.co/functions/v1/fashion-house', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ op: 'waitlist', email, lang: 'fr', company: form.company.value }) });
       const d = await r.json().catch(() => ({}));
       if (!r.ok) throw new Error(d.error || 'La liste est fermée un instant. Réessayez bientôt.');
       msg.textContent = d.already ? "Vous êtes déjà sur la liste." : "C’est noté. À la nuit tombée.";
