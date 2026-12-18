@@ -60,8 +60,9 @@
     #hero .lede { margin: 1.4rem auto 0; }
     .parade { position: relative; display: flex; justify-content: center; align-items: flex-end; gap: clamp(4px, 2vw, 22px); margin: 2.6rem auto 0; height: clamp(150px, 26vw, 230px); }
     .parade::after { content: ""; position: absolute; left: -10%; right: -10%; bottom: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--ember), transparent); opacity: .6; }
-    .parade svg { height: 82%; width: auto; opacity: 0; transform: translateY(24px); animation: walk .9s ease-out forwards; }
-    .parade svg.lead { height: 100%; }
+    .parade svg, .parade img { height: 82%; width: auto; opacity: 0; transform: translateY(24px); animation: walk .9s ease-out forwards; }
+    .parade img { filter: drop-shadow(0 12px 18px rgba(0,0,0,.55)); }
+    .parade svg.lead, .parade img.lead { height: 100%; }
     @keyframes walk { to { opacity: 1; transform: none; } }
     .hero-cta { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; margin-top: 2.6rem; }
     .meta { margin-top: 1.6rem; font: 700 11px var(--sans); letter-spacing: .24em; color: var(--moth); }
@@ -166,7 +167,7 @@
     .reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s ease, transform .8s ease; }
     .reveal.in { opacity: 1; transform: none; }
     @media (prefers-reduced-motion: reduce) {
-      .reveal, .parade svg { opacity: 1; transform: none; animation: none; transition: none; }
+      .reveal, .parade svg, .parade img { opacity: 1; transform: none; animation: none; transition: none; }
       html { scroll-behavior: auto; }
     }
   </style>
@@ -376,8 +377,13 @@
       <path d="${G[sil]}" fill="none" stroke="#EFE9DD" stroke-opacity=".28" stroke-width=".8"/></svg>`;
   }
   const parade = [['gown', 'silk'], ['cape', 'velvet'], ['suit', 'linen'], ['statement', 'organza'], ['tee', 'crepe']];
-  document.getElementById('parade').innerHTML = parade.map(([s, f], i) => look(s, f, i === 2 ? 'lead' : '')).join('');
-  document.querySelectorAll('.parade svg').forEach((el, i) => { el.style.animationDelay = (0.3 + i * 0.15) + 's'; });
+  const stage = document.getElementById('parade');
+  stage.innerHTML = parade.map(([s, f], i) => `<img src="../art/parade-${i + 1}.webp" alt="" class="${i === 2 ? 'lead' : ''}" data-i="${i}" />`).join('');
+  stage.querySelectorAll('img').forEach((img) => img.addEventListener('error', () => {
+    const i = +img.dataset.i; img.outerHTML = look(parade[i][0], parade[i][1], i === 2 ? 'lead' : '');
+    stage.querySelectorAll('svg, img')[i].style.animationDelay = (0.3 + i * 0.15) + 's';
+  }));
+  stage.querySelectorAll('img').forEach((el, i) => { el.style.animationDelay = (0.3 + i * 0.15) + 's'; });
 
   // Fireflies.
   (function () {
