@@ -161,39 +161,37 @@ export default function Board({
 /** A painted card that grows out of the hovered (or tapped) space, so it can be read at a glance.
  *  It glides from space to space rather than jumping, and steers toward the middle of the board. */
 function Lens({ index }: { index: number | null }) {
-  const at = index == null ? null : spacePoint(index);
   const sp = index == null ? null : SPACES[index];
-  // lean a little toward the space but stay inside the sky, so no space is ever covered
-  const ax = at ? CX + (at.x - CX) * 0.15 : CX;
-  const ay = at ? CY + (at.y - CY) * 0.15 : CY;
-  const left = (ax / W) * 100 - 24;
-  const top = (ay / H) * 100;
-  // grow out of the hovered space: scale from the card's edge nearest to it
-  const ox = at ? Math.min(Math.max(50 + ((at.x - ax) / (0.48 * W)) * 100, -20), 120) : 50;
-  const oy = at ? Math.min(Math.max(50 + ((at.y - ay) / (0.52 * H)) * 100, -20), 120) : 50;
   const pic = sp ? art(`spaces/${sp.kind}`) : undefined;
+  // always the same oval, centred in the sky inside the loop, so it never covers a space
   return (
     <AnimatePresence>
       {sp && (
         <motion.div
           key="lens"
           aria-live="polite"
-          className="pointer-events-none absolute z-10 w-[48%]" style={{ transformOrigin: `${ox}% ${oy}%` }}
-          initial={{ opacity: 0, scale: 0.55, y: '-50%', left: `${left}%`, top: `${top}%` }}
-          animate={{ opacity: 1, scale: 1, y: '-50%', left: `${left}%`, top: `${top}%` }}
-          exit={{ opacity: 0, scale: 0.7, transition: { duration: 0.18 } }}
-          transition={{ type: 'spring', stiffness: 260, damping: 26, mass: 0.8 }}
+          className="pointer-events-none absolute left-[20%] top-[18%] z-10 h-[64%] w-[60%]"
+          initial={{ opacity: 0, scale: 0.82 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={{ opacity: 0, scale: 0.9, transition: { duration: 0.2 } }}
+          transition={{ type: 'spring', stiffness: 220, damping: 24, mass: 0.8 }}
         >
-          <div className="overflow-hidden rounded-md border border-ember/50 bg-ink/95 shadow-[0_24px_50px_-12px_rgba(0,0,0,.75)] backdrop-blur-sm">
-            <AnimatePresence mode="popLayout" initial={false}>
-              <motion.div key={sp.kind + index}
-                initial={{ opacity: 0, scale: 1.06 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }}
-                transition={{ duration: 0.28, ease: 'easeOut' }}>
-                {pic && <img src={pic} alt="" className="aspect-square w-full object-cover" draggable={false} />}
-                <div className="p-2.5 text-left sm:p-3">
-                  <p className="text-[9px] uppercase tracking-[0.3em] text-ember-soft">{tr(sp.world)}</p>
-                  <p className="font-display text-base leading-tight text-bone sm:text-lg">{tr(sp.name)}</p>
-                  <p className="mt-1 text-[11px] leading-snug text-bone/75 sm:text-xs">{spaceRule(sp.kind) ?? tr(sp.line)}</p>
+          <div className="relative h-full w-full overflow-hidden rounded-[50%] bg-ink shadow-[0_0_0_1px_rgba(200,151,63,.55),0_0_0_5px_rgba(13,11,10,.7),0_0_0_6px_rgba(200,151,63,.35),0_26px_60px_-14px_rgba(0,0,0,.85)]">
+            <AnimatePresence initial={false}>
+              <motion.div key={sp.kind + index} className="absolute inset-0"
+                initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+                transition={{ duration: 0.32, ease: 'easeOut' }}>
+                {pic && (
+                  <motion.img src={pic} alt="" draggable={false}
+                    className="absolute inset-x-0 top-0 h-[62%] w-full object-cover"
+                    initial={{ scale: 1.08 }} animate={{ scale: 1 }} transition={{ duration: 0.6, ease: 'easeOut' }} />
+                )}
+                <div className="absolute inset-x-0 top-[38%] h-[26%] bg-gradient-to-b from-transparent to-ink" />
+                <div className="absolute inset-x-0 bottom-0 flex h-[44%] flex-col items-center px-[15%] pb-[12%] text-center">
+                  <p className="text-[8px] uppercase tracking-[0.3em] text-ember-soft sm:text-[9px]">{tr(sp.world)}</p>
+                  <p className="mt-0.5 font-display text-[15px] leading-tight text-bone sm:text-lg">{tr(sp.name)}</p>
+                  <span className="my-1 h-px w-8 bg-ember/50" />
+                  <p className="text-[10px] leading-snug text-bone/80 sm:text-[11px]">{spaceRule(sp.kind) ?? tr(sp.line)}</p>
                 </div>
               </motion.div>
             </AnimatePresence>
