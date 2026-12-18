@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useGame } from '../store/game';
+import Backdrop from '../ui/Backdrop';
 import RolePicker, { Back } from '../ui/RolePicker';
 import type { RoleId } from '../engine/data';
 import { BOT_NAMES } from '../engine/bot';
@@ -18,7 +19,8 @@ export default function Solo() {
   };
 
   return (
-    <div className="mx-auto max-w-2xl px-5 py-6 sm:py-10">
+    <div className="relative isolate mx-auto max-w-2xl px-5 py-6 sm:py-10">
+      <Backdrop keys={['key/screen-solo', 'key/world-maison']} />
       <Back onClick={() => go('home')} />
       <p className="eyebrow mt-6">{t('A season against rival houses')}</p>
       <h1 className="mt-2 text-4xl">{t('Open your house')}</h1>

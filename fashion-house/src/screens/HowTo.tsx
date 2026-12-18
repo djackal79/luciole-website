@@ -2,6 +2,8 @@ import { useGame } from '../store/game';
 import { Back } from '../ui/RolePicker';
 import { RULES, SPACES, ROLES, SYNERGIES, SILHOUETTES, FABRICS, STYLES, SEASONS, byId } from '../engine/data';
 import { SpaceIcon } from '../ui/icons';
+import { art } from '../ui/art';
+import Backdrop from '../ui/Backdrop';
 import { t, fr, num } from '../i18n';
 
 const KINDS = [...new Map(SPACES.map((s) => [s.kind, s])).values()];
@@ -47,7 +49,8 @@ const WHAT_FR: Record<string, string> = {
 export default function HowTo() {
   const go = useGame((s) => s.go);
   return (
-    <div className="mx-auto max-w-3xl px-5 py-6 sm:py-10">
+    <div className="relative isolate mx-auto max-w-3xl px-5 py-6 sm:py-10">
+      <Backdrop keys={['key/world-maison']} opacity={0.2} />
       <Back onClick={() => go('home')} />
       <p className="eyebrow mt-6">{t('How to play')}</p>
       <h1 className="mt-2 text-4xl">{t('A season, morning to midnight')}</h1>
@@ -71,7 +74,8 @@ export default function HowTo() {
       <ul className="mt-4 divide-y divide-bone/10 border-y border-bone/10">
         {KINDS.map((s) => (
           <li key={s.kind} className="flex gap-4 py-3">
-            <svg viewBox="0 0 20 20" className="mt-1 h-6 w-6 shrink-0"><SpaceIcon kind={s.kind} color="#C8973F" /></svg>
+            {art(`spaces/${s.kind}`) ? <img src={art(`spaces/${s.kind}`)} alt="" className="h-16 w-16 shrink-0 rounded-sm border border-bone/15 object-cover" draggable={false} />
+              : <svg viewBox="0 0 20 20" className="mt-1 h-6 w-6 shrink-0"><SpaceIcon kind={s.kind} color="#C8973F" /></svg>}
             <div><p className="font-display text-lg">{t(s.name)}</p><p className="text-sm text-bone/70">{(fr ? WHAT_FR : WHAT)[s.kind]}</p></div>
           </li>
         ))}
@@ -90,7 +94,7 @@ export default function HowTo() {
 
       <h2 className="mt-10 text-2xl">{t('The roles')}</h2>
       <ul className="mt-3 space-y-3">
-        {ROLES.map((r) => <li key={r.id}><span className="font-display text-lg">{t(r.title)}</span> <span className="text-sm text-bone/70">{t('${n} to start', { n: r.startDollars })}. {r.perks.map((x) => t(x)).join('. ')}.</span></li>)}
+        {ROLES.map((r) => <li key={r.id} className="flex gap-4">{art(`roles/${r.id.toLowerCase()}`) && <img src={art(`roles/${r.id.toLowerCase()}`)} alt="" className="h-20 w-16 shrink-0 rounded-sm border border-bone/15 object-cover object-top" draggable={false} />}<p><span className="font-display text-lg">{t(r.title)}</span> <span className="text-sm text-bone/70">{t('${n} to start', { n: r.startDollars })}. {r.perks.map((x) => t(x)).join('. ')}.</span></p></li>)}
       </ul>
       <button className="btn-ember mt-10" onClick={() => go('solo')}>{t('Play a season')}</button>
     </div>

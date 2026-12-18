@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useGame } from '../store/game';
+import Backdrop from '../ui/Backdrop';
 import RolePicker, { Back } from '../ui/RolePicker';
 import { ROLES, type RoleId } from '../engine/data';
 import { t, tmsg } from '../i18n';
@@ -31,7 +32,8 @@ export default function Online() {
       } catch { /* cancelled */ }
     };
     return (
-      <div className="mx-auto max-w-2xl px-5 py-6 sm:py-10">
+      <div className="relative isolate mx-auto max-w-2xl px-5 py-6 sm:py-10">
+        <Backdrop keys={['key/screen-online', 'key/world-atelier']} />
         <Back onClick={leave} label={t('Leave')} />
         <p className="eyebrow mt-6">{t('Invitation only')}</p>
         <h1 className="mt-2 text-4xl">{t('Room')} <span className="num tracking-[0.2em] text-ember">{room}</span></h1>
@@ -75,7 +77,8 @@ export default function Online() {
   }
 
   return (
-    <div className="mx-auto max-w-2xl px-5 py-6 sm:py-10">
+    <div className="relative isolate mx-auto max-w-2xl px-5 py-6 sm:py-10">
+      <Backdrop keys={['key/screen-online', 'key/world-atelier']} />
       <Back onClick={() => go('home')} />
       <p className="eyebrow mt-6">{t('Online, 2–4 houses')}</p>
       <h1 className="mt-2 text-4xl">{t('Play with friends')}</h1>
