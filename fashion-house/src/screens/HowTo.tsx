@@ -46,6 +46,9 @@ const WHAT_FR: Record<string, string> = {
   awards: 'Les Lucioles : Prix du public, Commerçant de l’année, Révélation et Hôte de la soirée rapportent du prestige.',
 };
 
+/** What a space does, in the player's language. */
+export const spaceRule = (kind: string) => (fr ? WHAT_FR : WHAT)[kind];
+
 export default function HowTo() {
   const go = useGame((s) => s.go);
   return (

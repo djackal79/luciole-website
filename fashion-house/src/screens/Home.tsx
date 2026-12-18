@@ -72,7 +72,12 @@ export default function Home() {
               transition={{ delay: 0.8 + i * 0.15, duration: 0.7 }}
               className={i === 2 ? 'scale-110' : 'opacity-80'}
             >
-              <Look {...l} size={i === 2 ? 170 : 140} />
+              {art(`parade/${i + 1}`) ? (
+                <img src={art(`parade/${i + 1}`)} alt="" draggable={false} style={{ height: i === 2 ? 170 : 140 }}
+                  className="w-auto drop-shadow-[0_10px_18px_rgba(0,0,0,.55)]" />
+              ) : (
+                <Look {...l} size={i === 2 ? 170 : 140} />
+              )}
             </motion.div>
           ))}
         </div>
