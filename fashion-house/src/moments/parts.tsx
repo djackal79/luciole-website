@@ -4,7 +4,7 @@ import { art as artOf } from '../ui/art';
 import { motion } from 'framer-motion';
 import type { World } from '../engine/data';
 import { sfx } from '../ui/sfx';
-import { t } from '../i18n';
+import { t, usd } from '../i18n';
 
 const PIPS: Record<number, [number, number][]> = {
   1: [[50, 50]], 2: [[28, 28], [72, 72]], 3: [[28, 28], [50, 50], [72, 72]],
@@ -105,7 +105,7 @@ export function Flashes({ count = 5, start = 0 }: { count?: number; start?: numb
 }
 
 /** Count up to a number, for pay days and scores. */
-export function CountUp({ to, prefix = '', ms = 900 }: { to: number; prefix?: string; ms?: number }) {
+export function CountUp({ to, prefix = '', ms = 900, money = false }: { to: number; prefix?: string; ms?: number; money?: boolean }) {
   const [v, setV] = useState(0);
   useEffect(() => {
     const t0 = performance.now(); let raf = 0;
@@ -117,7 +117,7 @@ export function CountUp({ to, prefix = '', ms = 900 }: { to: number; prefix?: st
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
   }, [to, ms]);
-  return <span className="num">{prefix}{v}</span>;
+  return <span className="num">{money ? usd(v) : <>{prefix}{v}</>}</span>;
 }
 
 /**

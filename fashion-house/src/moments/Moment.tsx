@@ -10,7 +10,7 @@ import { sfx } from '../ui/sfx';
 import { art, seq, spaceArt, spaceSeq } from '../ui/art';
 import { saveLook } from '../screens/Lookbook';
 import { CountUp, Die, FlipCard, Flashes, Points, Shell, WalkGame, WORLD_LOOK } from './parts';
-import { t, tmsg, tcol, num } from '../i18n';
+import { t, tmsg, tcol, num, usd } from '../i18n';
 
 interface P { game: GameState; p: Player; mine: boolean; act: (a: Action) => Promise<void>; busy: boolean }
 
@@ -63,7 +63,7 @@ function Maison(props: P) {
     <Shell art={spaceArt(game)} seq={spaceSeq(game)} big world="maison" eyebrow={mine ? t('Your house is home') : t('{name} is home', { name: p.name })} title="La Maison" line={t('The lights come on in the atelier. Pay day.')}
       footer={<Foot {...props} />}>
       <div className="flex flex-1 flex-col items-center justify-center gap-4">
-        <p className="font-display text-7xl text-brass"><CountUp to={pend.pay} prefix="$" /></p>
+        <p className="font-display text-7xl text-brass"><CountUp to={pend.pay} money /></p>
         <p className="text-sm opacity-70">{t('${n} base', { n: RULES.payBase })}{p.boutiques ? ` + ${t(p.boutiques > 1 ? '{n} boutiques' : '{n} boutique', { n: p.boutiques })}` : ''}. {t('Passing home pays the same.')}</p>
       </div>
     </Shell>
@@ -354,7 +354,7 @@ function Buyer(props: P) {
           <ul className="mt-3 space-y-1 font-serif text-base italic">{terms.map((x) => <li key={x}>{x}</li>)}</ul>
           <div className="mt-5 flex items-end justify-between border-t border-sable/20 pt-3">
             <span className="text-xs uppercase tracking-widest">{t('Offer')}</span>
-            <span className="num font-display text-4xl">${pend.offer}</span>
+            <span className="num font-display text-4xl">{usd(pend.offer)}</span>
           </div>
           {o && (
             <motion.p initial={{ scale: 2, opacity: 0, rotate: -12 }} animate={{ scale: 1, opacity: 1, rotate: -8 }}
@@ -484,7 +484,7 @@ function Event(props: P) {
             const parts = [
               d.prestige ? `${d.prestige > 0 ? '+' : ''}${d.prestige} ${t('prestige')}` : '',
               d.followers ? `${d.followers > 0 ? '+' : ''}${k(d.followers)} ${t('followers')}` : '',
-              d.dollars ? `${d.dollars > 0 ? '+' : '−'}$${Math.abs(d.dollars)}` : '',
+              d.dollars ? `${d.dollars > 0 ? '+' : '−'}${usd(Math.abs(d.dollars))}` : '',
               d.fabric ? t('a bolt of {f}', { f: t(byId(FABRICS, d.fabric).name) }) : '',
             ].filter(Boolean);
             if (!parts.length) return null;
@@ -745,7 +745,7 @@ function Vintage(props: P) {
               <div className="relative aspect-square w-full overflow-hidden" style={{ background: `radial-gradient(circle at 50% 40%, ${st.tone}55, transparent 70%)` }}>
                 {pic ? <img src={pic} alt="" className="h-full w-full object-cover" draggable={false} />
                   : <span className="absolute inset-0 flex items-center justify-center font-serif text-6xl italic opacity-30">{a.name.charAt(0)}</span>}
-                <span className="absolute left-2 top-2 rotate-[-4deg] bg-parchment px-2 py-0.5 text-xs text-sable shadow">${RULES.accessoryCost}</span>
+                <span className="absolute left-2 top-2 rotate-[-4deg] bg-parchment px-2 py-0.5 text-xs text-sable shadow">{usd(RULES.accessoryCost)}</span>
               </div>
               <div className="flex flex-1 flex-col p-3">
                 <p className="text-[10px] uppercase tracking-[0.25em] text-brass">{t(st.name)}</p>
@@ -833,7 +833,7 @@ function Gala(props: P) {
             <motion.div initial={{ y: 60, rotate: -20, opacity: 0 }} animate={{ y: 0, rotate: -6, opacity: 1 }} transition={{ type: 'spring', stiffness: 120, damping: 10 }}
               className="flex h-40 w-32 flex-col items-center justify-center rounded-t-full border-4 border-ember bg-bone text-ink shadow-2xl">
               <span className="text-[10px] uppercase tracking-[0.3em]">{t('Lot')}</span>
-              <span className="num font-display text-4xl">${pend.gift}</span>
+              <span className="num font-display text-4xl">{usd(pend.gift)}</span>
               <span className="num text-sm text-oxblood">{t('+{n} prestige', { n: pend.prestige ?? 0 })}</span>
             </motion.div>
           ) : <p className="font-serif text-2xl italic opacity-75">{t('The quartet plays on.')}</p>

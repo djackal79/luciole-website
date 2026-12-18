@@ -40,6 +40,9 @@ export function t(s: string, vars?: Record<string, string | number>): string {
 /** Numbers the way each language writes them (1,000 / 1 000). */
 export const num = (n: number) => n.toLocaleString(fr ? 'fr-FR' : 'en-AU');
 
+/** Money the way each language writes it ($30 / 30 $). */
+export const usd = (n: number) => (fr ? `${num(n)}\u00a0$` : `$${num(n)}`);
+
 /** A collection's name is "<Style> <Silhouette>"; in French the garment comes first. */
 export function tcol(name: string): string {
   if (!fr) return name;

@@ -11,7 +11,7 @@ import End from './End';
 import { sfx, isMuted, setMuted } from '../ui/sfx';
 import { Die } from '../moments/parts';
 import SeasonFinale from './Finale';
-import { t, tmsg, tcol } from '../i18n';
+import { t, tmsg, tcol, usd } from '../i18n';
 
 export const k = (n: number) => (n >= 10000 ? `${Math.round(n / 1000)}k` : n >= 1000 ? `${(n / 1000).toFixed(1).replace(/\.0$/, '')}k` : `${n}`);
 
@@ -176,7 +176,7 @@ function Houses({ game, me }: { game: GameState; me: string }) {
             <div className="min-w-0">
               <p className="truncate text-sm">{p.name}{p.id === me && <span className="text-moth"> ({t('you')})</span>}</p>
               <p className="num text-[11px] text-moth">
-                <span className="text-ember">{p.prestige}</span> {t('prestige')} · ${p.dollars} · {k(p.followers)}
+                <span className="text-ember">{p.prestige}</span> {t('prestige')} · {usd(p.dollars)} · {k(p.followers)}
               </p>
             </div>
           </div>
@@ -239,7 +239,7 @@ function MyHouse({ p, game }: { p: Player; game: GameState }) {
         <p className="mt-1 text-[11px] text-moth">{t(left > 1 ? '{season} finale in {n} rounds. Keep a look on the rail.' : '{season} finale in {n} round. Keep a look on the rail.', { season: t(SEASONS[season(game)]), n: left })}</p>
       </div>
       <dl className="mt-3 grid grid-cols-3 gap-2 text-center">
-        <Stat label={t('Dollars')} value={`$${p.dollars}`} />
+        <Stat label={t('Dollars')} value={usd(p.dollars)} />
         <Stat label={t('Followers')} value={k(p.followers)} />
         <Stat label={t('Boutiques')} value={`${p.boutiques}`} />
       </dl>
