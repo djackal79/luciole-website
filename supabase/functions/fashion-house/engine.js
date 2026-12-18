@@ -78,7 +78,9 @@ var SILHOUETTES = [
   { id: "cape", name: "Luna Cape", points: 4 },
   { id: "tee", name: "Nocturnal Tee", points: 1 },
   { id: "trench", name: "Trench Coat", points: 3 },
-  { id: "jumpsuit", name: "Jumpsuit", points: 2 }
+  { id: "jumpsuit", name: "Jumpsuit", points: 2 },
+  { id: "sari", name: "Sari Gown", points: 4 },
+  { id: "kaftan", name: "Kaftan", points: 2 }
 ];
 var FABRICS = [
   { id: "silk", name: "Silk Satin", quality: 5, price: 12, swatch: "linear-gradient(115deg,#d9c6a5 0%,#f6ead2 38%,#c8a777 52%,#efe0c2 70%,#bb9a6c 100%)" },
@@ -89,7 +91,10 @@ var FABRICS = [
   { id: "linen", name: "Linen", quality: 2, price: 4, swatch: "repeating-linear-gradient(0deg,rgba(58,51,44,.12) 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,rgba(58,51,44,.12) 0 1px,transparent 1px 4px),#e7dfd1" },
   { id: "cashmere", name: "Cashmere", quality: 5, price: 11, swatch: "radial-gradient(ellipse at 40% 30%,#efe4d2 0%,#d8c7ad 60%,#c2ad8e 100%)" },
   { id: "tweed", name: "Tweed", quality: 3, price: 5, swatch: "repeating-linear-gradient(45deg,#5b4a3a 0 2px,#8a7358 2px 4px,#3f342a 4px 6px),#5b4a3a" },
-  { id: "brocade", name: "Brocade", quality: 4, price: 8, swatch: "radial-gradient(circle at 50% 50%,#c8973f 0 2px,transparent 3px) 0 0/10px 10px,#4a2a3a" }
+  { id: "brocade", name: "Brocade", quality: 4, price: 8, swatch: "radial-gradient(circle at 50% 50%,#c8973f 0 2px,transparent 3px) 0 0/10px 10px,#4a2a3a" },
+  { id: "kanjivaram", name: "Kanjivaram Silk", quality: 5, price: 12, swatch: "repeating-linear-gradient(90deg,#c8973f 0 3px,transparent 3px 16px),linear-gradient(115deg,#6a1830,#a8324a 50%,#6a1830)" },
+  { id: "wax", name: "Wax Print", quality: 3, price: 5, swatch: "radial-gradient(circle,#e8a33a 0 3px,#1f3f6e 4px 6px,transparent 7px) 0 0/16px 16px,#c8562e" },
+  { id: "shibori", name: "Indigo Shibori", quality: 3, price: 6, swatch: "radial-gradient(circle,#dfe4ec 0 2px,transparent 5px) 0 0/14px 14px,radial-gradient(ellipse at 50% 50%,#2c4a7a,#1a2c4e)" }
 ];
 var STYLES = [
   { id: "paris", name: "Parisian Chic", points: 3, tone: "#1C1F22" },
@@ -99,7 +104,9 @@ var STYLES = [
   { id: "disco", name: "Studio 54 Glamour", points: 3, tone: "#C8973F" },
   { id: "nocturne", name: "Nocturne", points: 3, tone: "#23202B" },
   { id: "heritage", name: "Heritage", points: 3, tone: "#5B4A3A" },
-  { id: "avant", name: "Avant-Garde", points: 4, tone: "#8A8F98" }
+  { id: "avant", name: "Avant-Garde", points: 4, tone: "#8A8F98" },
+  { id: "creole", name: "Island Cr\xE9ole", points: 3, tone: "#2E8C8A" },
+  { id: "temple", name: "Temple Gold", points: 4, tone: "#B8862E" }
 ];
 var SYNERGIES = [
   { silhouette: "gown", with: { fabric: "silk" }, bonus: 3, note: "Gown in silk" },
@@ -113,7 +120,12 @@ var SYNERGIES = [
   { silhouette: "jumpsuit", with: { style: "avant" }, bonus: 3, note: "Sculpted jumpsuit" },
   { silhouette: "suit", with: { fabric: "tweed" }, bonus: 2, note: "Tweed tailoring" },
   { silhouette: "statement", with: { fabric: "brocade" }, bonus: 2, note: "Brocade drama" },
-  { silhouette: "trench", with: { fabric: "cashmere" }, bonus: 2, note: "Cashmere trench" }
+  { silhouette: "trench", with: { fabric: "cashmere" }, bonus: 2, note: "Cashmere trench" },
+  { silhouette: "sari", with: { fabric: "kanjivaram" }, bonus: 3, note: "Kanjivaram sari gown" },
+  { silhouette: "sari", with: { style: "temple" }, bonus: 3, note: "Temple drape" },
+  { silhouette: "kaftan", with: { style: "creole" }, bonus: 3, note: "Kaftan by the lagoon" },
+  { silhouette: "kaftan", with: { fabric: "shibori" }, bonus: 2, note: "Indigo kaftan" },
+  { silhouette: "statement", with: { fabric: "wax" }, bonus: 2, note: "Wax print drama" }
 ];
 var MUSES = [
   { id: "m-cafe", name: "Caf\xE9 Society", style: "paris", line: "Espresso, a striped knit, a bicycle." },
@@ -131,7 +143,13 @@ var MUSES = [
   { id: "m-country", name: "Country House", style: "heritage", line: "Wellingtons by the door, a fire lit at noon." },
   { id: "m-library", name: "The Library", style: "heritage", line: "Leather spines and a ladder on rails." },
   { id: "m-sculpt", name: "Sculpture Garden", style: "avant", line: "Bronze curves in wet grass." },
-  { id: "m-paper", name: "Paper Moon", style: "avant", line: "Folded, pleated, impossible." }
+  { id: "m-paper", name: "Paper Moon", style: "avant", line: "Folded, pleated, impossible." },
+  { id: "m-sega", name: "S\xE9ga Night", style: "creole", line: "Ravanne drums, and a skirt that spins on the sand." },
+  { id: "m-market", name: "Port Louis Market", style: "creole", line: "Spice sacks, cotton bolts, every colour at once." },
+  { id: "m-temple", name: "Temple Bells", style: "temple", line: "Jasmine in a braid, brass lamps at dusk." },
+  { id: "m-monsoon", name: "First Monsoon", style: "temple", line: "Rain on a Chennai rooftop, silk held high." },
+  { id: "m-lagos", name: "Lagos Lights", style: "avant", line: "Wax print under the city\u2019s neon." },
+  { id: "m-kyoto", name: "Kyoto Morning", style: "quiet", line: "Raked gravel, indigo, silence." }
 ];
 var TRENDS = [
   { id: "t-quiet", name: "Quiet Luxury", match: { style: "quiet" } },
@@ -151,7 +169,12 @@ var TRENDS = [
   { id: "t-cashmere", name: "Cashmere Winter", match: { fabric: "cashmere" } },
   { id: "t-heritage", name: "Heritage Revival", match: { style: "heritage" } },
   { id: "t-avant", name: "The New Avant-Garde", match: { style: "avant" } },
-  { id: "t-trench", name: "Trench Season", match: { silhouette: "trench" } }
+  { id: "t-trench", name: "Trench Season", match: { silhouette: "trench" } },
+  { id: "t-kanji", name: "Kanjivaram Revival", match: { fabric: "kanjivaram" } },
+  { id: "t-creole", name: "Cr\xE9ole Summer", match: { style: "creole" } },
+  { id: "t-drape", name: "Drape Season", match: { silhouette: "sari" } },
+  { id: "t-wax", name: "Wax Print Moment", match: { fabric: "wax" } },
+  { id: "t-kaftan", name: "Kaftan Weekend", match: { silhouette: "kaftan" } }
 ];
 var TREND_BONUS = 4;
 var CELEBRITIES = [
@@ -162,7 +185,10 @@ var CELEBRITIES = [
   { id: "c-influencer", name: "The Influencer", taste: "coastal", prestige: 3, followers: 5e3 },
   { id: "c-dj", name: "The Headline DJ", taste: "nocturne", prestige: 5, followers: 3500 },
   { id: "c-novelist", name: "The Novelist", taste: "heritage", prestige: 5, followers: 2e3 },
-  { id: "c-artist", name: "The Artist", taste: "avant", prestige: 6, followers: 2500 }
+  { id: "c-artist", name: "The Artist", taste: "avant", prestige: 6, followers: 2500 },
+  { id: "c-sega", name: "The S\xE9ga Star", taste: "creole", prestige: 4, followers: 3500 },
+  { id: "c-cinema", name: "The Film Star", taste: "temple", prestige: 6, followers: 3e3 },
+  { id: "c-model", name: "The Supermodel", taste: "avant", prestige: 5, followers: 4e3 }
 ];
 var BUYERS = [
   { id: "b-dept", name: "Department Store", base: 6, perBoutique: 4 },
@@ -171,7 +197,9 @@ var BUYERS = [
   { id: "b-online", name: "Online Platform", base: 8, followers: 1e3 },
   { id: "b-conglo", name: "Luxury Conglomerate", base: 18, needsPrestige: 20 },
   { id: "b-popup", name: "Concept Pop-up", base: 9, followers: 1500 },
-  { id: "b-private", name: "Private Client", base: 6, perShow: 4 }
+  { id: "b-private", name: "Private Client", base: 6, perShow: 4 },
+  { id: "b-island", name: "Grand Baie Boutique", base: 10, perBoutique: 2 },
+  { id: "b-bridal", name: "Wedding Season", base: 7, perShow: 3 }
 ];
 var EVENTS = [
   { id: "e-cover", name: "Magazine Cover", line: "Your look on every newsstand.", prestige: 4, followers: 1500 },
@@ -187,7 +215,10 @@ var EVENTS = [
   { id: "e-viral", name: "Viral Moment", line: "A stranger films your look. Millions watch.", followers: 3e3 },
   { id: "e-heir", name: "An Heiress Calls", line: "She wants the whole rail. Cash, today.", dollars: 12 },
   { id: "e-copy", name: "Copycat", line: "The high street copies your best look.", prestige: -2, followers: 1e3 },
-  { id: "e-patron", name: "A Patron", line: "An old admirer funds your next season.", prestige: 2, dollars: 6 }
+  { id: "e-patron", name: "A Patron", line: "An old admirer funds your next season.", prestige: 2, dollars: 6 },
+  { id: "e-wedding", name: "The Big Wedding", line: "Three days, six outfits, every one of them yours.", dollars: 10, followers: 500 },
+  { id: "e-diaspora", name: "Diaspora Love", line: "Your look travels from Port Louis to London to Lagos.", prestige: 1, followers: 2e3 },
+  { id: "e-cyclone", name: "Cyclone Warning", line: "The island shuts for two days. Everyone waits it out.", allDollars: -2 }
 ];
 var ACCESSORIES = [
   { id: "a-pearls", name: "Pearl Choker", style: "paris", line: "Three strands, a little yellowed. Perfect." },
@@ -197,7 +228,9 @@ var ACCESSORIES = [
   { id: "a-clutch", name: "Sequin Clutch", style: "disco", line: "Catches every light in the room." },
   { id: "a-brooch", name: "Luna Moth Brooch", style: "nocturne", line: "Pale green enamel wings." },
   { id: "a-boots", name: "Riding Boots", style: "heritage", line: "Polished by three generations." },
-  { id: "a-cuff", name: "Sculpted Cuff", style: "avant", line: "Brushed silver, bent like a wave." }
+  { id: "a-cuff", name: "Sculpted Cuff", style: "avant", line: "Brushed silver, bent like a wave." },
+  { id: "a-jhumka", name: "Temple Jhumkas", style: "temple", line: "Gold bells that sway when she turns." },
+  { id: "a-madras", name: "Madras Headwrap", style: "creole", line: "Checked cotton, tied high, a little defiant." }
 ];
 var COMMISSIONS = [
   { id: "q-velvet", name: "Velvet Hours", task: "Show a collection in Velvet.", prestige: 5 },
@@ -219,7 +252,9 @@ var COMMISSIONS = [
   { id: "q-black", name: "In the Black", task: "Hold $60 at once.", prestige: 4 },
   { id: "q-heritage", name: "Heritage House", task: "Show a Heritage look in Tweed or Cashmere.", prestige: 6 },
   { id: "q-avant", name: "The Avant-Garde", task: "Show an Avant-Garde collection.", prestige: 5 },
-  { id: "q-collab", name: "Friends in Fashion", task: "Collaborate twice.", prestige: 5 }
+  { id: "q-collab", name: "Friends in Fashion", task: "Collaborate twice.", prestige: 5 },
+  { id: "q-temple", name: "The Silk Bride", task: "Show a Sari Gown in Kanjivaram Silk.", prestige: 7 },
+  { id: "q-island", name: "Island Time", task: "Show an Island Cr\xE9ole collection.", prestige: 5 }
 ];
 var SEASONS = ["Spring/Summer", "Autumn/Winter", "Haute Couture"];
 var RULES = {
@@ -966,6 +1001,8 @@ var COMMISSION_DONE = {
   "q-black": (p) => p.dollars >= 60,
   "q-heritage": (p) => shownLooks(p).some((c) => c.style === "heritage" && (c.fabric === "tweed" || c.fabric === "cashmere")),
   "q-avant": (p) => shownLooks(p).some((c) => c.style === "avant"),
+  "q-temple": (p) => shownLooks(p).some((c) => c.silhouette === "sari" && c.fabric === "kanjivaram"),
+  "q-island": (p) => shownLooks(p).some((c) => c.style === "creole"),
   "q-collab": (p) => p.stats.collab >= 2
 };
 function checkCommissions(s) {

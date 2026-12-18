@@ -126,6 +126,8 @@ export const SILHOUETTES: SilhouetteDef[] = [
   { id: 'tee', name: 'Nocturnal Tee', points: 1 },
   { id: 'trench', name: 'Trench Coat', points: 3 },
   { id: 'jumpsuit', name: 'Jumpsuit', points: 2 },
+  { id: 'sari', name: 'Sari Gown', points: 4 },
+  { id: 'kaftan', name: 'Kaftan', points: 2 },
 ];
 
 // swatch: a CSS background used to render the fabric texture.
@@ -139,6 +141,9 @@ export const FABRICS: FabricDef[] = [
   { id: 'cashmere', name: 'Cashmere', quality: 5, price: 11, swatch: 'radial-gradient(ellipse at 40% 30%,#efe4d2 0%,#d8c7ad 60%,#c2ad8e 100%)' },
   { id: 'tweed', name: 'Tweed', quality: 3, price: 5, swatch: 'repeating-linear-gradient(45deg,#5b4a3a 0 2px,#8a7358 2px 4px,#3f342a 4px 6px),#5b4a3a' },
   { id: 'brocade', name: 'Brocade', quality: 4, price: 8, swatch: 'radial-gradient(circle at 50% 50%,#c8973f 0 2px,transparent 3px) 0 0/10px 10px,#4a2a3a' },
+  { id: 'kanjivaram', name: 'Kanjivaram Silk', quality: 5, price: 12, swatch: 'repeating-linear-gradient(90deg,#c8973f 0 3px,transparent 3px 16px),linear-gradient(115deg,#6a1830,#a8324a 50%,#6a1830)' },
+  { id: 'wax', name: 'Wax Print', quality: 3, price: 5, swatch: 'radial-gradient(circle,#e8a33a 0 3px,#1f3f6e 4px 6px,transparent 7px) 0 0/16px 16px,#c8562e' },
+  { id: 'shibori', name: 'Indigo Shibori', quality: 3, price: 6, swatch: 'radial-gradient(circle,#dfe4ec 0 2px,transparent 5px) 0 0/14px 14px,radial-gradient(ellipse at 50% 50%,#2c4a7a,#1a2c4e)' },
 ];
 
 export const STYLES: StyleDef[] = [
@@ -150,6 +155,8 @@ export const STYLES: StyleDef[] = [
   { id: 'nocturne', name: 'Nocturne', points: 3, tone: '#23202B' },
   { id: 'heritage', name: 'Heritage', points: 3, tone: '#5B4A3A' },
   { id: 'avant', name: 'Avant-Garde', points: 4, tone: '#8A8F98' },
+  { id: 'creole', name: 'Island Créole', points: 3, tone: '#2E8C8A' },
+  { id: 'temple', name: 'Temple Gold', points: 4, tone: '#B8862E' },
 ];
 
 export interface Synergy { silhouette: string; with: { fabric?: string; style?: string }; bonus: number; note: string }
@@ -167,6 +174,11 @@ export const SYNERGIES: Synergy[] = [
   { silhouette: 'suit', with: { fabric: 'tweed' }, bonus: 2, note: 'Tweed tailoring' },
   { silhouette: 'statement', with: { fabric: 'brocade' }, bonus: 2, note: 'Brocade drama' },
   { silhouette: 'trench', with: { fabric: 'cashmere' }, bonus: 2, note: 'Cashmere trench' },
+  { silhouette: 'sari', with: { fabric: 'kanjivaram' }, bonus: 3, note: 'Kanjivaram sari gown' },
+  { silhouette: 'sari', with: { style: 'temple' }, bonus: 3, note: 'Temple drape' },
+  { silhouette: 'kaftan', with: { style: 'creole' }, bonus: 3, note: 'Kaftan by the lagoon' },
+  { silhouette: 'kaftan', with: { fabric: 'shibori' }, bonus: 2, note: 'Indigo kaftan' },
+  { silhouette: 'statement', with: { fabric: 'wax' }, bonus: 2, note: 'Wax print drama' },
 ];
 
 // Inspiration deck: muses. Each muse favours a style.
@@ -188,6 +200,12 @@ export const MUSES: MuseDef[] = [
   { id: 'm-library', name: 'The Library', style: 'heritage', line: 'Leather spines and a ladder on rails.' },
   { id: 'm-sculpt', name: 'Sculpture Garden', style: 'avant', line: 'Bronze curves in wet grass.' },
   { id: 'm-paper', name: 'Paper Moon', style: 'avant', line: 'Folded, pleated, impossible.' },
+  { id: 'm-sega', name: 'Séga Night', style: 'creole', line: 'Ravanne drums, and a skirt that spins on the sand.' },
+  { id: 'm-market', name: 'Port Louis Market', style: 'creole', line: 'Spice sacks, cotton bolts, every colour at once.' },
+  { id: 'm-temple', name: 'Temple Bells', style: 'temple', line: 'Jasmine in a braid, brass lamps at dusk.' },
+  { id: 'm-monsoon', name: 'First Monsoon', style: 'temple', line: 'Rain on a Chennai rooftop, silk held high.' },
+  { id: 'm-lagos', name: 'Lagos Lights', style: 'avant', line: 'Wax print under the city’s neon.' },
+  { id: 'm-kyoto', name: 'Kyoto Morning', style: 'quiet', line: 'Raked gravel, indigo, silence.' },
 ];
 
 // Trends: the whole table plays to the current trend.
@@ -211,6 +229,11 @@ export const TRENDS: TrendDef[] = [
   { id: 't-heritage', name: 'Heritage Revival', match: { style: 'heritage' } },
   { id: 't-avant', name: 'The New Avant-Garde', match: { style: 'avant' } },
   { id: 't-trench', name: 'Trench Season', match: { silhouette: 'trench' } },
+  { id: 't-kanji', name: 'Kanjivaram Revival', match: { fabric: 'kanjivaram' } },
+  { id: 't-creole', name: 'Créole Summer', match: { style: 'creole' } },
+  { id: 't-drape', name: 'Drape Season', match: { silhouette: 'sari' } },
+  { id: 't-wax', name: 'Wax Print Moment', match: { fabric: 'wax' } },
+  { id: 't-kaftan', name: 'Kaftan Weekend', match: { silhouette: 'kaftan' } },
 ];
 export const TREND_BONUS = 4;
 
@@ -224,6 +247,9 @@ export const CELEBRITIES: CelebrityDef[] = [
   { id: 'c-dj', name: 'The Headline DJ', taste: 'nocturne', prestige: 5, followers: 3500 },
   { id: 'c-novelist', name: 'The Novelist', taste: 'heritage', prestige: 5, followers: 2000 },
   { id: 'c-artist', name: 'The Artist', taste: 'avant', prestige: 6, followers: 2500 },
+  { id: 'c-sega', name: 'The Séga Star', taste: 'creole', prestige: 4, followers: 3500 },
+  { id: 'c-cinema', name: 'The Film Star', taste: 'temple', prestige: 6, followers: 3000 },
+  { id: 'c-model', name: 'The Supermodel', taste: 'avant', prestige: 5, followers: 4000 },
 ];
 
 export interface BuyerDef {
@@ -244,6 +270,8 @@ export const BUYERS: BuyerDef[] = [
   { id: 'b-conglo', name: 'Luxury Conglomerate', base: 18, needsPrestige: 20 },
   { id: 'b-popup', name: 'Concept Pop-up', base: 9, followers: 1500 },
   { id: 'b-private', name: 'Private Client', base: 6, perShow: 4 },
+  { id: 'b-island', name: 'Grand Baie Boutique', base: 10, perBoutique: 2 },
+  { id: 'b-bridal', name: 'Wedding Season', base: 7, perShow: 3 },
 ];
 
 export interface EventDef {
@@ -272,6 +300,9 @@ export const EVENTS: EventDef[] = [
   { id: 'e-heir', name: 'An Heiress Calls', line: 'She wants the whole rail. Cash, today.', dollars: 12 },
   { id: 'e-copy', name: 'Copycat', line: 'The high street copies your best look.', prestige: -2, followers: 1000 },
   { id: 'e-patron', name: 'A Patron', line: 'An old admirer funds your next season.', prestige: 2, dollars: 6 },
+  { id: 'e-wedding', name: 'The Big Wedding', line: 'Three days, six outfits, every one of them yours.', dollars: 10, followers: 500 },
+  { id: 'e-diaspora', name: 'Diaspora Love', line: 'Your look travels from Port Louis to London to Lagos.', prestige: 1, followers: 2000 },
+  { id: 'e-cyclone', name: 'Cyclone Warning', line: 'The island shuts for two days. Everyone waits it out.', allDollars: -2 },
 ];
 
 // Accessories: bought at the Vintage Fair, used once to finish a look at Fashion Week.
@@ -285,6 +316,8 @@ export const ACCESSORIES: AccessoryDef[] = [
   { id: 'a-brooch', name: 'Luna Moth Brooch', style: 'nocturne', line: 'Pale green enamel wings.' },
   { id: 'a-boots', name: 'Riding Boots', style: 'heritage', line: 'Polished by three generations.' },
   { id: 'a-cuff', name: 'Sculpted Cuff', style: 'avant', line: 'Brushed silver, bent like a wave.' },
+  { id: 'a-jhumka', name: 'Temple Jhumkas', style: 'temple', line: 'Gold bells that sway when she turns.' },
+  { id: 'a-madras', name: 'Madras Headwrap', style: 'creole', line: 'Checked cotton, tied high, a little defiant.' },
 ];
 
 // Commissions: side quests. Hold up to two; finish one and it pays out at once.
@@ -310,6 +343,8 @@ export const COMMISSIONS: CommissionDef[] = [
   { id: 'q-heritage', name: 'Heritage House', task: 'Show a Heritage look in Tweed or Cashmere.', prestige: 6 },
   { id: 'q-avant', name: 'The Avant-Garde', task: 'Show an Avant-Garde collection.', prestige: 5 },
   { id: 'q-collab', name: 'Friends in Fashion', task: 'Collaborate twice.', prestige: 5 },
+  { id: 'q-temple', name: 'The Silk Bride', task: 'Show a Sari Gown in Kanjivaram Silk.', prestige: 7 },
+  { id: 'q-island', name: 'Island Time', task: 'Show an Island Créole collection.', prestige: 5 },
 ];
 
 export const SEASONS = ['Spring/Summer', 'Autumn/Winter', 'Haute Couture'] as const;

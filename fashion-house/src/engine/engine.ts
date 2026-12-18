@@ -734,6 +734,8 @@ export const COMMISSION_DONE: Record<string, (p: Player) => boolean> = {
   'q-black': (p) => p.dollars >= 60,
   'q-heritage': (p) => shownLooks(p).some((c) => c.style === 'heritage' && (c.fabric === 'tweed' || c.fabric === 'cashmere')),
   'q-avant': (p) => shownLooks(p).some((c) => c.style === 'avant'),
+  'q-temple': (p) => shownLooks(p).some((c) => c.silhouette === 'sari' && c.fabric === 'kanjivaram'),
+  'q-island': (p) => shownLooks(p).some((c) => c.style === 'creole'),
   'q-collab': (p) => p.stats.collab >= 2,
 };
 

@@ -267,7 +267,7 @@ export const UI_FR: Record<string, string> = {
   'The walk': 'Le défilé',
   'Gown in silk': 'Robe en soie', 'Resort, coastal': 'Croisière, côtière', 'Suit, quietly': 'Tailleur, en douceur',
   'Statement at Studio 54': 'Pièce forte au Studio 54', 'Slip, romantic': 'Nuisette, romantique', 'Velvet cape': 'Cape de velours',
-  'The Nocturnal Series': 'La série nocturne', 'A trench on the Left Bank': 'Un trench rive gauche', 'Sculpted jumpsuit': 'Combinaison sculptée',
+  'The Nocturnal Series': 'La série nocturne', 'A trench on the Left Bank': 'Un trench rive gauche', 'Sculpted jumpsuit': 'Combinaison sculptée', 'Kanjivaram sari gown': 'Robe-sari en Kanjivaram', 'Temple drape': 'Drapé du temple', 'Kaftan by the lagoon': 'Caftan au bord du lagon', 'Indigo kaftan': 'Caftan indigo', 'Wax print drama': 'Le wax en majesté',
   'Tweed tailoring': 'Tailleur en tweed', 'Brocade drama': 'Drame de brocart', 'Cashmere trench': 'Trench en cachemire',
   // Awards
   'Hosted by your house': 'Présentée par votre maison',
