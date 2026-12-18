@@ -633,7 +633,7 @@ function FashionWeek(props: P) {
     );
   }
   return (
-    <Shell art={spaceArt(game)} backdrop={art('key/fashion-week-runway')} world="nocturne" eyebrow={`${t('Your house')} · Fashion Week`} title={t('Which look closes the show?')}
+    <Shell art={spaceArt(game)} seq={spaceSeq(game)} backdrop={art('key/fashion-week-runway')} world="nocturne" eyebrow={`${t('Your house')} · Fashion Week`} title={t('Which look closes the show?')}
       line={t('Shown collections score once. Muses, the trend, your role and your followers all add to it.')}
       footer={<button className="btn-line" disabled={busy} onClick={() => void act({ type: 'pass' })}>{t('Watch from the front row (+500 followers)')}</button>}>
       <div className="flex flex-1 flex-wrap items-center justify-center gap-4">

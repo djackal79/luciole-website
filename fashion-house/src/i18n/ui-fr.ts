@@ -74,6 +74,7 @@ export const UI_FR: Record<string, string> = {
   'See the results': 'Voir les résultats',
   'On to the next season': 'Vers la saison suivante',
   'Skip': 'Passer',
+  'Replay': 'Rejouer',
   // How to play
   'A season, morning to midnight': 'Une saison, du matin à minuit',
   'The spaces': 'Les cases',

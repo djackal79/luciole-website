@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
+import { t } from '../i18n';
 
 // A flip-book made of stills: each frame drops onto the pile like a fresh
 // print, slightly off-centre, every ~0.75s. Tap to deal it again.
@@ -12,11 +13,11 @@ export default function Sequence({ frames, every = 750, line }: { frames: string
   const [round, setRound] = useState(0);
   useEffect(() => {
     if (reduce || shown >= frames.length) return;
-    const t = setTimeout(() => setShown((n) => n + 1), every);
-    return () => clearTimeout(t);
+    const id = setTimeout(() => setShown((n) => n + 1), every);
+    return () => clearTimeout(id);
   }, [shown, frames.length, every, reduce]);
   return (
-    <button type="button" aria-label="Replay" onClick={() => { setShown(1); setRound((r) => r + 1); }}
+    <button type="button" aria-label={t('Replay')} onClick={() => { setShown(1); setRound((r) => r + 1); }}
       className="relative mx-auto mt-5 block aspect-[4/5] w-[min(62vw,260px)]">
       {frames.slice(0, shown).map((src, i) => {
         const top = i === shown - 1;
