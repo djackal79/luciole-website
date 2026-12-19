@@ -116,6 +116,14 @@
     .muse-row figcaption { padding: 14px 16px; font: 1.3rem var(--display); display: grid; gap: .2rem; }
     .muse-row figcaption span { font: 700 10px var(--sans); letter-spacing: .24em; text-transform: uppercase; color: var(--ember); }
 
+    /* island cast */
+    #island { padding-bottom: clamp(40px, 6vw, 80px); background: linear-gradient(180deg, transparent, rgba(46,140,138,.10) 30%, rgba(184,134,46,.10) 75%, transparent); }
+    #island .muse-row figure { border-color: rgba(184,134,46,.35); }
+    #island .muse-row figure.star figcaption span { color: #D9B45A; }
+    #island .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 1.4rem; }
+    #island .chips b { font: 700 10px var(--sans); letter-spacing: .2em; text-transform: uppercase; padding: 8px 12px; border: 1px solid rgba(239,233,221,.22); }
+    #island .chips b.creole { border-color: #2E8C8A; color: #7FD0CD; }
+    #island .chips b.temple { border-color: #B8862E; color: #E2C27A; }
     /* runway feature */
     #runway { position: relative; overflow: hidden; background: linear-gradient(var(--ink), var(--dusk) 50%, var(--ink)); }
     .runway-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
@@ -256,7 +264,7 @@
 <section id="muses">
   <div class="wrap">
     <div class="moments-head reveal">
-      <h2>Seize muses, et d’autres à venir</h2>
+      <h2>Vingt-deux muses, et d’autres à venir</h2>
       <p class="lede">Chaque silhouette commence par quelqu’un. Gardez les muses qui partagent votre style : elles élèvent chacun de vos défilés.</p>
     </div>
   </div>
@@ -269,6 +277,27 @@
     <figure><img src="../art/m-velvet.webp" alt="" loading="lazy" width="560" height="700" /><figcaption>Rêves de velours<span>Studio 54</span></figcaption></figure>
     <figure><img src="../art/m-garden.webp" alt="" loading="lazy" width="560" height="700" /><figcaption>Garden-party<span>Romance moderne</span></figcaption></figure>
     <figure><img src="../art/m-firefly.webp" alt="" loading="lazy" width="560" height="700" /><figcaption>L’heure des lucioles<span>Nocturne</span></figcaption></figure>
+  </div>
+</section>
+
+<section id="island">
+  <div class="wrap">
+    <div class="moments-head reveal">
+      <h2>De Port-Louis au temple</h2>
+      <p class="lede">Nouveau cette saison : deux styles venus de l’île Maurice et de l’Inde du Sud, la robe-sari et le caftan, la soie de Kanjivaram, le wax et le shibori indigo. Six nouvelles muses et trois nouvelles stars rejoignent la maison.</p>
+      <div class="chips"><b class="creole">Créole des îles</b><b class="temple">Or du temple</b><b>Robe-sari</b><b>Caftan</b><b>Soie de Kanjivaram</b><b>Wax</b><b>Shibori indigo</b></div>
+    </div>
+  </div>
+  <div class="muse-row reveal" tabindex="0" aria-label="Nouvelles muses et stars, faites défiler sur le côté">
+    <figure><img src="../art/m-sega.webp" alt="" loading="lazy" width="560" height="700" /><figcaption>Nuit de séga<span>Créole des îles</span></figcaption></figure>
+    <figure><img src="../art/m-market.webp" alt="" loading="lazy" width="560" height="700" /><figcaption>Marché de Port-Louis<span>Créole des îles</span></figcaption></figure>
+    <figure><img src="../art/m-temple.webp" alt="" loading="lazy" width="560" height="700" /><figcaption>Cloches du temple<span>Or du temple</span></figcaption></figure>
+    <figure><img src="../art/m-monsoon.webp" alt="" loading="lazy" width="560" height="700" /><figcaption>Première mousson<span>Or du temple</span></figcaption></figure>
+    <figure><img src="../art/m-lagos.webp" alt="" loading="lazy" width="560" height="700" /><figcaption>Lumières de Lagos<span>Avant-garde</span></figcaption></figure>
+    <figure><img src="../art/m-kyoto.webp" alt="" loading="lazy" width="560" height="700" /><figcaption>Matin à Kyoto<span>Luxe discret</span></figcaption></figure>
+    <figure class="star"><img src="../art/c-sega.webp" alt="" loading="lazy" width="560" height="700" /><figcaption>La star du séga<span>Célébrité</span></figcaption></figure>
+    <figure class="star"><img src="../art/c-cinema.webp" alt="" loading="lazy" width="560" height="700" /><figcaption>La star de cinéma<span>Célébrité</span></figcaption></figure>
+    <figure class="star"><img src="../art/c-model.webp" alt="" loading="lazy" width="560" height="700" /><figcaption>Le top model<span>Célébrité</span></figcaption></figure>
   </div>
 </section>
 
